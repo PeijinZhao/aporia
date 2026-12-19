@@ -1,0 +1,20 @@
+name: Check APORIA
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: npm install --ignore-scripts --no-audit --no-fund
+      - run: npm test
+      - run: git diff --exit-code -- index.html
+      - run: python -m pip install -r requirements-test.txt
+      - run: python -m pytest -qs tests/test_reference.py
