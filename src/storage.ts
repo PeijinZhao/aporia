@@ -2,20 +2,31 @@ import { type Argument, type Row, type Analysis, format, sequent, check, contras
 import { patternName, explain, verdict, worldLabel } from './analysis'
 import { describe, examples } from './language'
 export type RecordEntry = { arg: Argument, row: number, source: number, id: string }
-const store = 'aporia:cases:v1'
-export function readCases(): RecordEntry[] {
-  const raw = JSON.parse(localStorage.getItem(store) ?? '[]')
-  if (!Array.isArray(raw)) throw Error('Invalid storage')
-  return raw.map(item => {
-    const { arg, id, row, source } = item
-    if (typeof id !== 'string' || !Number.isInteger(row) || !Number.isInteger(source) || source < -1 || source >= examples.length ||
-      typeof arg?.title !== 'string' || !Array.isArray(arg.premises) ||
-      ![...arg.premises, arg.conclusion].every(s => typeof s.formula === 'string' && typeof s.text === 'string') ||
-      !Object.values(arg.labels).every(v => typeof v === 'string') || !check(arg).rows[row]) throw Error('Invalid case')
-    return { id, arg, row, source }
-  })
+export const CASES_KEY = 'aporia:cases:v1'
+export class CorruptCasesError extends Error {
+  constructor() { super('Saved arguments could not be read') }
 }
-export function writeCases(cases: RecordEntry[]) { localStorage.setItem(store, JSON.stringify(cases)) }
+export function readCases(): RecordEntry[] {
+  // Access errors from localStorage propagate: the caller can then say that
+  // storage is unavailable instead of blaming the saved data.
+  const stored = localStorage.getItem(CASES_KEY)
+  let raw: unknown
+  try { raw = JSON.parse(stored ?? '[]') } catch { throw new CorruptCasesError() }
+  try {
+    if (!Array.isArray(raw)) throw Error()
+    return raw.map(item => {
+      const { arg, id, row, source } = item
+      if (typeof id !== 'string' || !Number.isInteger(row) || !Number.isInteger(source) || source < -1 || source >= examples.length ||
+        typeof arg?.title !== 'string' || !Array.isArray(arg.premises) ||
+        ![...arg.premises, arg.conclusion].every(s => typeof s.formula === 'string' && typeof s.text === 'string') ||
+        !Object.values(arg.labels).every(v => typeof v === 'string') || !check(arg).rows[row]) throw Error()
+      return { id, arg, row, source }
+    })
+  } catch { throw new CorruptCasesError() }
+}
+export function rawCases() { return localStorage.getItem(CASES_KEY) ?? '' }
+export function clearCases() { localStorage.removeItem(CASES_KEY) }
+export function writeCases(cases: RecordEntry[]) { localStorage.setItem(CASES_KEY, JSON.stringify(cases)) }
 const escape = (s: string) => s.replace(/[\\`*_{}[\]()<>#!|]/g, '\\$&').replace(/[\r\n]+/g, ' ')
 export function report(arg: Argument, a: Analysis, row: Row, zh: boolean) {
   const t = (en: string, cn: string) => zh ? cn : en

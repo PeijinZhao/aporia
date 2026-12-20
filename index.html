@@ -252,6 +252,9 @@ textarea{resize:vertical;min-height:110px;line-height:1.65}
 .case .math{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .delete-case{flex-basis:100%;font-size:13px;padding:12px;gap:15px;justify-content:flex-end}
 .delete-case span{margin-right:auto}
+.storage-issue{font-size:14px;padding:18px;color:var(--soft)}
+.storage-issue p{margin:0 0 12px}
+.storage-actions{display:flex;gap:10px;flex-wrap:wrap}
 .assumption{margin:20px 0 16px}
 .assumption .secondary{font-size:13px;color:#cbb7ff}
 .assumption .math{font-size:17px}
@@ -1598,7 +1601,7 @@ function App() {
     const [toast, notify] = React.useState('');
     const [saved, save] = React.useState([]);
     const [remove, confirm] = React.useState('');
-    const [storageFailed, failure] = React.useState(false);
+    const [storageIssue, storageProblem] = React.useState('');
     const [version, revise] = React.useState(0);
     const t = (en, cn) => zh ? cn : en;
     const pick = (i) => setCurrent(old => ({ ...old, row: i }));
@@ -1654,16 +1657,20 @@ function App() {
     function storageMessage() {
         return t('Browser storage unavailable. Save JSON to keep an editable copy.', '浏览器存储不可用，请保存 JSON 以保留可编辑副本。');
     }
+    function corruptMessage() {
+        return t('Saved arguments could not be read. Download the stored data to keep a copy, or clear it to start again.', '收藏的数据无法读取。可以先下载原始数据留底，再清空后重新开始。');
+    }
     function refresh() {
         try {
             const all = (0, storage_1.readCases)();
             save(all);
-            failure(false);
-            return all;
+            storageProblem('');
+            return { cases: all, issue: '' };
         }
-        catch {
-            failure(true);
-            return null;
+        catch (error) {
+            const issue = error instanceof storage_1.CorruptCasesError ? 'corrupt' : 'unavailable';
+            storageProblem(issue);
+            return { cases: null, issue };
         }
     }
     function persist(entries) {
@@ -1678,13 +1685,33 @@ function App() {
         }
     }
     function bookmark() {
-        const all = refresh();
+        const { cases: all, issue } = refresh();
         if (!all)
-            return notify(storageMessage());
+            return notify(issue === 'corrupt' ? corruptMessage() : storageMessage());
         const entry = { ...current, id: id || Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8) };
         if (persist([entry, ...all.filter(e => e.id !== entry.id)])) {
             setCurrent(entry);
             notify(t('Saved in this browser', '已保存在此浏览器中'));
+        }
+    }
+    function clearSaved() {
+        try {
+            (0, storage_1.clearCases)();
+            confirm('');
+            storageProblem('');
+            save([]);
+            notify(t('Saved arguments cleared', '已清空收藏'));
+        }
+        catch {
+            notify(storageMessage());
+        }
+    }
+    function downloadStored() {
+        try {
+            (0, storage_1.download)((0, storage_1.rawCases)() || '[]', 'APORIA-saved-cases.json', 'application/json');
+        }
+        catch {
+            notify(storageMessage());
         }
     }
     function changeLanguage() {
@@ -1892,12 +1919,21 @@ function App() {
                     close();
                 } } }),
             (modal === 'examples' || library) && React.createElement("div", { className: "modal-body cases" },
-                library && storageFailed && React.createElement("p", { role: "alert" }, storageMessage()),
-                library && !storageFailed && !saved.length && React.createElement("div", { className: "empty" },
+                library && storageIssue && React.createElement("div", { className: "storage-issue", role: "alert" },
+                    React.createElement("p", null, storageIssue === 'corrupt' ? corruptMessage() : storageMessage()),
+                    storageIssue === 'corrupt' && React.createElement(React.Fragment, null,
+                        React.createElement("div", { className: "storage-actions" },
+                            React.createElement("button", { type: "button", className: "secondary", onClick: downloadStored }, t('Download stored data', '下载原始数据')),
+                            React.createElement("button", { type: "button", className: "secondary", onClick: () => confirm('__clear__') }, t('Clear saved arguments', '清空收藏'))),
+                        remove === '__clear__' && React.createElement("div", { className: "delete-case" },
+                            React.createElement("span", null, t('Clear all saved arguments? This cannot be undone.', '清空全部收藏？此操作不可撤销。')),
+                            React.createElement("button", { type: "button", onClick: () => confirm('') }, t('Cancel', '取消')),
+                            React.createElement("button", { type: "button", className: "false", onClick: clearSaved }, t('Clear', '清空'))))),
+                library && !storageIssue && !saved.length && React.createElement("div", { className: "empty" },
                     React.createElement(visuals_1.Icon, { name: "saved", size: 28 }),
                     React.createElement("h3", null, t('No saved arguments yet', '还没有收藏')),
                     React.createElement("p", null, t('Use the bookmark next to Edit argument to save the formulas and current truth values here.', '点击编辑论证旁边的书签，收藏公式和当前真值。'))),
-                (library ? saved : language_1.examples.map((_, i) => initial(zh, i))).map((entry, i) => {
+                !(library && storageIssue) && (library ? saved : language_1.examples.map((_, i) => initial(zh, i))).map((entry, i) => {
                     const result = (0, logic_1.check)(entry.arg);
                     return React.createElement("div", { key: entry.id || i, className: "case" },
                         React.createElement("button", { onClick: () => load(entry) },
@@ -1914,7 +1950,7 @@ function App() {
                             React.createElement("span", null, t('Delete this saved copy?', '删除这条收藏？')),
                             React.createElement("button", { onClick: () => confirm('') }, t('Cancel', '取消')),
                             React.createElement("button", { className: "false", onClick: () => {
-                                    const all = refresh();
+                                    const { cases: all } = refresh();
                                     if (all && persist(all.filter(x => x.id !== remove))) {
                                         if (id === remove)
                                             setCurrent({ ...current, id: '' });
@@ -3652,8 +3688,10 @@ function TruthTable({ a, row, zh, pick, csv }) {
 "./storage": function(exports,require){
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.MAX_CASE_BYTES = void 0;
+exports.MAX_CASE_BYTES = exports.CorruptCasesError = exports.CASES_KEY = void 0;
 exports.readCases = readCases;
+exports.rawCases = rawCases;
+exports.clearCases = clearCases;
 exports.writeCases = writeCases;
 exports.report = report;
 exports.download = download;
@@ -3663,22 +3701,42 @@ exports.parseCase = parseCase;
 const logic_1 = require("./logic");
 const analysis_1 = require("./analysis");
 const language_1 = require("./language");
-const store = 'aporia:cases:v1';
-function readCases() {
-    const raw = JSON.parse(localStorage.getItem(store) ?? '[]');
-    if (!Array.isArray(raw))
-        throw Error('Invalid storage');
-    return raw.map(item => {
-        const { arg, id, row, source } = item;
-        if (typeof id !== 'string' || !Number.isInteger(row) || !Number.isInteger(source) || source < -1 || source >= language_1.examples.length ||
-            typeof arg?.title !== 'string' || !Array.isArray(arg.premises) ||
-            ![...arg.premises, arg.conclusion].every(s => typeof s.formula === 'string' && typeof s.text === 'string') ||
-            !Object.values(arg.labels).every(v => typeof v === 'string') || !(0, logic_1.check)(arg).rows[row])
-            throw Error('Invalid case');
-        return { id, arg, row, source };
-    });
+exports.CASES_KEY = 'aporia:cases:v1';
+class CorruptCasesError extends Error {
+    constructor() { super('Saved arguments could not be read'); }
 }
-function writeCases(cases) { localStorage.setItem(store, JSON.stringify(cases)); }
+exports.CorruptCasesError = CorruptCasesError;
+function readCases() {
+    // Access errors from localStorage propagate: the caller can then say that
+    // storage is unavailable instead of blaming the saved data.
+    const stored = localStorage.getItem(exports.CASES_KEY);
+    let raw;
+    try {
+        raw = JSON.parse(stored ?? '[]');
+    }
+    catch {
+        throw new CorruptCasesError();
+    }
+    try {
+        if (!Array.isArray(raw))
+            throw Error();
+        return raw.map(item => {
+            const { arg, id, row, source } = item;
+            if (typeof id !== 'string' || !Number.isInteger(row) || !Number.isInteger(source) || source < -1 || source >= language_1.examples.length ||
+                typeof arg?.title !== 'string' || !Array.isArray(arg.premises) ||
+                ![...arg.premises, arg.conclusion].every(s => typeof s.formula === 'string' && typeof s.text === 'string') ||
+                !Object.values(arg.labels).every(v => typeof v === 'string') || !(0, logic_1.check)(arg).rows[row])
+                throw Error();
+            return { id, arg, row, source };
+        });
+    }
+    catch {
+        throw new CorruptCasesError();
+    }
+}
+function rawCases() { return localStorage.getItem(exports.CASES_KEY) ?? ''; }
+function clearCases() { localStorage.removeItem(exports.CASES_KEY); }
+function writeCases(cases) { localStorage.setItem(exports.CASES_KEY, JSON.stringify(cases)); }
 const escape = (s) => s.replace(/[\\`*_{}[\]()<>#!|]/g, '\\$&').replace(/[\r\n]+/g, ' ');
 function report(arg, a, row, zh) {
     const t = (en, cn) => zh ? cn : en;

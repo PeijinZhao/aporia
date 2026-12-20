@@ -6,7 +6,8 @@ The tests separate three questions. Does the UI follow the selected argument and
 
 | Check | Result | Scope |
 |---|---:|---|
-| Node tests | 65 passed | 14 parser, language and CLI tests, 10 exploration tests, 8 alignment tests, 33 component tests |
+| Node tests | 66 passed | 14 parser, language and CLI tests, 10 exploration tests, 8 alignment tests, 34 component tests |
+| Browser smoke tests | 4 passed | Playwright Chromium 161: file loading, editing, persistence, exports, dragging and narrow layout |
 | Python reference tests | 6 passed | Truth functions, satisfiability, proof support, premise selections, nearest worlds and hypotheses |
 | Translation fixtures | 48 matched | 31 prose cases, 4 symbolic inputs and 13 expected rejections |
 | Generated arguments | 2,048 | 762 invalid, 384 valid with consistent premises, 902 with inconsistent premises |
@@ -32,10 +33,12 @@ The ten reviewed matches depend on those supplied answers. Both versions of the 
 
 ## Reproduce
 
-The local run used Node.js 25.5.0, TypeScript 6.0.3, React 17.0.2, jsdom 25.0.1, Python 3.13, pytest 8.4.2 and SymPy 1.14.0. The dependencies were available locally. See the [README](../README.md) for installation steps.
+The local run used Node.js 25.5.0, TypeScript 6.0.3, React 17.0.2, jsdom 25.0.1, Playwright 1.66.1 with Chromium 161.0.8219.4, Python 3.13, pytest 8.4.2 and SymPy 1.14.0. The dependencies were available locally. See the [README](../README.md) for installation steps.
 
 ```sh
 npm test
+npx playwright install chromium
+npm run test:browser
 python3 -m pytest -qs tests/test_reference.py
 node scripts/aporia.cjs --json 'P -> Q, Q |- P'
 node scripts/aporia.cjs --json 'P, !P, Q, !Q |- R'
@@ -72,6 +75,6 @@ Pagination reduces the mounted data cell count by 95.3% in this case. This measu
 
 The DOM tests mount the compiled React bundle. They exercise assignment changes, graph dragging and keyboard movement, filtering and pagination, undo and redo, the assumption editor, stored cases, invalid imports, bilingual switching, exports, Gray-code navigation, and all four outcomes of the ship experiment.
 
-The test fixture simulates layout dimensions, dialogs and storage. Visual layout and real browser permissions still require manual checks. This run used locally available development dependencies. A clean online install, a real browser, Docker and hosted GitHub Actions were outside the run.
+The DOM fixture simulates layout dimensions, dialogs and storage. The Playwright smoke suite instead opens the built page from a `file://` URL in headless Chromium and uses real layout, pointer events and downloads. Four tests check the initial counterexample and dialog keyboard path; edit, undo and redo, a bookmark reload and the language preference; the full CSV export while the table is filtered, the Markdown report and a JSON round trip; pointer dragging, arrow-key nudging, full screen and a 390 px viewport without horizontal overflow. It also fails on page errors, console errors or any non-local request.
 
-A browser smoke test should include narrow and wide screens, keyboard focus, pointer dragging, persistence after reopening the file, JSON round trips, and full-table exports.
+Other browsers, real clipboard permissions, screen readers, touch input, Docker and hosted GitHub Actions were outside this run.

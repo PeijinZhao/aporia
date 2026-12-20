@@ -207,6 +207,27 @@ test('storage failure keeps the interactive model available', t => {
   click('[aria-label="P True"]')
   assert.match(text('.notice'), /Conclusion holds here/)
 })
+test('corrupt saved data is reported separately and can be exported or cleared', async t => {
+  const { win, press, click, text } = mount(t)
+  win.localStorage.setItem('aporia:cases:v1', '{not json')
+  press('Saved')
+  assert.match(text('.storage-issue'), /could not be read/)
+  assert.equal(win.document.querySelectorAll('.case').length, 0)
+
+  const readBlob = interceptFiles(win)
+  press('Download stored data')
+  assert.equal(await readBlob(), '{not json')
+  press('Clear saved arguments')
+  assert.match(text('.delete-case'), /cannot be undone/)
+  press('Clear')
+  assert.equal(win.localStorage.getItem('aporia:cases:v1'), null)
+  assert.match(text('.empty'), /No saved arguments yet/)
+  assert.equal(win.document.querySelector('.storage-issue'), null)
+
+  click('.modal-head button')
+  press('Saved')
+  assert.match(text('.empty'), /No saved arguments yet/)
+})
 
 function enterCase(ui, formula) {
   ui.press('New argument')

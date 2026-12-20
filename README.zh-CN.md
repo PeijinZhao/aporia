@@ -90,6 +90,8 @@ npm test
 node scripts/aporia.cjs --json 'P, !Q, P -> R, R -> Q |- R'
 ```
 
+`npm run test:browser` 会用 Playwright 的 Chromium 从 `file://` 打开构建好的页面，走一遍编辑、刷新后收藏还在、导出、拖拽和窄屏。第一次先运行 `npx playwright install chromium` 安装浏览器。
+
 `npm run release` 会重新构建、运行 Node 测试，并用 Python 3 标准库将独立页面和源码压缩包输出到 `dist/`。独立复核另用 pytest 和 SymPy。安装步骤、容器运行与代码目录见[英文说明](README.md)，各项测试的适用范围见[验证报告](docs/verification.md)。
 
-项目暂拟采用 MIT 许可证，尚未最终选定。依赖声明见 [THIRD-PARTY.txt](THIRD-PARTY.txt)。
+本项目原创代码以 MIT 许可证发布，见 [LICENSE](LICENSE)。依赖声明见 [THIRD-PARTY.txt](THIRD-PARTY.txt)。

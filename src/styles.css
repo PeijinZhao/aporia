@@ -243,6 +243,9 @@ textarea{resize:vertical;min-height:110px;line-height:1.65}
 .case .math{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .delete-case{flex-basis:100%;font-size:13px;padding:12px;gap:15px;justify-content:flex-end}
 .delete-case span{margin-right:auto}
+.storage-issue{font-size:14px;padding:18px;color:var(--soft)}
+.storage-issue p{margin:0 0 12px}
+.storage-actions{display:flex;gap:10px;flex-wrap:wrap}
 .assumption{margin:20px 0 16px}
 .assumption .secondary{font-size:13px;color:#cbb7ff}
 .assumption .math{font-size:17px}

@@ -7,10 +7,11 @@ import { ArgumentMap, TruthTable } from './map'
 import { AnalysisPanel, Evidence, Status, patternName } from './analysis'
 import { Editor } from './editor'
 import { Calculation, PremiseLab, WorldSummary, Worlds } from './explore'
-import { readCases, writeCases, report, download, csv, serializeCase, parseCase, MAX_CASE_BYTES, type RecordEntry } from './storage'
+import { readCases, writeCases, rawCases, clearCases, CorruptCasesError, report, download, csv, serializeCase, parseCase, MAX_CASE_BYTES, type RecordEntry } from './storage'
 
 type View = 'map' | 'worlds' | 'table'
 type Dialog = 'examples' | 'saved' | 'guide' | 'edit' | 'new' | 'evidence' | 'copy' | 'lab' | 'trace'
+type StorageIssue = '' | 'unavailable' | 'corrupt'
 function Modal({ title, close, children, wide }: { title: string, close: () => void, children: React.ReactNode, wide?: boolean }) {
   const ref = React.useRef<HTMLDialogElement>(null)
   React.useLayoutEffect(() => {
@@ -84,7 +85,7 @@ function App() {
   const [toast, notify] = React.useState('')
   const [saved, save] = React.useState<RecordEntry[]>([])
   const [remove, confirm] = React.useState('')
-  const [storageFailed, failure] = React.useState(false)
+  const [storageIssue, storageProblem] = React.useState<StorageIssue>('')
   const [version, revise] = React.useState(0)
   const t = (en: string, cn: string) => zh ? cn : en
   const pick = (i: number) => setCurrent(old => ({ ...old, row: i }))
@@ -131,22 +132,40 @@ function App() {
   function storageMessage() {
     return t('Browser storage unavailable. Save JSON to keep an editable copy.', '浏览器存储不可用，请保存 JSON 以保留可编辑副本。')
   }
-  function refresh() {
-    try { const all = readCases(); save(all); failure(false); return all }
-    catch { failure(true); return null }
+  function corruptMessage() {
+    return t('Saved arguments could not be read. Download the stored data to keep a copy, or clear it to start again.',
+      '收藏的数据无法读取。可以先下载原始数据留底，再清空后重新开始。')
+  }
+  function refresh(): { cases: RecordEntry[], issue: '' } | { cases: null, issue: 'unavailable' | 'corrupt' } {
+    try { const all = readCases(); save(all); storageProblem(''); return { cases: all, issue: '' } }
+    catch (error) {
+      const issue = error instanceof CorruptCasesError ? 'corrupt' : 'unavailable'
+      storageProblem(issue)
+      return { cases: null, issue }
+    }
   }
   function persist(entries: RecordEntry[]) {
     try { writeCases(entries); save(entries); return true }
     catch { notify(storageMessage()); return false }
   }
   function bookmark() {
-    const all = refresh()
-    if (!all) return notify(storageMessage())
+    const { cases: all, issue } = refresh()
+    if (!all) return notify(issue === 'corrupt' ? corruptMessage() : storageMessage())
     const entry = { ...current, id: id || Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8) }
     if (persist([entry, ...all.filter(e => e.id !== entry.id)])) {
       setCurrent(entry)
       notify(t('Saved in this browser', '已保存在此浏览器中'))
     }
+  }
+  function clearSaved() {
+    try {
+      clearCases(); confirm(''); storageProblem(''); save([])
+      notify(t('Saved arguments cleared', '已清空收藏'))
+    } catch { notify(storageMessage()) }
+  }
+  function downloadStored() {
+    try { download(rawCases() || '[]', 'APORIA-saved-cases.json', 'application/json') }
+    catch { notify(storageMessage()) }
   }
   function changeLanguage() {
     setZh(!zh)
@@ -298,9 +317,22 @@ function App() {
         table={() => { setView('table'); close() }}
         explore={() => { if (a.valid) open('lab'); else { setView('worlds'); close() } }} />}
       {(modal === 'examples' || library) && <div className="modal-body cases">
-        {library && storageFailed && <p role="alert">{storageMessage()}</p>}
-        {library && !storageFailed && !saved.length && <div className="empty"><Icon name="saved" size={28} /><h3>{t('No saved arguments yet', '还没有收藏')}</h3><p>{t('Use the bookmark next to Edit argument to save the formulas and current truth values here.', '点击编辑论证旁边的书签，收藏公式和当前真值。')}</p></div>}
-        {(library ? saved : examples.map((_, i) => initial(zh, i))).map((entry, i) => {
+        {library && storageIssue && <div className="storage-issue" role="alert">
+          <p>{storageIssue === 'corrupt' ? corruptMessage() : storageMessage()}</p>
+          {storageIssue === 'corrupt' && <>
+            <div className="storage-actions">
+              <button type="button" className="secondary" onClick={downloadStored}>{t('Download stored data', '下载原始数据')}</button>
+              <button type="button" className="secondary" onClick={() => confirm('__clear__')}>{t('Clear saved arguments', '清空收藏')}</button>
+            </div>
+            {remove === '__clear__' && <div className="delete-case">
+              <span>{t('Clear all saved arguments? This cannot be undone.', '清空全部收藏？此操作不可撤销。')}</span>
+              <button type="button" onClick={() => confirm('')}>{t('Cancel', '取消')}</button>
+              <button type="button" className="false" onClick={clearSaved}>{t('Clear', '清空')}</button>
+            </div>}
+          </>}
+        </div>}
+        {library && !storageIssue && !saved.length && <div className="empty"><Icon name="saved" size={28} /><h3>{t('No saved arguments yet', '还没有收藏')}</h3><p>{t('Use the bookmark next to Edit argument to save the formulas and current truth values here.', '点击编辑论证旁边的书签，收藏公式和当前真值。')}</p></div>}
+        {!(library && storageIssue) && (library ? saved : examples.map((_, i) => initial(zh, i))).map((entry, i) => {
           const result = check(entry.arg)
           return <div key={entry.id || i} className="case">
             <button onClick={() => load(entry)}>
@@ -312,7 +344,7 @@ function App() {
             {library && remove === entry.id && <div className="delete-case">
               <span>{t('Delete this saved copy?', '删除这条收藏？')}</span><button onClick={() => confirm('')}>{t('Cancel', '取消')}</button>
               <button className="false" onClick={() => {
-                const all = refresh()
+                const { cases: all } = refresh()
                 if (all && persist(all.filter(x => x.id !== remove))) { if (id === remove) setCurrent({ ...current, id: '' }); confirm('') }
               }}>{t('Delete', '删除')}</button>
             </div>}

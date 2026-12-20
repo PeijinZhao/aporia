@@ -109,6 +109,15 @@ node scripts/aporia.cjs --json 'P, !Q, P -> R, R -> Q |- R'
 
 `npm test` rebuilds the page, tests the engine and mounts the compiled React application in an isolated DOM fixture. Use `npm run build` for a build alone. Keep the generated page synchronized with the source.
 
+The browser smoke test opens the built page from a `file://` URL in Chromium through Playwright. Install that browser once, then run:
+
+```sh
+npx playwright install chromium
+npm run test:browser
+```
+
+It covers editing, persistence across a reload, exports, pointer dragging and a narrow viewport. The CI workflow runs both suites.
+
 The independent reference suite uses Python 3.13, pytest and SymPy. Run it after building the TypeScript modules.
 
 ```sh
@@ -145,6 +154,6 @@ docker run --rm -p 127.0.0.1:8080:80 aporia
 
 Can translators preserve logical structure across minimal pairs involving negation and conditional direction? A useful experiment would keep the verifier fixed, use unseen examples and score atom alignment, formula equivalence and final validity separately. Two wrong translations can give the same verdict.
 
-## License status
+## License
 
-MIT is proposed for the original code. Final license selection is pending. Bundled third-party notices are in [THIRD-PARTY.txt](THIRD-PARTY.txt).
+The original code is released under the MIT License. See [LICENSE](LICENSE). Bundled third-party notices are in [THIRD-PARTY.txt](THIRD-PARTY.txt).

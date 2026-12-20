@@ -16,5 +16,7 @@ jobs:
       - run: npm install --ignore-scripts --no-audit --no-fund
       - run: npm test
       - run: git diff --exit-code -- index.html
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
       - run: python -m pip install -r requirements-test.txt
       - run: python -m pytest -qs tests/test_reference.py
