@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { type Argument, type Statement, type Analysis, parse, check, variables, format, MAX_PREMISES, MAX_LENGTH, LogicError } from './logic'
+import { type Argument, type Statement, type Analysis, parse, analyze, variables, format, MAX_PREMISES, MAX_LENGTH, LogicError } from './logic'
 import { draft, sampleText } from './language'
 import { Icon } from './visuals'
 
@@ -17,16 +17,22 @@ export function Editor({ start, focus, zh, apply, cancel, fresh }: {
   const n = arg.premises.length, all = [...arg.premises, arg.conclusion]
   const t = (en: string, cn: string) => zh ? cn : en
   const friendly = (e: unknown) => e instanceof LogicError ? e.localized(zh) : e instanceof Error ? e.message : String(e)
-  const issues: string[] = []
-  const parsed = all.flatMap((s, i) => {
-    try { return [parse(s.formula)] }
-    catch (e) { issues[i] = friendly(e); return [] }
-  })
-  let names: string[] = [], result: Analysis | undefined, mainError = ''
-  try {
-    names = variables(parsed)
-    if (parsed.length === all.length) result = check(arg)
-  } catch (e) { mainError = friendly(e) }
+  // Descriptions, titles and labels never affect the truth table.
+  const formulas = JSON.stringify(all.map(s => s.formula))
+  const { names, result, mainError, issues } = React.useMemo(() => {
+    const input: string[] = JSON.parse(formulas)
+    const issues: string[] = []
+    const parsed = input.flatMap((f, i) => {
+      try { return [parse(f)] }
+      catch (e) { issues[i] = friendly(e); return [] }
+    })
+    let names: string[] = [], result: Analysis | undefined, mainError = ''
+    try {
+      names = variables(parsed)
+      if (parsed.length === input.length) result = analyze(input.slice(0, -1), input.at(-1)!)
+    } catch (e) { mainError = friendly(e) }
+    return { names, result, mainError, issues }
+  }, [formulas, zh])
   const status = result?.inconsistent ? t('Inconsistent premises', '前提矛盾')
     : result?.valid ? t('Valid argument', '论证有效') : t('Invalid argument', '论证无效')
   React.useEffect(() => {
@@ -84,6 +90,10 @@ export function Editor({ start, focus, zh, apply, cancel, fresh }: {
         <textarea autoFocus lang={zh ? 'zh' : 'en'} rows={6} maxLength={2200} aria-label={t('Argument in words', '自然语言论证')} value={text} onChange={e => { setText(e.target.value); error('') }} placeholder={sampleText[Number(zh)]} />
         <button className="link" type="button" onClick={() => { setText(sampleText[Number(zh)]); error('') }}>{t('Use the Socrates example', '填入苏格拉底示例')}</button>
         {err && <p className="error" role="alert">{err}</p>}
+        <details className="syntax-help">
+          <summary>{t('If, only if, unless', '如果、只有和除非')}</summary>
+          <p>{t('A if B means B → A. A only if B means A → B. A unless B means ¬B → A. Use “then” for a compound condition.', '“只有 A，才 B”表示 B → A。“只要 A，就 B”表示 A → B。“除非 A，否则 B”表示 ¬A → B。复合条件请用“那么”标明范围。')}</p>
+        </details>
         <p className="note">{t('This local rule-based draft replaces the formula fields for review. Check all names, negations and repeated clauses before applying.', '本地规则会生成草稿并替换当前公式字段。应用前请核对指代、否定词和重复出现的命题。')}</p>
       </div> : <>
         {proposal && <p className="note">{proposal === 'grounded' ? t('The name in the argument replaces “someone”. This checks only that instance. Review the formulas below.', '这里把“某人”具体化为文中点名的人。本次只验证这个个例，请核对以下公式。') : t('Review every binding and formula. Wording differences can create separate propositions.', '请核对每个命题和公式。措辞不同的句子可能被识别为不同的命题。')}</p>}

@@ -1,6 +1,7 @@
 import * as React from 'react'
-import { type Argument, type Analysis, type Row, format, sequent, check, MAX_LENGTH } from './logic'
+import { type Argument, type Analysis, type Row, format, sequent, fallacyRule } from './logic'
 import { Icon, MathText } from './visuals'
+import { Spectrum, Assumptions } from './explore'
 import { describe } from './language'
 
 type Pair = [string, string]
@@ -14,21 +15,22 @@ const patterns: Record<string, Pair> = {
   conflict: ['Inconsistent premises', '前提不相容']
 }
 export const patternName = (a: Analysis, zh: boolean) =>
-  (patterns[a.pattern] ?? (a.valid ? ['Valid inference', '推理有效'] : ['Invalid inference', '推理无效']))[Number(zh)]
+  (a.relation === 'refuted' ? ['Conclusion ruled out', '结论必然为假'] : patterns[a.pattern] ?? (a.valid ? ['Valid inference', '推理有效'] : ['Invalid inference', '推理无效']))[Number(zh)]
 export function verdict(a: Analysis, zh: boolean) {
   return a.inconsistent ? (zh ? '前提矛盾' : 'Inconsistent') : a.valid ? (zh ? '有效' : 'Valid') : (zh ? '无效' : 'Invalid')
 }
 export function explain(a: Analysis, zh: boolean) {
   const t = (en: string, cn: string) => zh ? cn : en
-  const rule = a.p.find(p => p.kind === 'binary' && p.op === '→')
-  const x = rule?.kind === 'binary' ? format(rule.left) : '', y = rule?.kind === 'binary' ? format(rule.right) : ''
+  const rule = fallacyRule(a)
+  const x = rule ? format(rule.left, 3) : '', y = rule ? format(rule.right, 3) : ''
+  if (a.relation === 'refuted') return t('Every assignment satisfying the premises makes the conclusion false. Its negation follows.', '只要所有前提成立，结论必然为假。这些前提推出了结论的否定。')
   switch (a.pattern) {
     case 'affirm': return t(x + ' implies ' + y + ', but knowing that ' + y + ' is true does not establish that ' + x + ' is true.', x + ' 能推出 ' + y + '，但仅凭 ' + y + ' 为真，无法推出 ' + x + ' 为真。')
     case 'deny': return t('If ' + x + ' is false, the conditional leaves ' + y + ' open. Another condition could still make it true.', x + ' 为假时，条件句并未限定 ' + y + ' 的真假。它仍可能因其他条件成立而为真。')
     case 'mp': return t('The conditional and its antecedent together guarantee the consequent.', '条件句成立且前件为真，所以后件必然为真。')
     case 'mt': return t('If the consequent is false, the antecedent must also be false for the conditional to hold.', '若条件句成立而后件为假，则前件必然为假。')
     case 'ds': return t('At least one alternative is true. Ruling out one leaves the other.', '至少有一个选项为真。已排除其中一个，所以另一个必然为真。')
-    case 'chain': return t('The first conditional leads to the second. Together they support the final implication.', '第一个条件句的后件是第二个的前件。两者相接即可推出结论。')
+    case 'chain': return t('One conditional supplies the antecedent of the other. Linking them gives the conclusion.', '一个条件句的后件是另一个条件句的前件。两者相接即可推出结论。')
     case 'conflict': return t('No assignment satisfies all premises. The inference is vacuously valid.', '没有任何赋值能让所有前提同时成立。这个推理在形式上空真有效。')
     default: return a.valid ? t('The conclusion holds in every world in which all premises hold.', '只要所有前提成立，结论就成立。') : t('At least one assignment makes every premise true and the conclusion false.', '至少有一种赋值能让所有前提为真而结论为假。')
   }
@@ -36,7 +38,7 @@ export function explain(a: Analysis, zh: boolean) {
 export function worldLabel(row: Row, a: Analysis, zh: boolean) {
   return a.names.map(name => name + ' = ' + (row.world[name] ? (zh ? '真' : 'True') : (zh ? '假' : 'False'))).join(', ') || (zh ? '无变量' : 'No variables')
 }
-export function Assignments({ a, arg, row, zh, pick }: { a: Analysis, arg: Argument, row: Row, zh: boolean, pick: (i: number) => void }) {
+export function Assignments({ a, arg, row, zh, pick, light }: { light: (name: string) => void, a: Analysis, arg: Argument, row: Row, zh: boolean, pick: (i: number) => void }) {
   const t = (en: string, cn: string) => zh ? cn : en
   function set(name: string, value: boolean) {
     const i = a.names.indexOf(name)
@@ -49,7 +51,9 @@ export function Assignments({ a, arg, row, zh, pick }: { a: Analysis, arg: Argum
     </div>
     {a.names.map(name => {
       const val = row.world[name]
-      return <div className="assign" key={name}>
+      return <div className="assign" key={name}
+        onMouseEnter={() => light(name)} onMouseLeave={() => light('')}
+        onFocus={() => light(name)} onBlur={() => light('')}>
         <span className="variable" title={name}>{name}</span>
         <span className="meaning" title={arg.labels[name] || name}>{arg.labels[name] || t('Proposition ', '命题 ') + name}</span>
         <div className="binary" role="group" aria-label={name}>
@@ -64,8 +68,9 @@ export function Status({ a, zh }: { a: Analysis, zh: boolean }) {
   const color = a.inconsistent ? 'amber' : a.valid ? 'true' : 'false'
   return <span className={'status ' + color}><span />{verdict(a, zh)}</span>
 }
-export function AnalysisPanel({ a, arg, row, zh, pick, inspect }: {
-  a: Analysis, arg: Argument, row: Row, zh: boolean, pick: (i: number) => void, inspect: () => void
+export function AnalysisPanel({ a, arg, row, zh, pick, inspect, worlds, light }: {
+  light: (name: string) => void,
+  a: Analysis, arg: Argument, row: Row, zh: boolean, pick: (i: number) => void, inspect: () => void, worlds: () => void
 }) {
   const t = (en: string, cn: string) => zh ? cn : en
   const bad = row.truth.map((v, i) => v ? 0 : i + 1).filter(Boolean)
@@ -84,8 +89,9 @@ export function AnalysisPanel({ a, arg, row, zh, pick, inspect }: {
         <div className="eyebrow">{a.inconsistent ? t('Consistency', '一致性') : a.valid ? t('Inference rule', '推理规则') : a.pattern === 'general' ? t('Logical validity', '逻辑有效性') : t('Logical fallacy', '逻辑谬误')}</div>
         <h3>{patternName(a, zh)}</h3>
         <p>{explain(a, zh)}</p>
+        <Spectrum a={a} zh={zh} onOpen={worlds} />
       </div>
-      <Assignments {...{ a, arg, row, zh, pick }} />
+      <Assignments {...{ a, arg, row, zh, pick, light }} />
       <div className="insight-bottom">
         <div role="status" className={'notice ' + (a.inconsistent ? 'amber' : row.counter ? 'false' : row.holds ? 'true' : 'neutral')}>
           <Icon name={a.inconsistent ? 'warning' : row.counter ? 'target' : row.holds ? 'valid' : 'info'} size={20} />
@@ -100,23 +106,8 @@ export function AnalysisPanel({ a, arg, row, zh, pick, inspect }: {
   </aside>
 }
 
-// Test the converse as a possible extra premise. Require a consistent proof
-// before offering it. Only the user can decide whether it is defensible.
-function withConverse(arg: Argument, a: Analysis): Argument | undefined {
-  if (a.pattern !== 'affirm' && a.pattern !== 'deny') return
-  for (const x of a.p) {
-    if (x.kind !== 'binary' || x.op !== '→') continue
-    const formula = format({ ...x, left: x.right, right: x.left })
-    if (formula.length > MAX_LENGTH) continue
-    const candidate = { ...arg, premises: [...arg.premises, { formula, text: '', assumption: true }] }
-    const verified = check(candidate)
-    if (verified.valid && !verified.inconsistent) return candidate
-  }
-}
-
-export function Evidence({ arg, a, row, zh, pick, table, propose, socrates }: { socrates: boolean, arg: Argument, a: Analysis, row: Row, zh: boolean, pick: (i: number) => void, table: () => void, propose: (arg: Argument) => void }) {
+export function Evidence({ arg, a, row, zh, pick, table, propose, socrates, explore }: { explore: () => void, socrates: boolean, arg: Argument, a: Analysis, row: Row, zh: boolean, pick: (i: number) => void, table: () => void, propose: (arg: Argument) => void }) {
   const t = (en: string, cn: string) => zh ? cn : en
-  const candidate = withConverse(arg, a)
   const group = a.inconsistent ? a.rows : a.valid ? a.models : a.counters
   const which = group.findIndex(r => r.i === row.i)
   const pos = Math.max(0, which)
@@ -144,13 +135,12 @@ export function Evidence({ arg, a, row, zh, pick, table, propose, socrates }: { 
           <strong className={val ? 'true' : 'false'}>{val ? t('True', '真') : t('False', '假')}</strong>
         </div>
       })}
-      {candidate && <div className="assumption">
-        <h3>{t('What would close the gap?', '什么假设可以补足推理？')}</h3>
-        <p>{t('Adding the converse makes this argument valid. You would still need a reason to accept that extra premise.', '加入逆命题后，推理在形式上有效。你仍然需要为这个额外前提提供独立的理由。')}</p>
-        <button className="secondary" onClick={() => propose(candidate)}>{t('Try assuming', '尝试加入假设')}<MathText value={candidate.premises.at(-1)!.formula} /><Icon name="arrow" size={16} /></button>
-      </div>}
+      <Assumptions {...{ arg, a, zh, propose }} />
       <p className="note">{t('Assignments checked · ' + a.rows.length + '. All premises hold in ' + a.models.length + '. The conclusion fails in ' + a.counters.length + ' of those.', '已遍历 ' + a.rows.length + ' 种赋值。前提全真的有 ' + a.models.length + ' 种，其中结论为假的有 ' + a.counters.length + ' 种。')}</p>
     </div>
-    <div className="modal-foot"><button className="primary" onClick={table}>{t('View truth table', '查看真值表')}<Icon name="arrow" size={16} /></button></div>
+    <div className="modal-foot evidence-actions">
+      <button className="secondary" onClick={explore}>{a.valid ? t('Test premises', '测试前提') : t('Compare worlds', '比较可能世界')}</button>
+      <button className="primary" onClick={table}>{t('View truth table', '查看真值表')}<Icon name="arrow" size={16} /></button>
+    </div>
   </>
 }

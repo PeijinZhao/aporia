@@ -436,6 +436,277 @@ textarea{resize:vertical;min-height:110px;line-height:1.65}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
+
+/* The inspector, table and map all share one selection. */
+.brand small{align-self:center;font:11px var(--mono);color:#b9abe0;letter-spacing:0;border-radius:5px;border:1px solid #403753;padding:3px 6px}
+.brand{padding-right:clamp(28px,4.1vw,72px)}
+.top-inner{height:66px}
+.hero{height:clamp(126px,16.5vh,174px)}
+.heading{min-width:0;max-width:51%}
+.heading .case-name{display:flex;gap:9px;color:#b3aec5;font-size:14px;max-width:100%;margin-top:10px}
+.case-name svg:first-child{color:#b79bff}
+.views{gap:clamp(18px,1.8vw,30px)}
+.graph .panel-bar{gap:6px}
+.graph-tools{gap:8px}
+.graph .panel-bar,.analysis .panel-bar{height:57px}
+.notation{gap:14px;min-height:63px}
+.formal-mark{font:23px/1 var(--serif);color:#a697cc;opacity:.8}
+.notation>.math{min-width:0;max-height:115px;overflow:auto;scrollbar-width:thin}
+.notation .icon-btn{margin:0}
+.lab-button,.trace-btn{display:inline-flex;align-items:center;gap:7px;border-radius:7px;font-size:13px;font-weight:500}
+.lab-button{margin-left:auto;min-height:34px;padding:6px 12px;color:#d1bcff;background:#aa8af91c;border:1px solid #a384ef4a}
+.lab-button:hover{background:#aa8af92b;border-color:#ba9bff92}
+.trace-btn{font-size:12.5px;color:#bbb7d0;padding:6px 9px;border:1px solid #373444;background:#1a1a24}
+.trace-btn:hover{color:#d3c4ff;border-color:#7d689d}
+.map-trace{position:absolute;right:59px;bottom:16px;height:34px;z-index:2}
+.map .junction:hover{box-shadow:0 0 20px #b295ff66;border-color:#bea4ff;color:white}
+.map .node{transition:border-color .2s,background-color .2s,box-shadow .2s}
+.map .links path{transition:stroke .2s}
+.map .node:focus-visible{outline-offset:4px}
+.map .node.goal{padding-top:12px}
+.map .node.goal.no{background:linear-gradient(125deg,#302027,#281c28);box-shadow:0 0 32px #e8526516}
+.map .node.goal.yes{background:linear-gradient(125deg,#1e312f,#182626);box-shadow:0 0 32px #61deac0a}
+footer{padding:13px 0 20px;gap:16px}
+footer .import{margin-left:auto}
+footer .export{margin-left:0}
+footer .history,.table-page,.table-filters,.trace-tabs,.world-head,.world-caption,.world-line,.lab-summary,.lab-result>div,.lab-result .math,.subsets>div,.table-bottom,.spectrum-key,.spectrum-key>span,.spectrum-line,.keys>div{display:flex;align-items:center}
+footer .history{gap:5px}
+footer .history .icon-btn{border:1px solid var(--line);height:28px;width:31px;color:#c8c6d7}
+footer .history .icon-btn:hover:not(:disabled){color:var(--purple)}
+footer .history .icon-btn:disabled{opacity:.48}
+footer button{gap:7px}
+.keys>div{margin:8px 0;gap:14px;color:var(--soft);font-size:13px}
+kbd{font:12px var(--mono);color:#c5b2fc;background:#211e30;padding:5px 8px;border:1px solid #3f3655;border-radius:6px;min-width:105px}
+.insights{padding-block:20px}
+.diagnosis{padding-bottom:18px}
+.diagnosis p{margin-top:7px}
+.assignments{padding:16px 0 18px}
+.assign{margin-top:11px}
+.spectrum{display:block;color:var(--soft);width:100%;margin-top:16px}
+.spectrum-line{height:5px;gap:3px;width:100%;overflow:hidden;border-radius:4px}
+.spectrum-line span{height:100%;border-radius:2px;min-width:3px}
+.spectrum-key{flex-wrap:wrap;gap:5px 10px;justify-content:space-between;margin-top:8px}
+.spectrum-key>span{font-size:11.5px;color:#b2b1c3;gap:5px}
+.spectrum-key b{font-size:12px;font-variant-numeric:tabular-nums;font-weight:600;color:#d2cfdf}
+.spectrum-key i{height:6px;width:6px;border-radius:50%}
+.spectrum .counter{background:#f48a95}
+.spectrum .support{background:#74d3ad}
+.spectrum .excluded{background:#68667d}
+.spectrum:hover .spectrum-key>span{color:white}
+.spectrum:hover .spectrum-line{filter:brightness(1.2)}
+.table-tools{padding:14px 18px;gap:10px;font-size:12px}
+.table-tools .csv{gap:5px;color:#cdbaff}
+.table-tools .csv:hover{color:white}
+.table-filters{gap:6px}
+.table-filters button,.subsets button,.trace-tabs button{border-radius:6px;border:1px solid #363441;color:#b8b5c7;padding:6px 10px;font-size:12px;background:#191923}
+.table-filters button:hover,.subsets button:hover,.trace-tabs button:hover{border-color:#695d8d;color:white}
+.table-filters [aria-pressed="true"],.subsets [aria-pressed="true"],.trace-tabs [aria-pressed="true"]{background:#322948;color:#d5c1ff;border-color:#746098}
+.table-bottom{min-height:50px;justify-content:space-between;gap:10px;font-size:12px;color:var(--quiet);padding:10px 22px;font-variant-numeric:tabular-nums}
+.table-bottom>button{color:#ccb9ff}
+.table-page{gap:9px;white-space:nowrap}
+.table-wrap{scrollbar-color:#4e465d transparent;scrollbar-width:thin}
+.table-wrap th .math{display:block;max-width:300px;white-space:normal}
+.table-wrap td:first-child,.table-wrap th:first-child{position:sticky;left:0;background:#191923}
+.table-wrap th:first-child{z-index:2}
+.table-wrap tr.selected td:first-child{background:#2a243f}
+/* Adjacent cells in the map of assignments differ in one bit. */
+.worlds{display:flex;flex-direction:column;flex:1;min-height:420px;background:#101018;gap:13px;padding:20px 24px}
+.world-head,.world-caption,.world-line,.lab-result>div{justify-content:space-between;gap:12px}
+.world-head>div{min-width:0}
+.world-order{font:italic 18px Georgia,serif;color:#cec1f2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:3px}
+.grid-viewport{display:flex;position:relative;flex:1 0 160px;min-height:160px;overflow:auto;background-image:radial-gradient(circle,#2f2e39 .8px, transparent 1px);background-size:22px 22px;scrollbar-width:thin;scrollbar-color:#4c4563 transparent}
+.world-grid{width:100%;display:grid;gap:9px;margin:auto;padding:6px}
+.world-grid button{flex-direction:column;gap:4px;min-width:0;min-height:64px;border-radius:9px;border:1px solid #373746;font-size:19px;font-family:var(--mono);line-height:1.4}
+.world-grid small{font:12px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.world-grid .counter{color:#ffabb2;background:#301e29;border-color:#78464f}
+.world-grid .support{color:#8de2c1;background:#182f2b;border-color:#336a58}
+.world-grid .excluded{color:#b1b0c3;background:#1d1d28}
+.world-grid button.contrast{border:1px dashed currentColor}
+.world-grid button[aria-pressed="true"]{outline:2px solid currentColor;outline-offset:1px;border-color:transparent}
+.world-grid button:hover,.world-grid button:focus-visible{transform:translateY(-1px);filter:brightness(1.26);border-color:currentColor}
+.world-grid.compact{gap:6px}
+.world-grid.compact button{min-height:29px;border-radius:5px;font-size:12px}
+.world-grid.miniature{gap:4px}
+.world-grid.miniature button{min-height:19px;font-size:11px;line-height:1;border-radius:4px}
+.world-caption{color:#a09db4;font-size:11.5px;flex-wrap:wrap;gap:4px 9px}
+.world-comparison{padding:14px 17px;border:1px solid #373348;border-radius:10px;background:#191824}
+.world-line{flex-wrap:wrap;justify-content:flex-start;font-size:13px}
+.world-line>b,.world-line>span{color:#b2a6d9;font:12px var(--mono)}
+.world-line>span{margin-left:auto;letter-spacing:2px}
+.world-line .counter{color:var(--red)}
+.world-line .support{color:var(--green)}
+.world-line .excluded{color:var(--soft)}
+.world-comparison p{margin:8px 0 0;color:var(--soft);font-size:13px;line-height:1.65;overflow-wrap:anywhere}
+.world-comparison p b{margin-inline-start:5px;color:#d2bcff;font:italic 17px Georgia,serif}
+.jump-world{margin-top:10px;display:flex;flex-wrap:wrap;gap:5px 8px;justify-content:flex-start;font-size:13px;color:#d0baff;width:100%;text-align:left;white-space:normal}
+.jump-world small{margin-left:auto;font-size:12px;color:var(--quiet)}
+/* Evaluation trace and premise experiments. */
+.trace-tabs{gap:7px;flex-wrap:wrap;margin:16px 0}
+.trace-rows>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) auto;gap:12px;color:var(--soft);font-size:13px;padding:12px 10px;align-items:center;border-bottom:1px solid #302f3d;overflow-wrap:anywhere}
+.trace-rows .math{font-size:19px;color:var(--white)}
+.trace-rows>div:last-child{background:#b89aff0e;border-radius:5px;border-bottom:0}
+.hypothesis.secondary{display:flex;margin:8px 0;width:100%;gap:9px;justify-content:flex-start;white-space:normal;padding-block:6px;text-align:left}
+.hypothesis small{margin-left:auto;text-align:right;font-weight:400;font-size:12px;color:var(--quiet)}
+.hypothesis .math{min-width:0}
+.lab>p:first-child{margin-top:0}
+.lab-summary{gap:10px;margin:18px 0}
+.lab-summary>div{flex:1;background:#100f18;border-radius:8px;padding:12px 14px;border:1px solid #2e2e3c}
+.lab-summary small{display:block;font-size:12px;color:var(--quiet);margin-bottom:5px}
+.lab-summary b{font:22px/1.2 var(--serif);color:#dfd2ff}
+.lab-list{display:grid;gap:7px}
+.premise-choice{padding:12px 14px;display:grid;grid-template-columns:18px 21px minmax(0,1fr) auto;text-align:left;white-space:normal;border:1px solid var(--line);border-radius:8px;background:#181821;gap:10px}
+.premise-choice[aria-pressed="true"]{border-color:#4d426b;background:#211e2e}
+.premise-choice:hover{border-color:#927bc4}
+.check-box{display:grid;place-items:center;width:17px;height:17px;border-radius:5px;border:1px solid #575368}
+.premise-choice[aria-pressed="true"] .check-box{background:var(--purple);color:#201933;border-color:transparent}
+.premise-choice .number{font:12px var(--mono);color:var(--quiet)}
+.premise-choice .math{font-size:19px;line-height:1.3}
+.premise-choice small{display:block;overflow-wrap:anywhere;color:var(--soft);font-size:12.5px}
+.premise-choice .effect{color:#b3a5d9;font-size:12px}
+.premise-choice[aria-pressed="false"] .math{color:var(--quiet);text-decoration:line-through}
+.lab-result{margin-top:14px;padding:13px 15px;background:#101018;border:1px solid #323041;border-radius:9px}
+.lab-result>div{font-size:14px;flex-wrap:wrap}
+.lab-result .math{font-size:21px;color:#dccbff;min-width:0;display:block}
+.lab-result p{font-size:13px;overflow-wrap:anywhere;margin:5px 0 0}
+.lab .micro{margin-top:8px}
+.subsets{padding-top:16px;border-top:1px solid #323242;margin-top:18px}
+.subsets h3{font-size:15px}
+.subsets p,.lab .assumption p{font-size:13px;margin:6px 0 10px}
+.subsets>div{flex-wrap:wrap;gap:7px}
+.reset-lab{margin:0 auto 0 0}
+@media(max-height:810px) and (min-width:981px){
+  .top-inner{height:58px}
+  .hero{height:clamp(104px,14.8vh,121px)}
+  .graph .panel-bar,.analysis .panel-bar{height:51px}
+  .heading .case-name{margin-top:6px;font-size:13px}
+  .insights{padding-block:15px}
+  .spectrum{margin-top:12px}
+  .assignments{padding:9px 0 13px}
+  .diagnosis{padding-bottom:13px}
+  .assign{margin-top:8px}
+  .notation{min-height:54px}
+  .notice{padding:11px 13px}
+  .find{min-height:39px;margin-top:13px}
+  footer{padding:9px 0 13px}
+}
+@media(max-width:1190px){
+  .brand small{display:none}
+  .views{gap:17px}
+  .graph-tools{gap:6px}
+  .graph .panel-bar{padding-inline:17px 12px}
+  .views button{font-size:13px;gap:6px}
+  .spectrum-key>span{font-size:11px}
+  .notice{padding-inline:13px}
+}
+@media(min-width:981px) and (max-width:1060px){
+  .views{gap:14px}
+  .edit span{display:none}
+  .edit{width:32px;padding:0}
+}
+@media(max-width:980px){
+  .brand{padding-right:23px}
+  .assignments{padding:0}
+  .diagnosis{padding-bottom:0}
+  .hero{height:128px}
+  .spectrum{margin-top:13px}
+  .map-trace{font-size:12px}
+  .insight-bottom{margin-top:0}
+}
+@media(max-width:760px){
+  .top-inner{height:auto}
+  .heading{max-width:60%}
+  .hero{height:112px}
+  .graph .panel-bar,.analysis .panel-bar{height:51px}
+  .views{gap:14px}
+  .graph .panel-bar{padding-inline:13px 10px}
+  .heading .case-name{font-size:12.5px;gap:6px}
+  .graph-tools{gap:3px}
+  .diagnosis{padding-bottom:16px}
+  .notation{min-height:56px;gap:10px}
+  .worlds{padding:17px;gap:10px}
+  .table-tools{padding:12px 14px;gap:10px}
+  .table-filters button{font-size:11px;padding:5px 7px}
+  .table-bottom{padding:10px 14px;font-size:11px}
+  footer{gap:14px}
+  footer button{font-size:12.5px}
+}
+@media(max-width:550px){
+  .top-inner{padding-inline:3px}
+  .heading{max-width:64%}
+  .hero{height:104px}
+  .heading .case-name{font-size:12px}
+  .views button{font-size:12px;gap:4px}
+  .views{gap:14px}
+  .views svg,.formal-mark{display:none}
+  .graph .panel-bar{padding-inline:11px 7px}
+  .graph-tools{gap:1px}
+  .notation{gap:7px;padding-inline:12px 10px}
+  .notation>.math{font-size:18px;line-height:1.45}
+  .lab-button{font-size:11.5px;gap:5px;padding:5px 8px;min-height:33px}
+  .map-trace{bottom:11px;right:52px;font-size:11px}
+  .map .node.goal{padding-block:10px}
+  .worlds{padding:14px;gap:11px}
+  .world-grid small{font-size:10px;white-space:normal}
+  .world-grid button{font-size:15px}
+  .world-grid.compact button{font-size:11px}
+  .world-grid.compact{gap:4px}
+  .world-caption{font-size:10.5px}
+  .world-comparison{padding:12px}
+  .world-comparison p,.jump-world{font-size:12px}
+  .table-tools .csv{margin-left:auto}
+  .table-tools .table-filters{order:3;flex-basis:100%}
+  .table-filters button{flex:1}
+  .table-bottom>span:last-child{max-width:66%}
+  footer{flex-wrap:wrap;gap:9px;padding-inline:2px}
+  footer button{font-size:11.5px;gap:4px}
+  .history{flex:1}
+  footer .history .icon-btn{width:25px;height:27px}
+  .lab-summary{gap:6px}
+  .lab-summary>div{padding:10px 7px}
+  .lab-summary small{font-size:10.5px}
+  .lab-summary b{font-size:19px}
+  .premise-choice{padding:10px;grid-template-columns:17px 17px minmax(0,1fr);gap:5px 8px}
+  .premise-choice .effect{grid-column:3}
+  .trace-rows>div{padding:9px 5px;gap:7px;font-size:12px}
+  .trace-rows .math{font-size:16px}
+}
+@media(max-width:425px){
+  .views{gap:10px}
+  .views button{font-size:11.5px}
+  .graph-tools .icon-btn,.graph-tools .edit{width:25px}
+  footer .import svg,footer .export svg,footer button[title] + button svg{display:none}
+  footer .history button[title] + button svg{display:block}
+  footer{gap:7px}
+}
+@media(max-width:375px){
+  .views{gap:8px}
+  .graph .panel-bar{gap:3px;padding-left:8px}
+  .map-trace{font-size:0;gap:0}
+  .lab-button svg{display:none}
+  .hero h1{font-size:25px}
+  footer .history{flex-basis:100%}
+  footer .import{margin:0}
+  footer{justify-content:space-between}
+}
+.syntax-help{margin-top:14px;color:var(--soft);font-size:13px}
+.syntax-help summary{cursor:pointer;color:#c4b0ff}
+.syntax-help p{font-size:13px}
+
+/* Keep the logical verdict within reach when the inspector stacks below the map. */
+.math i.occurrence{color:#fff;background:#7f5db3;border-radius:3px;box-shadow:0 0 0 2px #7f5db3}
+.small-verdict{display:none}
+.evidence-actions{flex-wrap:wrap}
+@media(max-width:980px){
+  .small-verdict{display:flex;align-items:center;gap:10px;font-size:13px;color:#dbd3ee;margin:0 0 13px;max-width:100%;text-align:left}
+  .small-verdict>span:nth-child(2){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .small-verdict:hover{color:#fff}
+}
+@media(max-width:375px){
+  .evidence-actions button,.evidence-actions .primary{min-height:37px;font-size:12px;padding:0 7px}
+  .evidence-actions svg{display:none}
+}
+.premise-choice .assumption-label{display:inline-block;margin-left:10px;padding:2px 6px;color:#dbcbff;background:#ad8cff1c;border:1px solid #ad8cff31;border-radius:4px;font-size:11px;vertical-align:2px}
+.premise-choice .effect{max-width:170px}
 </style>
 </head>
 <body>
@@ -794,6 +1065,7 @@ exports.Evidence = Evidence;
 const React = __importStar(require("react"));
 const logic_1 = require("./logic");
 const visuals_1 = require("./visuals");
+const explore_1 = require("./explore");
 const language_1 = require("./language");
 const patterns = {
     affirm: ['Affirming the consequent', '肯定后件'],
@@ -804,22 +1076,24 @@ const patterns = {
     chain: ['Hypothetical syllogism', '假言三段论'],
     conflict: ['Inconsistent premises', '前提不相容']
 };
-const patternName = (a, zh) => (patterns[a.pattern] ?? (a.valid ? ['Valid inference', '推理有效'] : ['Invalid inference', '推理无效']))[Number(zh)];
+const patternName = (a, zh) => (a.relation === 'refuted' ? ['Conclusion ruled out', '结论必然为假'] : patterns[a.pattern] ?? (a.valid ? ['Valid inference', '推理有效'] : ['Invalid inference', '推理无效']))[Number(zh)];
 exports.patternName = patternName;
 function verdict(a, zh) {
     return a.inconsistent ? (zh ? '前提矛盾' : 'Inconsistent') : a.valid ? (zh ? '有效' : 'Valid') : (zh ? '无效' : 'Invalid');
 }
 function explain(a, zh) {
     const t = (en, cn) => zh ? cn : en;
-    const rule = a.p.find(p => p.kind === 'binary' && p.op === '→');
-    const x = rule?.kind === 'binary' ? (0, logic_1.format)(rule.left) : '', y = rule?.kind === 'binary' ? (0, logic_1.format)(rule.right) : '';
+    const rule = (0, logic_1.fallacyRule)(a);
+    const x = rule ? (0, logic_1.format)(rule.left, 3) : '', y = rule ? (0, logic_1.format)(rule.right, 3) : '';
+    if (a.relation === 'refuted')
+        return t('Every assignment satisfying the premises makes the conclusion false. Its negation follows.', '只要所有前提成立，结论必然为假。这些前提推出了结论的否定。');
     switch (a.pattern) {
         case 'affirm': return t(x + ' implies ' + y + ', but knowing that ' + y + ' is true does not establish that ' + x + ' is true.', x + ' 能推出 ' + y + '，但仅凭 ' + y + ' 为真，无法推出 ' + x + ' 为真。');
         case 'deny': return t('If ' + x + ' is false, the conditional leaves ' + y + ' open. Another condition could still make it true.', x + ' 为假时，条件句并未限定 ' + y + ' 的真假。它仍可能因其他条件成立而为真。');
         case 'mp': return t('The conditional and its antecedent together guarantee the consequent.', '条件句成立且前件为真，所以后件必然为真。');
         case 'mt': return t('If the consequent is false, the antecedent must also be false for the conditional to hold.', '若条件句成立而后件为假，则前件必然为假。');
         case 'ds': return t('At least one alternative is true. Ruling out one leaves the other.', '至少有一个选项为真。已排除其中一个，所以另一个必然为真。');
-        case 'chain': return t('The first conditional leads to the second. Together they support the final implication.', '第一个条件句的后件是第二个的前件。两者相接即可推出结论。');
+        case 'chain': return t('One conditional supplies the antecedent of the other. Linking them gives the conclusion.', '一个条件句的后件是另一个条件句的前件。两者相接即可推出结论。');
         case 'conflict': return t('No assignment satisfies all premises. The inference is vacuously valid.', '没有任何赋值能让所有前提同时成立。这个推理在形式上空真有效。');
         default: return a.valid ? t('The conclusion holds in every world in which all premises hold.', '只要所有前提成立，结论就成立。') : t('At least one assignment makes every premise true and the conclusion false.', '至少有一种赋值能让所有前提为真而结论为假。');
     }
@@ -827,7 +1101,7 @@ function explain(a, zh) {
 function worldLabel(row, a, zh) {
     return a.names.map(name => name + ' = ' + (row.world[name] ? (zh ? '真' : 'True') : (zh ? '假' : 'False'))).join(', ') || (zh ? '无变量' : 'No variables');
 }
-function Assignments({ a, arg, row, zh, pick }) {
+function Assignments({ a, arg, row, zh, pick, light }) {
     const t = (en, cn) => zh ? cn : en;
     function set(name, value) {
         const i = a.names.indexOf(name);
@@ -841,7 +1115,7 @@ function Assignments({ a, arg, row, zh, pick }) {
                 React.createElement(visuals_1.Icon, { name: "reset", size: 16 }))),
         a.names.map(name => {
             const val = row.world[name];
-            return React.createElement("div", { className: "assign", key: name },
+            return React.createElement("div", { className: "assign", key: name, onMouseEnter: () => light(name), onMouseLeave: () => light(''), onFocus: () => light(name), onBlur: () => light('') },
                 React.createElement("span", { className: "variable", title: name }, name),
                 React.createElement("span", { className: "meaning", title: arg.labels[name] || name }, arg.labels[name] || t('Proposition ', '命题 ') + name),
                 React.createElement("div", { className: "binary", role: "group", "aria-label": name }, [true, false].map(v => React.createElement("button", { key: String(v), "aria-label": name + ' ' + (v ? t('True', '真') : t('False', '假')), "aria-pressed": val === v, className: (val === v) ? String(v) : '', onClick: () => set(name, v) }, v ? t('True', '真') : t('False', '假')))));
@@ -854,7 +1128,7 @@ function Status({ a, zh }) {
         React.createElement("span", null),
         verdict(a, zh));
 }
-function AnalysisPanel({ a, arg, row, zh, pick, inspect }) {
+function AnalysisPanel({ a, arg, row, zh, pick, inspect, worlds, light }) {
     const t = (en, cn) => zh ? cn : en;
     const bad = row.truth.map((v, i) => v ? 0 : i + 1).filter(Boolean);
     const note = a.inconsistent ? [
@@ -875,8 +1149,9 @@ function AnalysisPanel({ a, arg, row, zh, pick, inspect }) {
             React.createElement("div", { className: "diagnosis" },
                 React.createElement("div", { className: "eyebrow" }, a.inconsistent ? t('Consistency', '一致性') : a.valid ? t('Inference rule', '推理规则') : a.pattern === 'general' ? t('Logical validity', '逻辑有效性') : t('Logical fallacy', '逻辑谬误')),
                 React.createElement("h3", null, (0, exports.patternName)(a, zh)),
-                React.createElement("p", null, explain(a, zh))),
-            React.createElement(Assignments, { a, arg, row, zh, pick }),
+                React.createElement("p", null, explain(a, zh)),
+                React.createElement(explore_1.Spectrum, { a: a, zh: zh, onOpen: worlds })),
+            React.createElement(Assignments, { a, arg, row, zh, pick, light }),
             React.createElement("div", { className: "insight-bottom" },
                 React.createElement("div", { role: "status", className: 'notice ' + (a.inconsistent ? 'amber' : row.counter ? 'false' : row.holds ? 'true' : 'neutral') },
                     React.createElement(visuals_1.Icon, { name: a.inconsistent ? 'warning' : row.counter ? 'target' : row.holds ? 'valid' : 'info', size: 20 }),
@@ -887,26 +1162,8 @@ function AnalysisPanel({ a, arg, row, zh, pick, inspect }) {
                     React.createElement(visuals_1.Icon, { name: a.valid ? 'layers' : 'search', size: 19 }),
                     a.inconsistent ? t('Inspect conflict', '检查冲突') : a.valid ? t('Inspect proof', '查看有效性证明') : t('Find counterexample', '寻找反例')))));
 }
-// Test the converse as a possible extra premise. Require a consistent proof
-// before offering it. Only the user can decide whether it is defensible.
-function withConverse(arg, a) {
-    if (a.pattern !== 'affirm' && a.pattern !== 'deny')
-        return;
-    for (const x of a.p) {
-        if (x.kind !== 'binary' || x.op !== '→')
-            continue;
-        const formula = (0, logic_1.format)({ ...x, left: x.right, right: x.left });
-        if (formula.length > logic_1.MAX_LENGTH)
-            continue;
-        const candidate = { ...arg, premises: [...arg.premises, { formula, text: '', assumption: true }] };
-        const verified = (0, logic_1.check)(candidate);
-        if (verified.valid && !verified.inconsistent)
-            return candidate;
-    }
-}
-function Evidence({ arg, a, row, zh, pick, table, propose, socrates }) {
+function Evidence({ arg, a, row, zh, pick, table, propose, socrates, explore }) {
     const t = (en, cn) => zh ? cn : en;
-    const candidate = withConverse(arg, a);
     const group = a.inconsistent ? a.rows : a.valid ? a.models : a.counters;
     const which = group.findIndex(r => r.i === row.i);
     const pos = Math.max(0, which);
@@ -943,15 +1200,10 @@ function Evidence({ arg, a, row, zh, pick, table, propose, socrates }) {
                     React.createElement("span", null, s.text || (0, language_1.describe)(expr, arg.labels, zh)),
                     React.createElement("strong", { className: val ? 'true' : 'false' }, val ? t('True', '真') : t('False', '假')));
             }),
-            candidate && React.createElement("div", { className: "assumption" },
-                React.createElement("h3", null, t('What would close the gap?', '什么假设可以补足推理？')),
-                React.createElement("p", null, t('Adding the converse makes this argument valid. You would still need a reason to accept that extra premise.', '加入逆命题后，推理在形式上有效。你仍然需要为这个额外前提提供独立的理由。')),
-                React.createElement("button", { className: "secondary", onClick: () => propose(candidate) },
-                    t('Try assuming', '尝试加入假设'),
-                    React.createElement(visuals_1.MathText, { value: candidate.premises.at(-1).formula }),
-                    React.createElement(visuals_1.Icon, { name: "arrow", size: 16 }))),
+            React.createElement(explore_1.Assumptions, { arg, a, zh, propose }),
             React.createElement("p", { className: "note" }, t('Assignments checked · ' + a.rows.length + '. All premises hold in ' + a.models.length + '. The conclusion fails in ' + a.counters.length + ' of those.', '已遍历 ' + a.rows.length + ' 种赋值。前提全真的有 ' + a.models.length + ' 种，其中结论为假的有 ' + a.counters.length + ' 种。'))),
-        React.createElement("div", { className: "modal-foot" },
+        React.createElement("div", { className: "modal-foot evidence-actions" },
+            React.createElement("button", { className: "secondary", onClick: explore }, a.valid ? t('Test premises', '测试前提') : t('Compare worlds', '比较可能世界')),
             React.createElement("button", { className: "primary", onClick: table },
                 t('View truth table', '查看真值表'),
                 React.createElement(visuals_1.Icon, { name: "arrow", size: 16 }))));
@@ -1002,6 +1254,7 @@ const visuals_1 = require("./visuals");
 const map_1 = require("./map");
 const analysis_1 = require("./analysis");
 const editor_1 = require("./editor");
+const explore_1 = require("./explore");
 const storage_1 = require("./storage");
 function Modal({ title, close, children, wide }) {
     const ref = React.useRef(null);
@@ -1032,15 +1285,23 @@ function Guide({ zh }) {
         React.createElement("p", null, t('An argument fails if even one assignment makes every premise true and the conclusion false. A green premise only tells you about the selected assignment. The verdict covers every assignment.', '只要有一种赋值使前提全真、结论为假，推理就无效。绿色的前提只代表它在当前赋值下成立。有效性判断会检查所有赋值。')),
         React.createElement("p", null, t('Try the Socrates example. Switch P to True, then find the counterexample. Edit the second premise to P and the conclusion to Q to see modus ponens.', '打开苏格拉底示例。把 P 切换为真，再寻找反例。把第二个前提改成 P、结论改成 Q，就能得到肯定前件式。')),
         React.createElement("h3", null, t('How to edit', '编辑方法')),
-        React.createElement("p", null, t('Click a node to edit it. Drag a node to move it. Select a row in the truth table to set all values at once. The fit control restores the original layout.', '点击节点进入编辑，拖动节点调整位置。在真值表中选中一行即可同步所有真值。点击适应视图按钮恢复布局。')),
+        React.createElement("p", null, t('Click a node to edit it. Drag a node or focus it and use the arrow keys. Hold Shift for finer steps. Select a row in the truth table to set all values at once. The fit control restores the original layout.', '点击节点进入编辑，拖动节点调整位置，也可以聚焦节点后用方向键移动，按住 Shift 可微调。在真值表中选中一行即可同步所有真值。点击适应视图按钮恢复布局。')),
         React.createElement("div", { className: "ops" }, ['¬', '∧', '∨', '→', '↔'].map((op, i) => React.createElement("div", { key: op },
             React.createElement("b", null, op),
             React.createElement("span", null, (zh ? ['否定', '合取', '包含性析取', '实质蕴涵', '双条件'] : ['Negation', 'Conjunction', 'Inclusive or', 'Implication', 'Equivalence'])[i]),
             React.createElement("code", null, ['!   ~   NOT', '&   AND', '|   OR', '->   IMPLIES', '<->   IFF'][i])))),
         React.createElement("p", null, t('Precedence is highest at the top. Implication groups to the right. Use parentheses to group equivalences. Identifiers are case-insensitive Latin letters followed by letters, digits or underscores. TRUE and FALSE are constants.', '上表从高到低排列优先级。蕴涵向右结合。双条件连用时请加括号。命题名以英文字母开头，可含字母、数字和下划线，不区分大小写。TRUE 和 FALSE 是常量。')),
+        React.createElement("h3", null, t('Explore the argument', '探索论证')),
+        React.createElement("p", null, t('Worlds arranges assignments in Gray code order. Neighbors differ by one value. The outlined alternative uses the fewest flips to reverse the conclusion while keeping the premises true. If a premise fails, the alternative instead satisfies all premises.', '可能世界按格雷码排列，相邻格仅差一个真值。虚线框表示保持前提全真、翻转结论需要改动最少的赋值。如果当前有前提为假，虚线框会定位最近的前提全真赋值。')),
+        React.createElement("p", null, t('Premise lab tests any subset. A minimal set loses its property when you remove any one member. Suggested hypotheses are conditional experiments. Check their factual basis yourself.', '前提实验室可以测试任意组合。最小组中的每个成员都不可删除。建议添加的假设仅用于推演，需另行核实。')),
+        React.createElement("div", { className: "keys" }, [['1 / 2 / 3', t('Map, worlds, table', '论证图、可能世界、真值表')], ['N / E / L', t('New, edit, premise lab', '新建、编辑、前提实验室')], ['⌘ / Ctrl + Z', t('Undo, add Shift to redo', '撤销，加 Shift 重做')]].map(([k, v]) => React.createElement("div", { key: k },
+            React.createElement("kbd", null, k),
+            v))),
+        React.createElement("h3", null, t('Is it still the same ship?', '它还是原来那艘船吗？')),
+        React.createElement("p", null, t('Open The ship of Theseus in Examples and press L. Leave the two observations on. Switch off assumption 4, then try switching off only 3. Which criterion for identity would you defend? Turn both off to see what the observations alone establish.', '选择「示例 → 忒修斯之船」，打开前提实验室。保留前两条观察，先只关闭假设 4，再只关闭假设 3。你愿意为哪种同一性标准辩护？再把两条假设都关闭，看看仅靠观察能得出什么。')),
         React.createElement("h3", null, t('What APORIA verifies', '验证范围')),
         React.createElement("p", null, t('One conclusion, 1–6 premises and up to 10 propositions. A marked assumption counts as a premise. No models of the premises means vacuous validity. Text drafts use a few English and Chinese patterns. Check the formulas and facts yourself.', '支持一个结论、1–6 个前提和最多 10 个命题。标记为假设的陈述同样计入前提。如果前提没有模型，论证空真有效。文本转换使用有限的中英文规则，请自行核对公式和事实。')),
-        React.createElement("p", null, t('The playground runs locally. Only bookmarked arguments are stored, in this browser. Export a Markdown report to keep a separate copy.', '所有计算都在本地进行。只有主动收藏的论证才保存在当前浏览器中。可导出 Markdown 报告进行备份。')));
+        React.createElement("p", null, t('The playground runs locally. Bookmarks and the language preference use this browser’s storage. JSON files reopen with editable formulas and the selected world. Export analysis creates a Markdown report.', '所有计算都在本地进行。浏览器保存收藏和语言偏好。JSON 文件可恢复公式和当前赋值，导出分析会生成 Markdown 报告。')));
 }
 function freshRow(arg) {
     const a = (0, logic_1.check)(arg);
@@ -1051,8 +1312,18 @@ function initial(zh, index = 0) {
     return { id: '', arg, source: index, row: freshRow(arg) };
 }
 function App() {
-    const [zh, setZh] = React.useState(false);
-    const [current, setCurrent] = React.useState(() => initial(false));
+    const [zh, setZh] = React.useState(() => {
+        try {
+            return localStorage.getItem('aporia:language') === 'zh';
+        }
+        catch {
+            return false;
+        }
+    });
+    const [current, setCurrent] = React.useState(() => initial(zh));
+    const [past, setPast] = React.useState([]);
+    const [future, setFuture] = React.useState([]);
+    const upload = React.useRef(null);
     const { arg, row: index, source, id } = current;
     const a = React.useMemo(() => (0, logic_1.check)(arg), [arg]);
     const row = a.rows[index] ?? a.rows[0];
@@ -1061,6 +1332,7 @@ function App() {
     const [field, focus] = React.useState(0);
     const [proposal, suggest] = React.useState(null);
     const [full, expand] = React.useState(false);
+    const [highlight, light] = React.useState('');
     const [toast, notify] = React.useState('');
     const [saved, save] = React.useState([]);
     const [remove, confirm] = React.useState('');
@@ -1070,15 +1342,55 @@ function App() {
     const pick = (i) => setCurrent(old => ({ ...old, row: i }));
     function edit(i) { focus(i); open('edit'); }
     function close() { open(null); confirm(''); suggest(null); }
-    function load(next) {
-        setCurrent(next);
+    function replace(next) {
+        setCurrent(next.source < 0 ? next : { ...next, arg: (0, language_1.example)(next.source, zh) });
         setView('map');
         close();
         expand(false);
+        light('');
         revise(v => v + 1);
     }
+    // History covers structural changes. Exploring truth assignments does not
+    // consume undo slots, but the active world travels with each snapshot.
+    function load(next) {
+        setPast(items => [...items.slice(-31), current]);
+        setFuture([]);
+        replace(next);
+    }
+    function undo() {
+        if (!past.length)
+            return;
+        setPast(past.slice(0, -1));
+        setFuture([...future, current]);
+        replace(past[past.length - 1]);
+    }
+    function redo() {
+        if (!future.length)
+            return;
+        setFuture(future.slice(0, -1));
+        setPast([...past, current]);
+        replace(future[future.length - 1]);
+    }
+    function propose(candidate) {
+        suggest(candidate);
+        edit(arg.premises.length);
+    }
+    async function importCase(file) {
+        if (!file)
+            return;
+        try {
+            if (file.size > storage_1.MAX_CASE_BYTES)
+                throw Error();
+            const incoming = (0, storage_1.parseCase)(await file.text());
+            load(incoming);
+            notify(t('Case opened. Save to bookmark it.', '已打开论证，点击书签即可收藏。'));
+        }
+        catch {
+            notify(t('Cannot open this case. Use a valid APORIA JSON file up to 96 KiB.', '无法读取。请使用不超过 96 KiB 的 APORIA JSON 文件。'));
+        }
+    }
     function storageMessage() {
-        return t('Browser storage unavailable. Export the analysis to keep a copy.', '浏览器存储不可用，请导出分析报告以保留副本。');
+        return t('Browser storage unavailable. Save JSON to keep an editable copy.', '浏览器存储不可用，请保存 JSON 以保留可编辑副本。');
     }
     function refresh() {
         try {
@@ -1115,11 +1427,15 @@ function App() {
     }
     function changeLanguage() {
         setZh(!zh);
+        try {
+            localStorage.setItem('aporia:language', !zh ? 'zh' : 'en');
+        }
+        catch { /* session only */ }
         if (source >= 0)
             setCurrent({ ...current, arg: (0, language_1.example)(source, !zh) });
     }
     function inspect() {
-        const best = a.counters[0] ?? a.models[0];
+        const best = (0, logic_1.nearest)(row, a.counters.length ? a.counters : a.models);
         if (best && !(a.valid ? row.holds : row.counter))
             pick(best.i);
         open('evidence');
@@ -1142,19 +1458,44 @@ function App() {
         const timer = window.setTimeout(() => notify(''), 2700);
         return () => clearTimeout(timer);
     }, [toast]);
-    React.useEffect(() => {
+    React.useLayoutEffect(() => {
         const key = (e) => {
-            if (modal || e.metaKey || e.altKey || e.ctrlKey)
+            if (modal || e.altKey || e.repeat || e.isComposing || e.defaultPrevented)
                 return;
+            if (e.target instanceof HTMLElement && (e.target.isContentEditable || e.target.closest('input, textarea, select')))
+                return;
+            if (e.metaKey || e.ctrlKey) {
+                if (e.key.toLowerCase() === 'z') {
+                    e.preventDefault();
+                    if (e.shiftKey)
+                        redo();
+                    else
+                        undo();
+                }
+                return;
+            }
             if (e.key === 'Escape')
                 expand(false);
             if (e.key === '?')
                 open('guide');
+            if (e.key === '1')
+                setView('map');
+            if (e.key === '2')
+                setView('worlds');
+            if (e.key === '3')
+                setView('table');
+            if (e.key === 'e')
+                edit(0);
+            if (e.key === 'n')
+                open('new');
+            if (e.key === 'l')
+                open('lab');
         };
         window.addEventListener('keydown', key);
         return () => window.removeEventListener('keydown', key);
-    }, [modal]);
+    }, [modal, past, future, current, zh]);
     const dialogTitles = {
+        lab: t('Premise lab', '前提实验室'), trace: t('Trace values', '逐步求值'),
         examples: t('Example arguments', '论证示例'), saved: t('Saved arguments', '收藏的论证'),
         new: t('New argument', '新建论证'), edit: t('Edit argument', '编辑论证'),
         guide: t('Playground guide', '使用指南'), copy: t('Copy formula', '复制公式'),
@@ -1168,7 +1509,8 @@ function App() {
             React.createElement("div", { className: "wrap top-inner" },
                 React.createElement("div", { className: "brand" },
                     React.createElement(visuals_1.Logo, null),
-                    React.createElement("span", null, "APORIA")),
+                    React.createElement("span", null, "APORIA"),
+                    React.createElement("small", null, "v0.2")),
                 React.createElement("nav", null,
                     React.createElement("button", { className: "active", "aria-current": "page", onClick: () => { setView('map'); close(); } },
                         React.createElement(visuals_1.Icon, { name: "network", size: 17 }),
@@ -1186,7 +1528,7 @@ function App() {
                     React.createElement("button", { className: "icon-btn", title: t('Help and syntax (?)', '使用指南与语法 (?)'), onClick: () => open('guide') },
                         React.createElement(visuals_1.Icon, { name: "help", size: 19 })),
                     React.createElement("span", { className: "sep" }),
-                    React.createElement("button", { className: "secondary new", onClick: () => open('new') },
+                    React.createElement("button", { className: "secondary new", "aria-label": t('New argument', '新建论证'), onClick: () => open('new') },
                         React.createElement(visuals_1.Icon, { name: "plus", size: 18 }),
                         React.createElement("span", null, t('New argument', '新建论证')))))),
         React.createElement("main", { className: "wrap" },
@@ -1196,7 +1538,14 @@ function App() {
                     React.createElement("h1", null,
                         zh ? '逻辑' : 'Logic ',
                         React.createElement("em", null, zh ? '实验室' : 'Playground')),
-                    React.createElement("p", null, t('Think clearly. Question everything.', '清晰思考，质疑一切。')))),
+                    React.createElement("button", { className: "case-name", onClick: () => open('examples'), title: arg.title },
+                        React.createElement(visuals_1.Icon, { name: "book", size: 16 }),
+                        React.createElement("span", null, arg.title),
+                        React.createElement(visuals_1.Icon, { name: "down", size: 14 })))),
+            React.createElement("button", { className: "small-verdict", onClick: inspect },
+                React.createElement(analysis_1.Status, { a, zh }),
+                React.createElement("span", null, (0, analysis_1.patternName)(a, zh)),
+                React.createElement(visuals_1.Icon, { name: "arrow", size: 15 })),
             React.createElement("div", { className: "workspace" },
                 React.createElement("section", { className: 'panel graph' + (full ? ' fullscreen' : ''), "aria-label": t('Argument workspace', '论证工作区') },
                     React.createElement("div", { className: "panel-bar" },
@@ -1204,6 +1553,9 @@ function App() {
                             React.createElement("button", { "aria-pressed": view === 'map', onClick: () => setView('map') },
                                 React.createElement(visuals_1.Icon, { name: "network", size: 18 }),
                                 t('Argument map', '论证图')),
+                            React.createElement("button", { "aria-pressed": view === 'worlds', onClick: () => setView('worlds') },
+                                React.createElement(visuals_1.Icon, { name: "playground", size: 17 }),
+                                t('Worlds', '可能世界')),
                             React.createElement("button", { "aria-pressed": view === 'table', onClick: () => setView('table') },
                                 React.createElement(visuals_1.Icon, { name: "table", size: 18 }),
                                 t('Truth table', '真值表'))),
@@ -1213,35 +1565,70 @@ function App() {
                                 React.createElement("span", null, t('Edit argument', '编辑论证'))),
                             React.createElement("button", { className: 'icon-btn' + (bookmarked ? ' filled' : ''), title: id ? t('Update saved argument', '更新收藏') : t('Save argument', '收藏论证'), onClick: bookmark },
                                 React.createElement(visuals_1.Icon, { name: "saved", fill: bookmarked, size: 18 })),
-                            view === 'table' && full && React.createElement("button", { className: "icon-btn", title: t('Exit full screen', '退出全屏'), onClick: () => expand(false) },
+                            view !== 'map' && full && React.createElement("button", { className: "icon-btn", title: t('Exit full screen', '退出全屏'), onClick: () => expand(false) },
                                 React.createElement(visuals_1.Icon, { name: "shrink" })))),
-                    React.createElement(map_1.ArgumentMap, { key: version, hidden: view !== 'map', a, arg, row, zh, edit, full, expand: () => expand(!full) }),
-                    view === 'table' && React.createElement(map_1.TruthTable, { a, row, zh, pick }),
+                    React.createElement(map_1.ArgumentMap, { key: version, hidden: view !== 'map', a, arg, row, zh, edit, full, highlight, expand: () => expand(!full), inspect: () => open('trace') }),
+                    view === 'worlds' && React.createElement(explore_1.Worlds, { a, arg, row, zh, pick, inspect: () => open('trace') }),
+                    view === 'table' && React.createElement(map_1.TruthTable, { a, row, zh, pick, csv: () => (0, storage_1.download)((0, storage_1.csv)(a), 'APORIA-table.csv', 'text/csv') }),
                     React.createElement("div", { className: "notation" },
-                        React.createElement("div", { className: "eyebrow" }, t('Formal notation', '形式表达')),
-                        React.createElement(visuals_1.MathText, { value: (0, logic_1.sequent)(a) }),
+                        React.createElement("span", { className: "formal-mark", "aria-hidden": "true" }, "\u22A2"),
+                        React.createElement(visuals_1.MathText, { value: (0, logic_1.sequent)(a), highlight: highlight }),
                         React.createElement("button", { className: "icon-btn", title: t('Copy formula', '复制公式'), onClick: copy },
-                            React.createElement(visuals_1.Icon, { name: "copy", size: 17 })))),
-                React.createElement(analysis_1.AnalysisPanel, { a, arg, row, zh, pick, inspect })),
+                            React.createElement(visuals_1.Icon, { name: "copy", size: 17 })),
+                        React.createElement("button", { className: "lab-button", onClick: () => open('lab'), title: t('Test premise subsets (L)', '测试前提组合 (L)') },
+                            React.createElement(visuals_1.Icon, { name: "sliders", size: 16 }),
+                            t('Premise lab', '前提实验室')))),
+                React.createElement(analysis_1.AnalysisPanel, { a, arg, row, zh, pick, inspect, light, worlds: () => setView('worlds') })),
             React.createElement("footer", null,
-                React.createElement("button", { className: "case-name", onClick: () => open('examples') },
-                    React.createElement(visuals_1.Icon, { name: "book", size: 16 }),
-                    React.createElement("span", null, arg.title),
-                    React.createElement(visuals_1.Icon, { name: "down", size: 14 })),
+                React.createElement("div", { className: "history" },
+                    React.createElement("button", { className: "icon-btn", title: t('Undo', '撤销'), disabled: !past.length, onClick: undo },
+                        React.createElement(visuals_1.Icon, { name: "undo", size: 16 })),
+                    React.createElement("button", { className: "icon-btn", title: t('Redo', '重做'), disabled: !future.length, onClick: redo },
+                        React.createElement(visuals_1.Icon, { name: "redo", size: 16 }))),
                 React.createElement("span", { className: "sep" }),
                 React.createElement("span", { className: "checked" }, zh ? '已检验 ' + a.rows.length + ' 种赋值' : a.rows.length + (a.rows.length === 1 ? ' world' : ' worlds') + ' checked'),
+                React.createElement("input", { type: "file", ref: upload, accept: ".json,application/json", hidden: true, "aria-label": t('Import argument', '导入论证'), onChange: e => {
+                        const file = e.target.files?.[0];
+                        e.target.value = '';
+                        void importCase(file);
+                    } }),
+                React.createElement("button", { className: "import", onClick: () => upload.current?.click() },
+                    React.createElement(visuals_1.Icon, { name: "upload", size: 15 }),
+                    t('Open JSON', '打开 JSON')),
+                React.createElement("button", { onClick: () => (0, storage_1.download)((0, storage_1.serializeCase)(arg, row), 'APORIA-case.json', 'application/json') },
+                    React.createElement(visuals_1.Icon, { name: "download", size: 15 }),
+                    t('Save JSON', '保存 JSON')),
+                React.createElement("span", { className: "sep" }),
                 React.createElement("button", { className: "export", onClick: () => (0, storage_1.download)((0, storage_1.report)(arg, a, row, zh)) },
-                    React.createElement(visuals_1.Icon, { name: "download", size: 16 }),
+                    React.createElement(visuals_1.Icon, { name: "text", size: 16 }),
                     t('Export analysis', '导出分析')))),
-        modal && React.createElement(Modal, { key: modal, title: dialogTitles[modal], close: close, wide: modal === 'new' || modal === 'edit' },
+        modal && React.createElement(Modal, { key: modal, title: dialogTitles[modal], close: close, wide: modal === 'new' || modal === 'edit' || modal === 'lab' || modal === 'trace' },
             modal === 'guide' && React.createElement(Guide, { zh: zh }),
+            modal === 'trace' && React.createElement("div", { className: "modal-body" },
+                React.createElement("p", null,
+                    t('Selected world', '当前赋值'),
+                    " #",
+                    row.i + 1,
+                    " \u00B7 ",
+                    t('Read each formula from its atoms to its final value.', '从命题字母开始，逐层求出公式的真值。')),
+                React.createElement(explore_1.Calculation, { a, arg, row, zh })),
+            modal === 'lab' && React.createElement(explore_1.PremiseLab, { a, arg, row, zh, close, propose, apply: (variant, i) => load({ id: '', arg: variant, source: -1, row: i }) }),
             modal === 'copy' && React.createElement("div", { className: "modal-body" },
                 React.createElement("p", null, t('Select and copy the formula below.', '请选中下方公式并复制。')),
                 React.createElement("input", { readOnly: true, autoFocus: true, onFocus: e => e.target.select(), value: (0, logic_1.sequent)(a) })),
             (modal === 'new' || modal === 'edit') && React.createElement(editor_1.Editor, { fresh: modal === 'new', zh: zh, start: modal === 'new' ? (0, language_1.blank)() : (proposal || arg), focus: modal === 'edit' ? field : 0, cancel: close, apply: updated => {
-                    load({ id: modal === 'new' ? '' : id, source: -1, arg: updated, row: freshRow(updated) });
+                    const sameLogic = modal === 'edit' && (0, logic_1.sequent)((0, logic_1.check)(updated)) === (0, logic_1.sequent)(a);
+                    load({
+                        id: modal === 'new' || proposal ? '' : id, source: -1, arg: updated,
+                        row: sameLogic ? (0, logic_1.worldIndex)(a.names, row.world) : freshRow(updated)
+                    });
                 } }),
-            modal === 'evidence' && React.createElement(analysis_1.Evidence, { socrates: source === 0, arg, a, row, zh, pick, propose: candidate => { suggest(candidate); edit(arg.premises.length); }, table: () => { setView('table'); close(); } }),
+            modal === 'evidence' && React.createElement(analysis_1.Evidence, { socrates: source === 0, arg, a, row, zh, pick, propose: propose, table: () => { setView('table'); close(); }, explore: () => { if (a.valid)
+                    open('lab');
+                else {
+                    setView('worlds');
+                    close();
+                } } }),
             (modal === 'examples' || library) && React.createElement("div", { className: "modal-body cases" },
                 library && storageFailed && React.createElement("p", { role: "alert" }, storageMessage()),
                 library && !storageFailed && !saved.length && React.createElement("div", { className: "empty" },
@@ -1331,25 +1718,31 @@ function Editor({ start, focus, zh, apply, cancel, fresh }) {
     const n = arg.premises.length, all = [...arg.premises, arg.conclusion];
     const t = (en, cn) => zh ? cn : en;
     const friendly = (e) => e instanceof logic_1.LogicError ? e.localized(zh) : e instanceof Error ? e.message : String(e);
-    const issues = [];
-    const parsed = all.flatMap((s, i) => {
+    // Descriptions, titles and labels never affect the truth table.
+    const formulas = JSON.stringify(all.map(s => s.formula));
+    const { names, result, mainError, issues } = React.useMemo(() => {
+        const input = JSON.parse(formulas);
+        const issues = [];
+        const parsed = input.flatMap((f, i) => {
+            try {
+                return [(0, logic_1.parse)(f)];
+            }
+            catch (e) {
+                issues[i] = friendly(e);
+                return [];
+            }
+        });
+        let names = [], result, mainError = '';
         try {
-            return [(0, logic_1.parse)(s.formula)];
+            names = (0, logic_1.variables)(parsed);
+            if (parsed.length === input.length)
+                result = (0, logic_1.analyze)(input.slice(0, -1), input.at(-1));
         }
         catch (e) {
-            issues[i] = friendly(e);
-            return [];
+            mainError = friendly(e);
         }
-    });
-    let names = [], result, mainError = '';
-    try {
-        names = (0, logic_1.variables)(parsed);
-        if (parsed.length === all.length)
-            result = (0, logic_1.check)(arg);
-    }
-    catch (e) {
-        mainError = friendly(e);
-    }
+        return { names, result, mainError, issues };
+    }, [formulas, zh]);
     const status = result?.inconsistent ? t('Inconsistent premises', '前提矛盾')
         : result?.valid ? t('Valid argument', '论证有效') : t('Invalid argument', '论证无效');
     React.useEffect(() => {
@@ -1419,6 +1812,9 @@ function Editor({ start, focus, zh, apply, cancel, fresh }) {
                 React.createElement("textarea", { autoFocus: true, lang: zh ? 'zh' : 'en', rows: 6, maxLength: 2200, "aria-label": t('Argument in words', '自然语言论证'), value: text, onChange: e => { setText(e.target.value); error(''); }, placeholder: language_1.sampleText[Number(zh)] }),
                 React.createElement("button", { className: "link", type: "button", onClick: () => { setText(language_1.sampleText[Number(zh)]); error(''); } }, t('Use the Socrates example', '填入苏格拉底示例')),
                 err && React.createElement("p", { className: "error", role: "alert" }, err),
+                React.createElement("details", { className: "syntax-help" },
+                    React.createElement("summary", null, t('If, only if, unless', '如果、只有和除非')),
+                    React.createElement("p", null, t('A if B means B → A. A only if B means A → B. A unless B means ¬B → A. Use “then” for a compound condition.', '“只有 A，才 B”表示 B → A。“只要 A，就 B”表示 A → B。“除非 A，否则 B”表示 ¬A → B。复合条件请用“那么”标明范围。'))),
                 React.createElement("p", { className: "note" }, t('This local rule-based draft replaces the formula fields for review. Check all names, negations and repeated clauses before applying.', '本地规则会生成草稿并替换当前公式字段。应用前请核对指代、否定词和重复出现的命题。'))) : React.createElement(React.Fragment, null,
                 proposal && React.createElement("p", { className: "note" }, proposal === 'grounded' ? t('The name in the argument replaces “someone”. This checks only that instance. Review the formulas below.', '这里把“某人”具体化为文中点名的人。本次只验证这个个例，请核对以下公式。') : t('Review every binding and formula. Wording differences can create separate propositions.', '请核对每个命题和公式。措辞不同的句子可能被识别为不同的命题。')),
                 React.createElement("input", { className: "arg-name", "aria-label": t('Argument name', '论证名称'), placeholder: t('Argument name (optional)', '论证名称（可选）'), maxLength: 88, value: arg.title, onChange: e => set({ ...arg, title: e.target.value }) }),
@@ -1470,6 +1866,278 @@ function Editor({ start, focus, zh, apply, cancel, fresh }) {
 }
 
 },
+"./explore": function(exports,require){
+"use strict";
+var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+      desc = { enumerable: true, get: function() { return m[k]; } };
+    }
+    Object.defineProperty(o, k2, desc);
+}) : (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+}));
+var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: true, value: v });
+}) : function(o, v) {
+    o["default"] = v;
+});
+var __importStar = (this && this.__importStar) || (function () {
+    var ownKeys = function(o) {
+        ownKeys = Object.getOwnPropertyNames || function (o) {
+            var ar = [];
+            for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) ar[ar.length] = k;
+            return ar;
+        };
+        return ownKeys(o);
+    };
+    return function (mod) {
+        if (mod && mod.__esModule) return mod;
+        var result = {};
+        if (mod != null) for (var k = ownKeys(mod), i = 0; i < k.length; i++) if (k[i] !== "default") __createBinding(result, mod, k[i]);
+        __setModuleDefault(result, mod);
+        return result;
+    };
+})();
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.relationLabel = relationLabel;
+exports.Spectrum = Spectrum;
+exports.Calculation = Calculation;
+exports.Worlds = Worlds;
+exports.Assumptions = Assumptions;
+exports.PremiseLab = PremiseLab;
+const React = __importStar(require("react"));
+const logic_1 = require("./logic");
+const language_1 = require("./language");
+const visuals_1 = require("./visuals");
+const relations = {
+    open: ['Either outcome is possible', '结论可真可假'],
+    entailed: ['Conclusion follows', '结论必然成立'],
+    refuted: ['Conclusion ruled out', '结论必然为假'],
+    inconsistent: ['Premises conflict', '前提相互矛盾']
+};
+function relationLabel(r, zh) { return relations[r][Number(zh)]; }
+const state = (r) => r.counter ? 'counter' : r.holds ? 'support' : 'excluded';
+const bits = (row, names) => names.map(k => row.world[k] ? 'T' : 'F').join('') || '∅';
+const description = (r, zh) => r.counter ? (zh ? '反例' : 'Counterexample') :
+    r.holds ? (zh ? '结论成立' : 'Conclusion true') : (zh ? '前提未全真' : 'Premise failed');
+function Spectrum({ a, zh, onOpen }) {
+    const data = [
+        ['support', a.supports.length, zh ? '成立' : 'Holds'],
+        ['counter', a.counters.length, zh ? '反例' : 'Counter'],
+        ['excluded', a.rows.length - a.models.length, zh ? '排除' : 'Excluded']
+    ];
+    const content = React.createElement(React.Fragment, null,
+        React.createElement("span", { className: "spectrum-line", "aria-hidden": "true" }, data.map(([key, n]) => n ? React.createElement("span", { key: key, className: key, style: { flex: n } }) : null)),
+        React.createElement("span", { className: "spectrum-key" }, data.map(([key, n, label]) => React.createElement("span", { key: key },
+            React.createElement("i", { className: key }),
+            React.createElement("b", null, n),
+            label))));
+    return onOpen ? React.createElement("button", { className: "spectrum", onClick: onOpen, title: zh ? '探索可能世界' : 'Explore possible worlds' }, content) :
+        React.createElement("div", { className: "spectrum" }, content);
+}
+function Calculation({ a, row, zh, arg }) {
+    const [index, setIndex] = React.useState(0);
+    const t = (en, cn) => zh ? cn : en;
+    const list = [...a.p, a.c];
+    const truth = (v) => v ? t('True', '真') : t('False', '假');
+    return React.createElement("div", { className: "calculation" },
+        React.createElement("div", { className: "trace-tabs" }, list.map((_, i) => React.createElement("button", { key: i, "aria-pressed": index === i, onClick: () => setIndex(i) }, i === a.p.length ? t('Conclusion', '结论') : t('Premise ', '前提 ') + (i + 1)))),
+        React.createElement("div", { className: "trace-rows" }, (0, logic_1.trace)(list[index], row.world).map(step => React.createElement("div", { key: step.formula },
+            React.createElement(visuals_1.MathText, { value: step.formula }),
+            React.createElement("span", null, step.inputs.length === 2 ? step.inputs.map(truth).join(' ' + step.operator + ' ') :
+                step.inputs.length ? '¬ ' + truth(step.inputs[0]) : arg.labels[step.formula] || t('Given', '已知')),
+            React.createElement("b", { className: String(step.value) }, truth(step.value))))),
+        list[index].kind === 'binary' && list[index].op === '→' &&
+            React.createElement("p", { className: "micro" }, t('An implication fails only when its antecedent is true and its consequent false.', '只有前件为真且后件为假时，蕴涵式才为假。')));
+}
+// Cells use Gray order within each axis. The selected world's ordinary table
+// index remains stable across views. One tab stop covers the whole grid.
+function Worlds({ a, arg, row, zh, pick, inspect }) {
+    const t = (en, cn) => zh ? cn : en;
+    const { cells, yBits } = React.useMemo(() => (0, logic_1.grayGrid)(a.names.length), [a]);
+    const { other, changed } = (0, logic_1.contrast)(a, row);
+    const w = cells[0].length, h = cells.length;
+    const entries = React.useRef([]);
+    const scroll = React.useRef(null);
+    const list = a.names.join(' · ') || t('Constants', '常量');
+    const label = (r) => '#' + (r.i + 1) + ' · ' + a.names.map(k => k + '=' + (r.world[k] ? 'T' : 'F')).join(' ') + ' · ' + description(r, zh);
+    const compact = a.rows.length > 16;
+    React.useLayoutEffect(() => {
+        const parent = scroll.current, target = entries.current[row.i];
+        if (!parent || !target)
+            return;
+        const box = target.getBoundingClientRect(), frame = parent.getBoundingClientRect();
+        if (box.left < frame.left || box.right > frame.right)
+            parent.scrollLeft += (box.left + box.right - frame.left - frame.right) / 2;
+        if (box.top < frame.top || box.bottom > frame.bottom)
+            parent.scrollTop += (box.top + box.bottom - frame.top - frame.bottom) / 2;
+    }, [row]);
+    function navigate(e, y, x) {
+        const moves = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+        if (!Object.hasOwn(moves, e.key))
+            return;
+        e.preventDefault();
+        const [dx, dy] = moves[e.key];
+        const i = cells[(y + dy + h) % h][(x + dx + w) % w];
+        pick(i);
+        entries.current[i]?.focus({ preventScroll: true });
+    }
+    const mini = w > 8;
+    return React.createElement("section", { className: "worlds" },
+        React.createElement("div", { className: "world-head" },
+            React.createElement("div", null,
+                React.createElement("small", { className: "eyebrow" }, t('Possible worlds', '可能世界')),
+                React.createElement("div", { className: "world-order", title: list }, list)),
+            React.createElement("button", { className: "trace-btn", onClick: inspect },
+                React.createElement(visuals_1.Icon, { name: "layers", size: 15 }),
+                t('Trace values', '逐步求值'))),
+        React.createElement("div", { className: "grid-viewport", ref: scroll },
+            React.createElement("div", { className: 'world-grid' + (compact ? ' compact' : '') + (mini ? ' miniature' : ''), role: "group", "aria-label": t('Assignments in Gray code order', '按格雷码排列的赋值'), style: {
+                    gridTemplateColumns: 'repeat(' + w + ', minmax(' + (mini ? 19 : compact ? 32 : 52) + 'px, 1fr))',
+                    maxWidth: w * (mini ? 28 : compact ? 64 : 196)
+                } }, cells.flatMap((line, y) => line.map((i, x) => {
+                const r = a.rows[i];
+                const selected = i === row.i;
+                return React.createElement("button", { key: i, ref: el => { entries.current[i] = el; }, "aria-label": label(r), title: label(r), "aria-pressed": selected, tabIndex: selected ? 0 : -1, className: state(r) + (i === other?.i ? ' contrast' : ''), onClick: () => pick(i), onKeyDown: e => navigate(e, y, x) },
+                    !mini && React.createElement("span", null, compact ? i + 1 : bits(r, a.names)),
+                    !compact && React.createElement("small", null, description(r, zh)),
+                    mini && (selected ? '●' : i === other?.i ? '○' : ''));
+            })))),
+        React.createElement("div", { className: "world-caption" },
+            React.createElement("span", null, mini ? t('Arrow keys to move', '方向键移动') : compact ? t('Table row numbers', '对应真值表行号') : t('T = true · F = false', 'T 为真 · F 为假')),
+            React.createElement("span", null, yBits ? t('Adjacent cells differ by one value', '上下或左右相邻仅差一个真值') : t('Select a world', '选择赋值'))),
+        React.createElement("div", { className: "world-comparison" },
+            React.createElement("div", { className: "world-line" },
+                React.createElement("b", null,
+                    "#",
+                    row.i + 1),
+                React.createElement("strong", { className: state(row) }, description(row, zh)),
+                React.createElement("span", { title: label(row) }, bits(row, a.names))),
+            other ? React.createElement(React.Fragment, null,
+                React.createElement("p", null,
+                    row.holds ? t('Keep every premise true and change the conclusion by flipping', '保持所有前提为真，翻转以下命题即可改变结论') :
+                        t('To satisfy every premise, flip', '翻转以下命题可使所有前提为真'),
+                    ' ',
+                    changed.map(name => React.createElement("b", { key: name, title: arg.labels[name] || name }, name))),
+                React.createElement("button", { className: "jump-world", onClick: () => pick(other.i) },
+                    React.createElement(visuals_1.Icon, { name: "arrow", size: 16 }),
+                    React.createElement("span", null,
+                        !row.holds ? t('Satisfy all premises', '让前提全部成立') :
+                            other.counter ? t('Nearest counterexample', '最近的反例') : t('Make the conclusion true', '让结论成立'),
+                        " \u00B7 #",
+                        other.i + 1),
+                    React.createElement("small", null, changed.length + t(' change' + (changed.length === 1 ? '' : 's'), ' 处变化')))) : React.createElement("p", null, a.inconsistent ? t('No assignment satisfies all the premises. Use the premise lab to locate the conflict.', '没有赋值能让所有前提同时成立。打开前提实验室定位冲突。') :
+                a.valid ? t('Every world satisfying the premises has a true conclusion.', '在所有前提都成立的世界里，结论都为真。') :
+                    t('Every world satisfying the premises has a false conclusion.', '在所有前提都成立的世界里，结论都为假。'))));
+}
+function Assumptions({ a, arg, zh, propose }) {
+    const t = (en, cn) => zh ? cn : en;
+    const options = React.useMemo(() => {
+        const converse = (0, logic_1.withConverse)(a);
+        const suggestions = (0, logic_1.hypotheses)(a);
+        return [
+            ...(converse ? [{ formula: converse, kept: a.supports.length, converse: true }] : []),
+            ...suggestions.map(s => ({ ...s, converse: false }))
+        ];
+    }, [a]);
+    if (!options.length)
+        return null;
+    return React.createElement("div", { className: "assumption" },
+        React.createElement("h3", null, t('What would close the gap?', '什么假设可以补足推理？')),
+        React.createElement("p", null, t('Each option removes every counterexample while preserving some models. You still need independent evidence for it.', '每条建议都能排除所有反例，并保留至少一个模型。假设本身仍然需要独立证据。')),
+        options.slice(0, 4).map(option => React.createElement("button", { className: "secondary hypothesis", key: option.formula, onClick: () => propose({ ...arg, premises: [...arg.premises, { formula: option.formula, text: '', assumption: true }] }) },
+            React.createElement("span", null, option.converse ? t('Try the converse', '尝试逆命题') : t('Try assuming', '尝试加入假设')),
+            React.createElement(visuals_1.MathText, { value: option.formula }),
+            React.createElement("small", null, option.kept + ' / ' + a.models.length + t(' remain', ' 保留')),
+            React.createElement(visuals_1.Icon, { name: "arrow", size: 16 }))),
+        options.length > 4 && React.createElement("p", { className: "micro" }, t('Showing 4 of ', '仅显示前 4 条，共 ') + options.length + t(' options.', ' 条。')));
+}
+function selectionName(indices, zh) {
+    return indices.length ? indices.map(i => String(i + 1).padStart(2, '0')).join(' + ') : zh ? '无需前提' : 'No premises';
+}
+function PremiseLab({ a, arg, row, zh, apply, close, propose }) {
+    const [mask, setMask] = React.useState(a.full);
+    const t = (en, cn) => zh ? cn : en;
+    const now = a.subsets[mask];
+    const selected = (0, logic_1.members)(mask);
+    const witness = a.rows.find(r => (r.mask & mask) === mask && !r.result);
+    const keep = a.rows.find(r => (r.mask & mask) === mask);
+    const preview = witness ?? keep ?? row;
+    const diff = mask !== a.full;
+    function commit() {
+        const premises = selected.map(i => arg.premises[i]);
+        const names = (0, logic_1.variables)([...selected.map(i => a.p[i]), a.c]);
+        const labels = Object.fromEntries(names.map(name => [name, arg.labels[name] ?? '']));
+        const title = (arg.title.slice(0, 74) + t(' · Variant', ' · 变体'));
+        apply({ ...arg, title, premises, labels }, (0, logic_1.worldIndex)(names, preview.world));
+    }
+    return React.createElement(React.Fragment, null,
+        React.createElement("div", { className: "modal-body lab" },
+            React.createElement("p", null, t('Switch premises off to test the inference. Your original argument stays intact.', '逐条关闭前提，观察推理如何变化。原论证会保留。')),
+            React.createElement("div", { className: "lab-summary" },
+                React.createElement("div", null,
+                    React.createElement("small", null, t('Active premises', '启用前提')),
+                    React.createElement("b", null,
+                        selected.length,
+                        " / ",
+                        a.p.length)),
+                React.createElement("div", null,
+                    React.createElement("small", null, t('All true', '前提全真')),
+                    React.createElement("b", null, now.models)),
+                React.createElement("div", null,
+                    React.createElement("small", null, t('Counterexamples', '反例')),
+                    React.createElement("b", null, now.counters))),
+            React.createElement("div", { className: "lab-list" }, a.p.map((p, i) => {
+                const flag = 1 << i, active = !!(mask & flag), other = a.subsets[mask ^ flag];
+                return React.createElement("button", { className: "premise-choice", key: i, "aria-pressed": active, onClick: () => setMask(mask ^ flag) },
+                    React.createElement("span", { className: "check-box" }, active && React.createElement(visuals_1.Icon, { name: "check", size: 15 })),
+                    React.createElement("span", { className: "number" }, String(i + 1).padStart(2, '0')),
+                    React.createElement("span", null,
+                        React.createElement(visuals_1.MathText, { value: (0, logic_1.format)(p) }),
+                        arg.premises[i].assumption && React.createElement("span", { className: "assumption-label" }, t('Assumption', '假设')),
+                        React.createElement("small", null, arg.premises[i].text || (0, language_1.describe)(p, arg.labels, zh))),
+                    React.createElement("small", { className: "effect" },
+                        active ? t('Off', '关闭后') : t('On', '开启后'),
+                        " \u2192 ",
+                        other.relation === 'inconsistent' ? t('Conflict', '前提矛盾') :
+                            other.relation === 'entailed' ? t('Follows', '必然为真') :
+                                other.relation === 'refuted' ? t('Ruled out', '必然为假') :
+                                    other.counters + t(other.counters === 1 ? ' counterexample' : ' counterexamples', ' 个反例')));
+            })),
+            React.createElement("div", { className: "lab-result", role: "status" },
+                React.createElement("div", null,
+                    React.createElement(visuals_1.MathText, { value: '∴ ' + (0, logic_1.format)(a.c) }),
+                    React.createElement("b", { className: now.relation === 'entailed' ? 'true' : now.relation === 'inconsistent' ? 'amber' : 'false' }, relationLabel(now.relation, zh))),
+                React.createElement("p", null, !keep ? t('No model satisfies this selection. Apparent validity is vacuous.', '当前组合没有模型，因此形式上空真有效。') :
+                    witness ? t('Counterexample', '反例') + ' · ' + (a.names.map(k => k + ' = ' + (witness.world[k] ? 'T' : 'F')).join('   ') || '∅') :
+                        t('Every satisfying world has a true conclusion.', '每个满足当前前提的世界中，结论都为真。'))),
+            React.createElement("p", { className: "micro" }, t('Counts use all ' + a.rows.length + ' original assignments for comparison. A new variant omits unused variables.', '为方便比较，始终按原始的 ' + a.rows.length + ' 种赋值统计。保存变体时会去掉未使用的命题。')),
+            a.cores.length > 0 && React.createElement("div", { className: "subsets" },
+                React.createElement("h3", null, a.inconsistent ? t('Minimal conflicts', '最小冲突组') : t('Minimal sufficient sets', '不可再删的充分前提组')),
+                React.createElement("p", null, t('Select a group to isolate it. Every premise in that group is necessary within the group.', '点击一组，仅保留该组前提。在这一组内，再删去任一前提，原有结果就会改变。')),
+                React.createElement("div", null, a.cores.map(set => React.createElement("button", { key: (0, logic_1.maskOf)(set), "aria-pressed": mask === (0, logic_1.maskOf)(set), onClick: () => setMask((0, logic_1.maskOf)(set)) }, selectionName(set, zh))))),
+            a.repairs.length > 0 && React.createElement("div", { className: "subsets" },
+                React.createElement("h3", null, t('Restore consistency', '恢复一致性')),
+                React.createElement("p", null, t('Each option removes a minimal group of premises. The conclusion may still fail.', '每个选项都移除一组不能再缩小的前提，使其他前提相容。结论仍可能不成立。')),
+                React.createElement("div", null, a.repairs.map(set => React.createElement("button", { key: (0, logic_1.maskOf)(set), "aria-pressed": mask === (a.full ^ (0, logic_1.maskOf)(set)), onClick: () => setMask(a.full ^ (0, logic_1.maskOf)(set)) },
+                    t('Remove ', '移除 '),
+                    selectionName(set, zh))))),
+            !diff && a.relation === 'open' && a.p.length < logic_1.MAX_PREMISES && React.createElement(Assumptions, { a, arg, zh, propose }),
+            !diff && a.relation === 'refuted' && React.createElement("p", { className: "note" }, t('The premises imply the negation of the conclusion. Adding assumptions can only rule out more worlds. Revise a premise first.', '现有前提已经推出结论的否定。再加入假设只会排除更多可能世界，请先调整前提。'))),
+        React.createElement("div", { className: "modal-foot" },
+            React.createElement("button", { className: "link reset-lab", onClick: () => setMask(a.full), disabled: !diff },
+                React.createElement(visuals_1.Icon, { name: "reset", size: 15 }),
+                t('Reset', '重置')),
+            React.createElement("button", { className: "secondary", onClick: close }, t('Close', '关闭')),
+            React.createElement("button", { className: "primary", disabled: !mask || !diff, onClick: commit },
+                t('Open as variant', '打开为变体'),
+                React.createElement(visuals_1.Icon, { name: "arrow", size: 16 }))));
+}
+
+},
 "./language": function(exports,require){
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
@@ -1479,7 +2147,7 @@ exports.blank = blank;
 exports.describe = describe;
 exports.draft = draft;
 const logic_1 = require("./logic");
-exports.examples = [
+const basics = [
     {
         name: ['Socrates and authority', '苏格拉底与权威'],
         claims: [['Socrates is intelligent', '苏格拉底很聪明'], ['Socrates questions authority', '苏格拉底质疑权威']],
@@ -1517,9 +2185,54 @@ exports.examples = [
         result: '¬P Q', properties: ['The door is not open.', '门没有开。', 'The room is empty.', '房间是空的。']
     },
 ];
+const studies = [
+    {
+        name: ['Two paths to identity', '人格同一性的两条路径'],
+        claims: [['Memory continues', '记忆延续'], ['The body continues', '身体延续'], ['The person persists', '人格延续']],
+        premises: ['P', 'P → R', 'Q', 'Q → R'], conclusion: 'R', assumptions: [1, 3]
+    }, {
+        name: ['Two incompatible accounts', '两组矛盾证词'],
+        claims: [['A witness was present', '证人在场'], ['The gate was locked', '大门上了锁'], ['The report is accurate', '记录准确']],
+        premises: ['P', '¬P', 'Q', '¬Q'], conclusion: 'R'
+    }, {
+        name: ['Certainty and doubt', '确信与怀疑'],
+        claims: [['I am certain of the claim', '我确信这一命题'], ['I doubt the claim', '我怀疑这一命题']],
+        premises: ['P → ¬Q', 'P'], conclusion: 'Q'
+    }, {
+        name: ['The missing observation', '缺少的观察'],
+        claims: [['The sensor detects motion', '传感器检测到运动'], ['The lamp is on', '灯亮着'], ['The manual switch is on', '手动开关已打开']],
+        premises: ['P → Q', 'R → Q'], conclusion: 'Q'
+    }, {
+        name: ['Two switches in sync', '同步开关'],
+        claims: [['Switch A is on', '开关 A 开启'], ['Switch B is on', '开关 B 开启'], ['The circuit is powered', '电路通电']],
+        premises: ['P ↔ Q', 'R'], conclusion: 'P'
+    }, {
+        name: ['The ship of Theseus', '忒修斯之船'],
+        claims: [
+            ['The ship has a continuous history of use', '船的使用历史从未中断'],
+            ['At least one original plank remains', '至少保留了一块原来的木板'],
+            ['It is still the same ship', '它仍然是原来那艘船']
+        ],
+        premises: ['P', '¬Q', 'P → R', 'R → Q'], conclusion: 'R', assumptions: [2, 3],
+        wording: [
+            ['The ship stayed in service throughout the repairs.', '在整个维修过程中，船一直在使用。'],
+            ['Every original plank has been replaced.', '原来的木板已经全部换掉了。'],
+            ['Continuous use is enough to make it the same ship.', '只要使用历史连续，它就是原来的船。'],
+            ['It is the same ship only if an original plank remains.', '只有保留至少一块原来的木板，它才是原来的船。']
+        ]
+    }
+];
+exports.examples = [...basics, ...studies];
 function example(index, zh) {
     const p = exports.examples[index], n = Number(zh);
     const labels = Object.fromEntries(p.claims.map((pair, i) => ['PQR'[i], pair[n]]));
+    if ('premises' in p) {
+        const premises = p.premises.map((formula, i) => ({
+            formula, text: p.wording?.[i]?.[n] ?? '',
+            ...(p.assumptions?.includes(i) ? { assumption: true } : {})
+        }));
+        return { title: p.name[n], labels, premises, conclusion: { formula: p.conclusion, text: '' } };
+    }
     const [b, c] = p.result.split(' ');
     const text = (k, i) => p.properties?.[i + n] ?? labels[k] + (zh ? '。' : '.');
     return {
@@ -1584,10 +2297,18 @@ function instance(lines, last) {
 // A deliberately small, reviewable grammar. It proposes bindings, never a verdict.
 function draft(source, zh) {
     const warn = (en, cn) => { throw new Error(zh ? cn : en); };
-    const sides = source.split(/∴|⊢|\|-/);
+    if (source.length > 2200)
+        warn('Use at most 2,200 characters.', '一次最多输入 2200 个字符。');
+    // Pretty printing adds spaces. A valid compact formula must remain editable
+    // even when its expanded form is longer than the input limit.
+    function symbolic(part) {
+        const original = part.trim();
+        const pretty = (0, logic_1.format)((0, logic_1.parse)(original));
+        return { formula: pretty.length <= logic_1.MAX_LENGTH ? pretty : original, text: '' };
+    }
+    const sides = source.trim().split(/∴|⊢|\|-/);
     if (sides.length === 2 && !/[.。]/.test(source)) {
-        const clause = (part) => ({ formula: (0, logic_1.format)((0, logic_1.parse)(part.trim())), text: '' });
-        const arg = { title: '', premises: sides[0].split(/[,，;；\n]/).map(clause), conclusion: clause(sides[1]), labels: {} };
+        const arg = { title: '', premises: sides[0].split(/[,，;；\n]/).map(symbolic), conclusion: symbolic(sides[1]), labels: {} };
         (0, logic_1.check)(arg);
         return { arg, grounded: false };
     }
@@ -1598,11 +2319,12 @@ function draft(source, zh) {
     }
     const last = lines.pop().replace(therefore, '');
     if (/[¬~∧∨→↔⊤⊥&|]|[=-]>/.test([...lines, last].join(' '))) {
-        const clause = (part) => ({ formula: (0, logic_1.format)((0, logic_1.parse)(part)), text: '' });
-        const arg = { title: '', premises: lines.map(clause), conclusion: clause(last), labels: {} };
+        const arg = { title: '', premises: lines.map(symbolic), conclusion: symbolic(last), labels: {} };
         (0, logic_1.check)(arg);
         return { arg, grounded: false };
     }
+    if (lines.length > 6)
+        warn('Enter at most six premises.', '最多输入六个前提。');
     const grounded = instance(lines, last);
     const labels = {}, keys = new Map();
     function atom(raw) {
@@ -1614,7 +2336,7 @@ function draft(source, zh) {
             invert = !invert;
             s = s.replace(/\b(is|are|was|were) not\b/i, '$1');
         }
-        if (!s || /\b(if|then|or|and|unless|every|some|all|any|nobody|no|never|not|someone|only)\b|如果|或者|并且|所有|某人|则|[?？!！(),，]/i.test(s)) {
+        if (!s || /\b(if|then|or|and|unless|every|some|all|any|nobody|no|never|not|someone|only)\b|如果|或者|并且|所有|某人|则|除非|否则|只有|只要|当且仅当|[?？!！(),，]/i.test(s)) {
             warn('Use simple repeated clauses or write the formulas directly. Quantifiers and nested clauses need your interpretation.', '请使用重复的简单短句，或直接填写公式。量词和嵌套从句需要人工解释。');
         }
         const key = s.toLowerCase().replace(/\s+/g, ' ');
@@ -1627,15 +2349,47 @@ function draft(source, zh) {
         }
         return (invert ? '¬' : '') + keys.get(key);
     }
+    // Bind atoms in reading order, including when "if" or "only" reverses
+    // the semantic direction. Do not infer the scope of mixed conjunctions.
+    function clause(text, compound) {
+        const parts = text.split(/\s*(\band\b|\bor\b|或者|并且)\s*/i);
+        if (parts.length === 1)
+            return atom(text);
+        if (!compound || parts.length !== 3 || /^(?:it is (?:false|not true) that|不是说)/i.test(text)) {
+            return warn('Use one connective per clause and mark its scope with “then”, or enter the formula.', '请在每个分句中只使用一个连接词，并用“那么”标明范围，或填写公式。');
+        }
+        return atom(parts[0]) + (/or|或者/i.test(parts[1]) ? ' ∨ ' : ' ∧ ') + atom(parts[2]);
+    }
     function statement(text) {
         const rule = text.match(/^if\s+(.+?)(?:,\s*(?:then\s+)?|\s+then\s+)(.+)$/i)
-            ?? text.match(/^如果(.+?)(?:[，,]\s*(?:那么|则)?|那么|则)(.+)$/);
-        const bilingual = text.match(/^(.+?)\s*(?:\bif and only if\b|当且仅当)\s*(.+)$/i);
-        const pair = text.match(/^(.+?)\s*(\band\b|\bor\b|或者|并且)\s*(.+)$/i);
-        const formula = rule ? atom(rule[1]) + ' → ' + atom(rule[2])
-            : bilingual ? atom(bilingual[1]) + ' ↔ ' + atom(bilingual[2])
-                : pair ? atom(pair[1]) + (/or|或者/i.test(pair[2]) ? ' ∨ ' : ' ∧ ') + atom(pair[3])
-                    : atom(text);
+            ?? text.match(/^如果(.+?)(?:[，,]\s*(?:那么|则)?|那么|则)(.+)$/)
+            ?? text.match(/^只要(.+?)[，,]?\s*就(.+)$/);
+        const iff = text.match(/^(.+?)\s*(?:\bif and only if\b|当且仅当)\s*(.+)$/i);
+        const only = text.match(/^(.+?)\s+only if\s+(.+)$/i);
+        const reverse = text.match(/^(.+?)\s+if\s+(.+)$/i) ?? text.match(/^只有(.+?)[，,]?\s*才(.+)$/);
+        const unless = text.match(/^unless\s+(.+?),\s*(.+)$/i) ?? text.match(/^除非(.+?)[，,]?\s*否则[，,]?(.+)$/);
+        const postfix = text.match(/^(.+?)\s+unless\s+(.+)$/i);
+        let formula;
+        if (rule) {
+            const explicit = /\bthen\b|那么|则|只要/i.test(text);
+            formula = clause(rule[1], explicit) + ' → ' + clause(rule[2], explicit);
+        }
+        else if (iff)
+            formula = atom(iff[1]) + ' ↔ ' + atom(iff[2]);
+        else if (only)
+            formula = atom(only[1]) + ' → ' + atom(only[2]);
+        else if (reverse) {
+            const [a, b] = [atom(reverse[1]), atom(reverse[2])];
+            formula = b + ' → ' + a;
+        }
+        else if (unless)
+            formula = '¬' + atom(unless[1]) + ' → ' + atom(unless[2]);
+        else if (postfix) {
+            const [a, b] = [atom(postfix[1]), atom(postfix[2])];
+            formula = '¬' + b + ' → ' + a;
+        }
+        else
+            formula = clause(text, true);
         return { formula, text };
     }
     const arg = { title: '', premises: lines.map(statement), conclusion: statement(last), labels };
@@ -1652,9 +2406,21 @@ exports.parse = parse;
 exports.variables = variables;
 exports.format = format;
 exports.evaluate = evaluate;
+exports.relationOf = relationOf;
+exports.members = members;
+exports.maskOf = maskOf;
 exports.analyze = analyze;
 exports.check = check;
 exports.sequent = sequent;
+exports.flips = flips;
+exports.nearest = nearest;
+exports.contrast = contrast;
+exports.worldIndex = worldIndex;
+exports.grayGrid = grayGrid;
+exports.trace = trace;
+exports.hypotheses = hypotheses;
+exports.fallacyRule = fallacyRule;
+exports.withConverse = withConverse;
 exports.MAX_VARS = 10, exports.MAX_PREMISES = 6, exports.MAX_LENGTH = 180;
 const MAX_TOKENS = 96;
 const errors = {
@@ -1835,37 +2601,222 @@ function diagnosis(p, c, invalid) {
     }
     return 'general';
 }
+function relationOf(models, counters) {
+    if (!models)
+        return 'inconsistent';
+    if (!counters)
+        return 'entailed';
+    return models === counters ? 'refuted' : 'open';
+}
+function members(mask) {
+    const indices = [];
+    for (let i = 0; mask; i++, mask >>>= 1) {
+        if (mask & 1)
+            indices.push(i);
+    }
+    return indices;
+}
+function maskOf(indices) {
+    return indices.reduce((mask, i) => mask | (1 << i), 0);
+}
+// Each bit in a mask denotes a premise, in input order. A histogram records
+// which premises are true in each world. Summing over supersets gives counts
+// for every premise selection in O(n·2^n), without evaluating another formula.
+function premiseIndex(rows, n) {
+    const size = 1 << n;
+    const models = new Uint16Array(size), counters = new Uint16Array(size);
+    for (const r of rows) {
+        models[r.mask]++;
+        if (!r.result)
+            counters[r.mask]++;
+    }
+    for (let flag = 1; flag < size; flag <<= 1) {
+        for (let m = 0; m < size; m++) {
+            if (m & flag)
+                continue;
+            models[m] += models[m | flag];
+            counters[m] += counters[m | flag];
+        }
+    }
+    return Array.from(models, (count, mask) => ({
+        mask, models: count, counters: counters[mask], relation: relationOf(count, counters[mask])
+    }));
+}
+// For a monotone property, checking single removals is sufficient. Sort by
+// cardinality, then lexicographically by premise index, to break ties stably.
+function minimalSets(full, satisfies) {
+    const answers = [];
+    for (let mask = 0; mask <= full; mask++) {
+        if (!satisfies(mask))
+            continue;
+        const set = members(mask);
+        if (set.every(i => !satisfies(mask ^ (1 << i))))
+            answers.push(set);
+    }
+    return answers.sort((x, y) => x.length - y.length || x.join('').localeCompare(y.join('')));
+}
 function analyze(premises, conclusion) {
     if (!premises.length || premises.length > exports.MAX_PREMISES)
         throw new LogicError('premises');
     const p = premises.map(parse), c = parse(conclusion), names = variables([...p, c]);
+    const full = (1 << p.length) - 1;
     const rows = Array.from({ length: 2 ** names.length }, (_, i) => {
         const world = {};
         names.forEach((name, j) => { world[name] = (i & (1 << (names.length - j - 1))) === 0; });
-        const truth = p.map(x => evaluate(x, world)), result = evaluate(c, world), holds = truth.every(Boolean);
-        return { i, world, truth, result, holds, counter: holds && !result };
+        const truth = p.map(x => evaluate(x, world)), result = evaluate(c, world);
+        const mask = truth.reduce((m, value, j) => value ? m | (1 << j) : m, 0);
+        const holds = mask === full;
+        return { i, world, truth, mask, result, holds, counter: holds && !result };
     });
     const models = rows.filter(row => row.holds);
     const counters = models.filter(row => row.counter);
-    const valid = counters.length === 0;
-    const inconsistent = models.length === 0;
-    // Deletion yields one inclusion-minimal proof support (or conflicting subset).
-    let core = p.map((_, i) => i);
-    if (valid) {
-        for (const i of [...core].reverse()) {
-            const rest = core.filter(j => j !== i);
-            if (!rows.some(r => (inconsistent || !r.result) && rest.every(j => r.truth[j])))
-                core = rest;
-        }
-    }
+    const supports = models.filter(row => row.result);
+    const subsets = premiseIndex(rows, p.length);
+    const relation = subsets[full].relation;
+    const valid = counters.length === 0, inconsistent = models.length === 0;
+    const cores = !valid ? [] : minimalSets(full, m => inconsistent ? subsets[m].models === 0 : subsets[m].counters === 0);
+    const repairs = inconsistent ? minimalSets(full, m => subsets[full ^ m].models > 0) : [];
+    const core = cores[0] ?? [];
     const pattern = inconsistent ? 'conflict' : diagnosis(p, c, !valid);
-    return { p, c, names, rows, models, counters, valid, inconsistent, core, pattern };
+    return {
+        p, c, names, rows, models, counters, supports, valid, inconsistent, core,
+        cores, repairs, subsets, full, relation, pattern
+    };
 }
 function check(arg) {
     return analyze(arg.premises.map(p => p.formula), arg.conclusion.formula);
 }
 function sequent(a) {
     return a.p.map(x => format(x)).join(',  ') + '  ∴  ' + format(a.c);
+}
+function flips(i, j) {
+    let bits = i ^ j, distance = 0;
+    while (bits) {
+        bits &= bits - 1;
+        distance++;
+    }
+    return distance;
+}
+// World indices encode False as 1, so Hamming distance is exactly the number
+// of proposition switches required. Break ties by the original table order.
+function nearest(row, candidates) {
+    let best, distance = Infinity;
+    for (const alternative of candidates) {
+        const d = flips(row.i, alternative.i);
+        if (d < distance || (d === distance && best && alternative.i < best.i)) {
+            best = alternative;
+            distance = d;
+        }
+    }
+    return best;
+}
+function contrast(a, row) {
+    const other = nearest(row, !row.holds ? a.models : row.result ? a.counters : a.supports);
+    const changed = other ? a.names.filter(name => row.world[name] !== other.world[name]) : [];
+    return { other, changed };
+}
+function worldIndex(names, world) {
+    return names.reduce((index, name) => index * 2 + Number(world[name] === false), 0);
+}
+// The two Gray-code axes partition the variables. Consecutive cells along
+// either axis differ in exactly one bit, including at the wrap-around edge.
+function grayGrid(n) {
+    const xBits = Math.ceil(n / 2), yBits = n - xBits;
+    const gray = (i) => i ^ (i >>> 1);
+    const cells = Array.from({ length: 1 << yBits }, (_, y) => Array.from({ length: 1 << xBits }, (_, x) => (gray(y) << xBits) | gray(x)));
+    return { cells, xBits, yBits };
+}
+// Return values of all subexpressions in evaluation order, once per distinct
+// subexpression. This is a trace in one world, separate from global validity.
+function trace(expr, world) {
+    const seen = new Set();
+    const steps = [];
+    function visit(x) {
+        const inputs = x.kind === 'binary' ? [visit(x.left), visit(x.right)] :
+            x.kind === 'neg' ? [visit(x.child)] : [];
+        const formula = format(x), value = evaluate(x, world);
+        if (!seen.has(formula)) {
+            seen.add(formula);
+            steps.push({ formula, value, inputs, operator: x.kind === 'binary' ? x.op : x.kind === 'neg' ? '¬' : '' });
+        }
+        return value;
+    }
+    visit(expr);
+    return steps;
+}
+// Abduction in a deliberately bounded language. Candidate hypotheses are
+// conjunctions of at most three literals over atoms absent from the conclusion.
+// A pattern must survive in a positive model and cover no countermodel.
+// Ignore supersets of an already sufficient pattern.
+function hypotheses(a) {
+    const choices = [];
+    if (a.relation !== 'open' || a.p.length >= exports.MAX_PREMISES)
+        return choices;
+    const blocked = new Set(variables([a.c]));
+    const bits = a.names.map((_, i) => 1 << (a.names.length - i - 1));
+    const allowed = bits.filter((_, i) => !blocked.has(a.names[i]));
+    const minimal = new Map();
+    function test(mask, width) {
+        const survivors = new Map();
+        for (const r of a.supports) {
+            const key = r.i & mask;
+            survivors.set(key, (survivors.get(key) ?? 0) + 1);
+        }
+        for (const r of a.counters)
+            survivors.delete(r.i & mask);
+        minimal.set(mask, new Set(survivors.keys()));
+        for (const [key, kept] of survivors) {
+            if (allowed.some(bit => (mask & bit) && minimal.get(mask ^ bit)?.has(key & ~bit)))
+                continue;
+            const formula = a.names.flatMap((name, i) => bits[i] & mask ? [(bits[i] & key ? '¬' : '') + name] : []).join(' ∧ ');
+            if (formula.length <= exports.MAX_LENGTH)
+                choices.push({ formula, kept, width });
+        }
+    }
+    function walk(start, remaining, mask, width) {
+        if (!remaining) {
+            test(mask, width);
+            return;
+        }
+        for (let i = start; i <= allowed.length - remaining; i++) {
+            walk(i + 1, remaining - 1, mask | allowed[i], width);
+        }
+    }
+    for (let width = 1; width <= Math.min(3, allowed.length); width++)
+        walk(0, width, 0, width);
+    return choices.sort((x, y) => x.width - y.width || y.kept - x.kept);
+}
+// The second premise can itself be an implication. Identify the conditional
+// used by the diagnosis even when the premises are in reverse order.
+function fallacyRule(a) {
+    if (a.pattern !== 'affirm' && a.pattern !== 'deny')
+        return;
+    for (const [i, x] of a.p.entries()) {
+        if (x.kind !== 'binary' || x.op !== '→')
+            continue;
+        if (a.pattern === 'deny' || (format(x.left) === format(a.c) &&
+            format(x.right) === format(a.p[1 - i])))
+            return x;
+    }
+}
+function withConverse(a) {
+    const x = fallacyRule(a);
+    if (!x || a.relation !== 'open')
+        return;
+    const formula = format({ ...x, left: x.right, right: x.left });
+    if (formula.length > exports.MAX_LENGTH)
+        return;
+    // A nested converse can need more parentheses than the original.
+    try {
+        const converse = parse(formula);
+        if (a.counters.every(r => !evaluate(converse, r.world)) &&
+            a.supports.some(r => evaluate(converse, r.world)))
+            return formula;
+    }
+    catch (err) {
+        if (!(err instanceof LogicError))
+            throw err;
+    }
 }
 
 },
@@ -1915,8 +2866,16 @@ function useSize(ref) {
     const [size, set] = React.useState({ width: 800, height: 460 });
     React.useLayoutEffect(() => {
         const el = ref.current;
-        const update = () => { if (el.clientWidth && el.clientHeight)
-            set({ width: el.clientWidth, height: el.clientHeight }); };
+        const update = () => {
+            const width = el.clientWidth, height = el.clientHeight;
+            if (width && height)
+                set(old => old.width === width && old.height === height ? old : { width, height });
+        };
+        if (typeof ResizeObserver === 'undefined') {
+            update();
+            window.addEventListener('resize', update);
+            return () => window.removeEventListener('resize', update);
+        }
         const ro = new ResizeObserver(update);
         ro.observe(el);
         update();
@@ -1925,9 +2884,9 @@ function useSize(ref) {
     return size;
 }
 const zero = { x: 0, y: 0 };
-function ArgumentMap({ arg, a, row, zh, edit, full, expand, hidden }) {
+function ArgumentMap({ arg, a, row, zh, edit, full, expand, hidden, inspect, highlight }) {
     const ref = React.useRef(null);
-    const { width: w, height: h } = useSize(ref);
+    const { width: w, height: measured } = useSize(ref);
     const drag = React.useRef(null);
     const [positions, setPositions] = React.useState({});
     const [pan, setPan] = React.useState(zero);
@@ -1939,6 +2898,8 @@ function ArgumentMap({ arg, a, row, zh, edit, full, expand, hidden }) {
     const step = Math.min(columns === 3 ? 294 : 366, w / (columns + (small ? .08 : .32)));
     const boxWidth = Math.round(Math.min(columns === 1 ? 286 : 282, step * (small ? .936 : columns === 3 ? .925 : .847)));
     const nodeHeight = boxWidth < 238 ? 148 : 132;
+    const minHeight = (nodeHeight === 148 ? 454 : 416) + (rows - 1) * (nodeHeight + 36);
+    const h = Math.max(measured, minHeight);
     const margin = rows === 1 ? Math.min(78, Math.max(small ? 21 : 32, (h - nodeHeight * 2 - 94) / 2 - 6)) : 30;
     const bottom = h - margin - nodeHeight / 2 - 16;
     const destW = Math.max(boxWidth, small ? Math.min(w * .76, 250) : 264);
@@ -1959,6 +2920,26 @@ function ArgumentMap({ arg, a, row, zh, edit, full, expand, hidden }) {
         drag.current = { id: e.pointerId, index, start: { x: e.clientX, y: e.clientY }, origin: index < 0 ? pan : pts[index], moving: false };
         e.currentTarget.setPointerCapture(e.pointerId);
     }
+    function position(i, x, y) {
+        const hw = (i === n ? destW : boxWidth) / 2 + 3, hh = (i === n ? destH : nodeHeight) / 2 + 3;
+        setPositions(prev => ({
+            ...prev, [i]: {
+                x: clamp(x, hw, w - hw) / w, y: clamp(y, hh, h - hh) / h
+            }
+        }));
+    }
+    function nudge(e, i) {
+        if (e.ctrlKey || e.metaKey || e.altKey || drag.current)
+            return;
+        const steps = {
+            ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1]
+        };
+        if (!Object.hasOwn(steps, e.key))
+            return;
+        e.preventDefault();
+        const [dx, dy] = steps[e.key], step = e.shiftKey ? 1 : 8;
+        position(i, pts[i].x + dx * step, pts[i].y + dy * step);
+    }
     function move(e) {
         const d = drag.current;
         if (!d || e.pointerId !== d.id)
@@ -1972,12 +2953,7 @@ function ArgumentMap({ arg, a, row, zh, edit, full, expand, hidden }) {
             setPan({ x: clamp(d.origin.x + dx, -w * .75, w * .75), y: clamp(d.origin.y + dy, -h * .75, h * .75) });
         }
         else {
-            const hw = (d.index === n ? destW : boxWidth) / 2 + 3, hh = (d.index === n ? destH : nodeHeight) / 2 + 3;
-            setPositions(prev => ({
-                ...prev, [d.index]: {
-                    x: clamp(d.origin.x + dx / zoom, hw, w - hw) / w, y: clamp(d.origin.y + dy / zoom, hh, h - hh) / h
-                }
-            }));
+            position(d.index, d.origin.x + dx / zoom, d.origin.y + dy / zoom);
         }
     }
     function finish(e) {
@@ -1994,7 +2970,6 @@ function ArgumentMap({ arg, a, row, zh, edit, full, expand, hidden }) {
     const statements = [...arg.premises, arg.conclusion];
     const formulas = [...a.p, a.c];
     const truth = [...row.truth, row.result];
-    const minHeight = (nodeHeight === 148 ? 454 : 416) + (rows - 1) * (nodeHeight + 36);
     const primary = row.counter ? 'var(--red)' : row.holds ? 'var(--green)' : 'var(--purple)';
     return React.createElement("div", { hidden: hidden, className: 'map' + (moving ? ' moving' : ''), ref: ref, style: {
             minHeight,
@@ -2008,7 +2983,7 @@ function ArgumentMap({ arg, a, row, zh, edit, full, expand, hidden }) {
                         const mid = y + (joint.y - y) * .58;
                         const line = Math.floor(i / columns);
                         const via = (i % columns < (columns - 1) / 2 ? -1 : 1);
-                        const outer = columns === 3 && i % columns === 1 ? p.x + step * .5 : p.x + via * step * .5;
+                        const outer = columns === 3 && n === 5 && i === 1 ? w / 2 : p.x + via * step * .5;
                         const side = clamp(outer, 7, w - 7);
                         const track = joint.y - 15;
                         const d = line < rows - 1 ?
@@ -2018,24 +2993,27 @@ function ArgumentMap({ arg, a, row, zh, edit, full, expand, hidden }) {
                     }),
                     React.createElement("path", { d: 'M' + joint.x + ' ' + joint.y + ' V' + (endpoint - 2), stroke: primary, strokeDasharray: row.counter ? '4 4' : undefined }),
                     React.createElement("path", { d: 'M' + (joint.x - 4) + ' ' + (endpoint - 11) + 'l4 5 4-5', stroke: primary, strokeLinecap: "round", strokeLinejoin: "round" })),
-                React.createElement("div", { className: "junction", "aria-hidden": "true", style: { left: joint.x, top: joint.y } }, "\u2234"),
+                React.createElement("button", { className: "junction", title: zh ? '逐步求值' : 'Trace values', onPointerDown: e => e.stopPropagation(), onClick: inspect, style: { left: joint.x, top: joint.y } }, "\u2234"),
                 statements.map((s, i) => {
                     const goal = i === n, val = truth[i];
                     const name = goal ? (zh ? '结论' : 'Conclusion') : (s.assumption ? (zh ? '假设' : boxWidth < 195 ? 'Assume' : 'Assumption') : (zh ? '前提' : 'Premise')) + ' ' + String(i + 1).padStart(2, '0');
                     const formula = (0, logic_1.format)(formulas[i]);
                     const label = s.text || (0, language_1.describe)(formulas[i], arg.labels, zh);
-                    return React.createElement("button", { key: i, className: 'node ' + (goal ? 'goal ' : '') + (val ? 'yes' : 'no') + (small ? ' small' : '') + (boxWidth < 238 && !goal ? ' narrow' : ''), onPointerDown: e => start(e, i), onClick: e => { if (e.detail === 0)
-                            edit(i); }, style: { left: pts[i].x, top: pts[i].y, width: goal ? destW : boxWidth, height: goal ? destH : nodeHeight }, title: name + ' · ' + formula + '\n' + label + '\n' + (zh ? '点击编辑，拖动调整位置' : 'Click to edit · Drag to move') },
+                    return React.createElement("button", { key: i, className: 'node ' + (goal ? 'goal ' : '') + (val ? 'yes' : 'no') + (small ? ' small' : '') + (boxWidth < 238 && !goal ? ' narrow' : ''), onKeyDown: e => nudge(e, i), onPointerDown: e => start(e, i), onClick: e => { if (e.detail === 0)
+                            edit(i); }, style: { left: pts[i].x, top: pts[i].y, width: goal ? destW : boxWidth, height: goal ? destH : nodeHeight }, title: name + ' · ' + formula + '\n' + label + '\n' + (zh ? '点击编辑，拖动或用方向键调整位置' : 'Click to edit · Drag or use arrows to move') },
                         React.createElement("span", { className: "node-meta" },
                             React.createElement("span", null, name),
                             React.createElement("span", { className: "bool" },
                                 React.createElement(visuals_1.Icon, { name: val ? 'check' : 'close', size: 13 }),
                                 val ? (zh ? '真' : 'True') : (zh ? '假' : 'False'))),
                         React.createElement("span", { className: 'formula' + (formula.length > 13 ? ' long' : '') },
-                            React.createElement(visuals_1.MathText, { value: formula })),
+                            React.createElement(visuals_1.MathText, { value: formula, highlight: highlight })),
                         React.createElement("span", { className: "claim" }, label),
                         React.createElement("span", { className: "port" }));
                 }))),
+        React.createElement("button", { className: "trace-btn map-trace", onClick: inspect },
+            React.createElement(visuals_1.Icon, { name: "layers", size: 15 }),
+            zh ? '逐步求值' : 'Trace values'),
         React.createElement("div", { className: "zoom-controls" },
             React.createElement("button", { title: zh ? '缩小' : 'Zoom out', disabled: zoom <= .5, onClick: () => resize(-.1) },
                 React.createElement(visuals_1.Icon, { name: "minus", size: 16 })),
@@ -2050,49 +3028,97 @@ function ArgumentMap({ arg, a, row, zh, edit, full, expand, hidden }) {
         React.createElement("button", { className: "expand", title: full ? (zh ? '退出全屏' : 'Exit full screen') : (zh ? '全屏' : 'Full screen'), onClick: expand },
             React.createElement(visuals_1.Icon, { name: full ? 'shrink' : 'full', size: 17 })));
 }
-function TruthTable({ a, row, zh, pick }) {
-    const [only, setOnly] = React.useState(false);
+const PAGE_SIZE = 48;
+function TruthTable({ a, row, zh, pick, csv }) {
+    const [filter, setFilter] = React.useState('all');
+    const [browse, setBrowse] = React.useState(null);
     const ref = React.useRef(null);
-    const list = only ? a.models : a.rows;
-    React.useEffect(() => {
+    const t = (en, cn) => zh ? cn : en;
+    const lists = { all: a.rows, models: a.models, counter: a.counters, support: a.supports };
+    const list = lists[filter];
+    const offset = list.indexOf(row);
+    const max = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+    const page = browse && browse.selected === row.i ? Math.min(browse.page, max - 1) : Math.max(0, Math.floor(offset / PAGE_SIZE));
+    const visible = list.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE);
+    const selectedHere = visible.includes(row);
+    function changeFilter(to) {
+        setBrowse(null);
+        setFilter(to);
+        if (lists[to].length && !lists[to].includes(row))
+            pick(lists[to][0].i);
+    }
+    React.useLayoutEffect(() => {
         const el = ref.current, tr = el?.querySelector('tr.selected');
-        if (el && tr && (tr.offsetTop < el.scrollTop + 48 || tr.offsetTop > el.scrollTop + el.clientHeight - 45))
+        if (!el)
+            return;
+        if (!tr) {
+            el.scrollTop = 0;
+            return;
+        }
+        if (tr.offsetTop < el.scrollTop + 57 || tr.offsetTop > el.scrollTop + el.clientHeight - 45)
             el.scrollTop = Math.max(0, tr.offsetTop - el.clientHeight / 2);
-    }, [row, only]);
+    }, [row, filter, page]);
     return React.createElement("section", { className: "truth-pane" },
         React.createElement("div", { className: "table-tools" },
-            React.createElement("span", null, zh ? '共 ' + a.rows.length + ' 种赋值，反例 ' + a.counters.length + ' 个' : a.rows.length + ' worlds · ' + a.counters.length + ' counterexample' + (a.counters.length === 1 ? '' : 's')),
             React.createElement("label", null,
-                React.createElement("input", { type: "checkbox", checked: only, onChange: e => setOnly(e.target.checked) }),
-                zh ? '只看前提全真' : 'All premises true')),
+                React.createElement("input", { type: "checkbox", checked: filter !== 'all', onChange: e => changeFilter(e.target.checked ? 'models' : 'all') }),
+                t('All premises true', '只看前提全真')),
+            React.createElement("div", { className: "table-filters" }, ['counter', 'support'].map(key => React.createElement("button", { key: key, "aria-pressed": filter === key, onClick: () => changeFilter(filter === key ? 'all' : key) },
+                key === 'counter' ? t('Counterexamples', '反例') : t('Holds', '成立'),
+                " \u00B7 ",
+                lists[key].length))),
+            React.createElement("button", { className: "csv", onClick: csv, title: t('Download full table', '下载完整真值表') },
+                React.createElement(visuals_1.Icon, { name: "download", size: 15 }),
+                "CSV")),
         React.createElement("div", { className: "table-wrap", ref: ref },
-            React.createElement("table", null,
+            React.createElement("table", { "aria-label": t('Truth table', '真值表') },
                 React.createElement("thead", null,
                     React.createElement("tr", null,
                         React.createElement("th", null, "#"),
                         a.names.map(v => React.createElement("th", { key: v },
                             React.createElement(visuals_1.MathText, { value: v }))),
                         [...a.p, a.c].map((x, i) => React.createElement("th", { key: i, className: "computed" },
-                            React.createElement("small", null, i === a.p.length ? (zh ? '结论' : 'Conclusion') : (zh ? '前提 ' : 'Premise ') + (i + 1)),
+                            React.createElement("small", null, i === a.p.length ? t('Conclusion', '结论') : t('Premise ', '前提 ') + (i + 1)),
                             React.createElement(visuals_1.MathText, { value: (0, logic_1.format)(x) }))),
-                        React.createElement("th", null, zh ? '检验' : 'Test'))),
-                React.createElement("tbody", null, list.map(r => React.createElement("tr", { key: r.i, className: (r.i === row.i ? 'selected ' : '') + (r.counter ? 'witness' : ''), onClick: () => pick(r.i) },
+                        React.createElement("th", null, t('Test', '检验')))),
+                React.createElement("tbody", null, visible.map(r => React.createElement("tr", { key: r.i, className: (r.i === row.i ? 'selected ' : '') + (r.counter ? 'witness' : ''), onClick: () => { setBrowse(null); pick(r.i); } },
                     React.createElement("td", null,
                         React.createElement("button", { "aria-label": (zh ? '选择第 ' + (r.i + 1) + ' 行' : 'Select row ' + (r.i + 1)), "aria-pressed": row.i === r.i }, r.i + 1)),
-                    [...a.names.map(v => r.world[v]), ...r.truth, r.result].map((v, j) => React.createElement("td", { key: j, className: (v ? 'true' : 'false') + (j >= a.names.length ? ' computed' : '') }, v ? (zh ? '真' : 'T') : (zh ? '假' : 'F'))),
-                    React.createElement("td", { className: r.counter ? 'false' : r.holds ? 'true' : '' }, r.counter ? (zh ? '反例' : 'Counterexample') : r.holds ? (zh ? '成立' : 'Holds') : '—'))))),
-            !list.length && React.createElement("p", { className: "empty" }, zh ? '没有能使所有前提同时成立的赋值。' : 'No world satisfies all premises.')),
-        React.createElement("p", { className: "table-tip" }, zh ? '选择一行即可在论证图中查看该赋值。“—”表示至少一个前提为假。' : 'Select a row to explore that world. A dash means at least one premise is false.'));
+                    [...a.names.map(v => r.world[v]), ...r.truth, r.result].map((v, j) => React.createElement("td", { key: j, className: (v ? 'true' : 'false') + (j >= a.names.length ? ' computed' : '') }, v ? t('T', '真') : t('F', '假'))),
+                    React.createElement("td", { className: r.counter ? 'false' : r.holds ? 'true' : '' }, r.counter ? t('Counterexample', '反例') : r.holds ? t('Holds', '成立') : '—'))))),
+            !list.length && React.createElement("p", { className: "empty" }, t('No worlds match this filter.', '没有符合筛选条件的赋值。'))),
+        React.createElement("div", { className: "table-bottom" },
+            React.createElement("span", null,
+                list.length ? (page * PAGE_SIZE + 1) + '–' + (page * PAGE_SIZE + visible.length) : 0,
+                " / ",
+                list.length),
+            !selectedHere && React.createElement("button", { onClick: () => { setBrowse(null); if (offset < 0)
+                    setFilter('all'); } },
+                t('Show selected', '定位当前行'),
+                " #",
+                row.i + 1),
+            max > 1 ? React.createElement("div", { className: "table-page" },
+                React.createElement("button", { className: "icon-btn", title: t('Previous page', '上一页'), disabled: page === 0, onClick: () => setBrowse({ page: page - 1, selected: row.i }) },
+                    React.createElement(visuals_1.Icon, { name: "back", size: 16 })),
+                page + 1,
+                " / ",
+                max,
+                React.createElement("button", { className: "icon-btn", title: t('Next page', '下一页'), disabled: page + 1 === max, onClick: () => setBrowse({ page: page + 1, selected: row.i }) },
+                    React.createElement(visuals_1.Icon, { name: "arrow", size: 16 }))) : selectedHere && React.createElement("span", null, t('Select a row to inspect it. A dash marks a false premise.', '点击行查看赋值。“—”表示前提未全真。'))));
 }
 
 },
 "./storage": function(exports,require){
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.MAX_CASE_BYTES = void 0;
 exports.readCases = readCases;
 exports.writeCases = writeCases;
 exports.report = report;
 exports.download = download;
+exports.csv = csv;
+exports.serializeCase = serializeCase;
+exports.parseCase = parseCase;
 const logic_1 = require("./logic");
 const analysis_1 = require("./analysis");
 const language_1 = require("./language");
@@ -2115,6 +3141,7 @@ function writeCases(cases) { localStorage.setItem(store, JSON.stringify(cases));
 const escape = (s) => s.replace(/[\\`*_{}[\]()<>#!|]/g, '\\$&').replace(/[\r\n]+/g, ' ');
 function report(arg, a, row, zh) {
     const t = (en, cn) => zh ? cn : en;
+    const { other, changed } = (0, logic_1.contrast)(a, row);
     const lines = [
         '# ' + escape(arg.title), '', '**APORIA** · ' + (0, analysis_1.verdict)(a, zh) + ' · ' + (0, analysis_1.patternName)(a, zh), '',
         '`' + (0, logic_1.sequent)(a) + '`', '', (0, analysis_1.explain)(a, zh), '',
@@ -2131,8 +3158,10 @@ function report(arg, a, row, zh) {
         '- ' + t('All premises true', '前提全真') + ' — ' + a.models.length,
         '- ' + t('Counterexamples', '反例数') + ' — ' + a.counters.length,
         '- ' + t('Selected world', '当前赋值') + ' — `' + (0, analysis_1.worldLabel)(row, a, zh) + '`',
-        a.valid ? '- ' + (a.inconsistent ? t('Minimal conflict', '最小冲突') : t('Sufficient premises', '充分前提集合')) + ' — `' + (a.core.map(i => (0, logic_1.format)(a.p[i])).join(', ') || '∅') + '`' :
-            '- ' + t('One counterexample', '一组反例') + ' — `' + (0, analysis_1.worldLabel)(a.counters[0], a, zh) + '`',
+        ...a.cores.map(set => '- ' + (a.inconsistent ? t('Minimal conflict', '最小冲突') : t('Minimal support', '充分前提组')) + ' — `' + (set.map(i => '#' + (i + 1) + ' ' + (0, logic_1.format)(a.p[i])).join(', ') || '∅') + '`'),
+        ...a.repairs.map(set => '- ' + t('Restore consistency by removing ', '恢复一致性可移除 ') + set.map(i => '#' + (i + 1)).join(', ')),
+        ...(a.counters.length ? ['- ' + t('One counterexample', '一组反例') + ' — `' + (0, analysis_1.worldLabel)(row.counter ? row : a.counters[0], a, zh) + '`'] : []),
+        ...(other ? ['- ' + (row.holds ? t('Nearest opposite conclusion', '最近的相反结论') : t('Nearest satisfying assignment', '最近的前提全真赋值')) + ' — `' + (0, analysis_1.worldLabel)(other, a, zh) + '` (' + changed.join(', ') + ')'] : []),
         '', '## ' + t('Truth table', '真值表'), '',
         '| ' + [...a.names, ...a.p.map((p, i) => (i + 1) + '. ' + (0, logic_1.format)(p)), '∴ ' + (0, logic_1.format)(a.c), t('Counterexample', '反例')].join(' | ') + ' |',
         '|' + ' --- |'.repeat(a.names.length + a.p.length + 2),
@@ -2141,13 +3170,63 @@ function report(arg, a, row, zh) {
     ];
     return lines.join('\n');
 }
-function download(text) {
-    const url = URL.createObjectURL(new Blob([text], { type: 'text/markdown;charset=utf-8' }));
+function download(text, file = 'APORIA-analysis.md', mime = 'text/markdown') {
+    const url = URL.createObjectURL(new Blob([text], { type: mime + ';charset=utf-8' }));
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'APORIA-analysis.md';
+    a.download = file;
     a.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+// Only formulas and numeric values enter CSV. Arbitrary labels stay in the
+// human-readable report and JSON case file, never spreadsheet formulas.
+function csv(a) {
+    const header = ['row', ...a.names.map(k => 'atom ' + k), ...a.p.map((p, i) => 'premise ' + (i + 1) + ' ' + (0, logic_1.format)(p)),
+        'conclusion ' + (0, logic_1.format)(a.c), 'all premises true', 'counterexample'];
+    return '\ufeff' + [header.join(','), ...a.rows.map(r => [r.i + 1, ...a.names.map(k => Number(r.world[k])), ...r.truth.map(Number),
+            Number(r.result), Number(r.holds), Number(r.counter)].join(','))].join('\r\n') + '\r\n';
+}
+exports.MAX_CASE_BYTES = 96 * 1024;
+function serializeCase(arg, row) {
+    return JSON.stringify({ format: 'aporia.case/1', argument: arg, world: row.world }, null, 2);
+}
+// Parse a case into fresh objects. Local bookmark IDs, provenance and
+// precomputed verdicts are intentionally not portable.
+function parseCase(text) {
+    const fail = () => { throw Error('Invalid APORIA case'); };
+    if (text.length > exports.MAX_CASE_BYTES)
+        fail();
+    const file = JSON.parse(text);
+    const candidate = file?.argument;
+    const object = (x) => !!x && typeof x === 'object' && !Array.isArray(x);
+    const limited = (x, max) => typeof x === 'string' && x.length <= max ? x : fail();
+    if (file?.format !== 'aporia.case/1' || !object(candidate) || !object(candidate.labels) ||
+        !Array.isArray(candidate.premises) || candidate.premises.length > logic_1.MAX_PREMISES ||
+        !object(file.world))
+        fail();
+    function statement(s) {
+        if (!object(s) || (s.assumption !== undefined && typeof s.assumption !== 'boolean'))
+            fail();
+        return {
+            formula: limited(s.formula, logic_1.MAX_LENGTH), text: limited(s.text, 2200),
+            ...(s.assumption ? { assumption: true } : {})
+        };
+    }
+    const conclusion = statement(candidate.conclusion);
+    if (conclusion.assumption)
+        fail();
+    const arg = {
+        title: limited(candidate.title, 88), premises: candidate.premises.map(statement),
+        conclusion, labels: {}
+    };
+    const { names } = (0, logic_1.check)(arg);
+    if (Object.keys(file.world).length !== names.length ||
+        !names.every(k => Object.hasOwn(file.world, k) && typeof file.world[k] === 'boolean') ||
+        !Object.keys(candidate.labels).every(k => names.includes(k)))
+        fail();
+    arg.labels = Object.fromEntries(names.filter(k => Object.hasOwn(candidate.labels, k))
+        .map(k => [k, limited(candidate.labels[k], 2200)]));
+    return { id: '', source: -1, arg, row: (0, logic_1.worldIndex)(names, file.world) };
 }
 
 },
@@ -2193,6 +3272,10 @@ exports.Logo = Logo;
 exports.MathText = MathText;
 const React = __importStar(require("react"));
 const paths = {
+    undo: 'M9 5 3 11l6 6M4 11h11q6 0 6 6v2',
+    redo: 'm15 5 6 6-6 6m5-6H9q-6 0-6 6v2',
+    upload: 'M12 15V3m-5 5 5-5 5 5M4 15v4q0 2 2 2h12q2 0 2-2v-4',
+    sliders: 'M3 7h3m5 0h10M3 17h10m5 0h3M11 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Zm7 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Z',
     network: 'M9 3h6v5H9zM3 16h6v5H3zM15 16h6v5h-6zM12 8v4M6 16v-4h12v4',
     playground: 'M4 5h5v5H4zM15 14h5v5h-5zM15 5h5v5h-5zM4 14h5v5H4z',
     book: 'M12 6c-2-2-7-2.5-10-1v14c3-1.5 8-1 10 1 2-2 7-2.5 10-1V5c-3-1.5-8-1-10 1v14',
@@ -2238,8 +3321,8 @@ function Logo() {
         React.createElement("path", { fill: "#8568DF", d: "m9.7 27.8 10.5-18 3.1 5.4-7.2 12.6z" }),
         React.createElement("path", { fill: "#D3C4FF", d: "M16.1 27.8 19 22.7h8.5l3 5.1z" }));
 }
-function MathText({ value }) {
-    return React.createElement("span", { className: "math" }, value.split(/([A-Z][A-Z_0-9]*)/g).map((s, i) => i % 2 ? React.createElement("i", { key: i }, s) : s));
+function MathText({ value, highlight }) {
+    return React.createElement("span", { className: "math" }, value.split(/([A-Z][A-Z_0-9]*)/g).map((s, i) => i % 2 ? React.createElement("i", { key: i, className: s === highlight ? 'occurrence' : undefined }, s) : s));
 }
 function drawFigure(canvas) {
     const ctx = canvas.getContext('2d');

@@ -70,8 +70,9 @@ test('pattern labels never overrule enumeration', () => {
   assert.equal(analyze(['A', 'B'], 'A ∧ B').valid, true)
   assert.equal(analyze(['A', 'B'], 'C').valid, false)
 })
-test('English and Chinese versions share all seven example structures', () => {
-  const names = ['affirm', 'mp', 'mt', 'deny', 'ds', 'chain', 'conflict']
+test('English and Chinese versions share the same example structures', () => {
+  const names = ['affirm', 'mp', 'mt', 'deny', 'ds', 'chain', 'conflict',
+    'general', 'conflict', 'general', 'general', 'general', 'conflict']
   const cases = examples.map((_, i) => check(example(i, false)))
   assert.deepEqual(cases.map(a => a.pattern), names)
   assert.deepEqual(examples.map((_, i) => check(example(i, true))), cases)
@@ -104,4 +105,14 @@ test('command-line JSON distinguishes invalidity, vacuity and input errors', () 
   assert.deepEqual(JSON.parse(run('A, B, !A ∴ R').stdout).conflictingPremises, [1, 3])
   assert.equal(JSON.parse(run('A -> B, A ⊢ B').stdout).valid, true)
   assert.equal(run('p < q').status, 2)
+})
+
+test('a compact valid input still fits when pretty printing would exceed the editor limit', () => {
+  const long = Array(48).fill('P').join('&')
+  assert.ok(format(parse(long)).length > 180)
+  for (const source of [long + ' |- P', long + '. Therefore P.']) {
+    const { arg } = draft(source, false)
+    assert.equal(arg.premises[0].formula, long)
+    assert.equal(check(arg).relation, 'entailed')
+  }
 })

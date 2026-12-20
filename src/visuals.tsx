@@ -1,5 +1,9 @@
 import * as React from 'react'
 const paths = {
+  undo: 'M9 5 3 11l6 6M4 11h11q6 0 6 6v2',
+  redo: 'm15 5 6 6-6 6m5-6H9q-6 0-6 6v2',
+  upload: 'M12 15V3m-5 5 5-5 5 5M4 15v4q0 2 2 2h12q2 0 2-2v-4',
+  sliders: 'M3 7h3m5 0h10M3 17h10m5 0h3M11 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Zm7 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Z',
   network: 'M9 3h6v5H9zM3 16h6v5H3zM15 16h6v5h-6zM12 8v4M6 16v-4h12v4',
   playground: 'M4 5h5v5H4zM15 14h5v5h-5zM15 5h5v5h-5zM4 14h5v5H4z',
   book: 'M12 6c-2-2-7-2.5-10-1v14c3-1.5 8-1 10 1 2-2 7-2.5 10-1V5c-3-1.5-8-1-10 1v14',
@@ -46,8 +50,8 @@ export function Logo() {
     <path fill="#D3C4FF" d="M16.1 27.8 19 22.7h8.5l3 5.1z" />
   </svg>
 }
-export function MathText({ value }: { value: string }) {
-  return <span className="math">{value.split(/([A-Z][A-Z_0-9]*)/g).map((s, i) => i % 2 ? <i key={i}>{s}</i> : s)}</span>
+export function MathText({ value, highlight }: { value: string, highlight?: string }) {
+  return <span className="math">{value.split(/([A-Z][A-Z_0-9]*)/g).map((s, i) => i % 2 ? <i key={i} className={s === highlight ? 'occurrence' : undefined}>{s}</i> : s)}</span>
 }
 
 // Project a tube along a spatial lemniscate. The rear surface is hidden by the

@@ -168,29 +168,86 @@ function diagnosis(p: Expr[], c: Expr, invalid: boolean) {
   return 'general'
 }
 
+export type Relation = 'entailed' | 'refuted' | 'open' | 'inconsistent'
+export function relationOf(models: number, counters: number): Relation {
+  if (!models) return 'inconsistent'
+  if (!counters) return 'entailed'
+  return models === counters ? 'refuted' : 'open'
+}
+
+export function members(mask: number): number[] {
+  const indices: number[] = []
+  for (let i = 0; mask; i++, mask >>>= 1) {
+    if (mask & 1) indices.push(i)
+  }
+  return indices
+}
+
+export function maskOf(indices: number[]) {
+  return indices.reduce((mask, i) => mask | (1 << i), 0)
+}
+
+// Each bit in a mask denotes a premise, in input order. A histogram records
+// which premises are true in each world. Summing over supersets gives counts
+// for every premise selection in O(n·2^n), without evaluating another formula.
+function premiseIndex(rows: { mask: number, result: boolean }[], n: number) {
+  const size = 1 << n
+  const models = new Uint16Array(size), counters = new Uint16Array(size)
+  for (const r of rows) {
+    models[r.mask]++
+    if (!r.result) counters[r.mask]++
+  }
+  for (let flag = 1; flag < size; flag <<= 1) {
+    for (let m = 0; m < size; m++) {
+      if (m & flag) continue
+      models[m] += models[m | flag]
+      counters[m] += counters[m | flag]
+    }
+  }
+  return Array.from(models, (count, mask) => ({
+    mask, models: count, counters: counters[mask], relation: relationOf(count, counters[mask])
+  }))
+}
+
+// For a monotone property, checking single removals is sufficient. Sort by
+// cardinality, then lexicographically by premise index, to break ties stably.
+function minimalSets(full: number, satisfies: (mask: number) => boolean) {
+  const answers: number[][] = []
+  for (let mask = 0; mask <= full; mask++) {
+    if (!satisfies(mask)) continue
+    const set = members(mask)
+    if (set.every(i => !satisfies(mask ^ (1 << i)))) answers.push(set)
+  }
+  return answers.sort((x, y) => x.length - y.length || x.join('').localeCompare(y.join('')))
+}
+
 export function analyze(premises: string[], conclusion: string) {
   if (!premises.length || premises.length > MAX_PREMISES) throw new LogicError('premises')
   const p = premises.map(parse), c = parse(conclusion), names = variables([...p, c])
+  const full = (1 << p.length) - 1
   const rows = Array.from({ length: 2 ** names.length }, (_, i) => {
     const world: World = {}
     names.forEach((name, j) => { world[name] = (i & (1 << (names.length - j - 1))) === 0 })
-    const truth = p.map(x => evaluate(x, world)), result = evaluate(c, world), holds = truth.every(Boolean)
-    return { i, world, truth, result, holds, counter: holds && !result }
+    const truth = p.map(x => evaluate(x, world)), result = evaluate(c, world)
+    const mask = truth.reduce((m, value, j) => value ? m | (1 << j) : m, 0)
+    const holds = mask === full
+    return { i, world, truth, mask, result, holds, counter: holds && !result }
   })
   const models = rows.filter(row => row.holds)
   const counters = models.filter(row => row.counter)
-  const valid = counters.length === 0
-  const inconsistent = models.length === 0
-  // Deletion yields one inclusion-minimal proof support (or conflicting subset).
-  let core = p.map((_, i) => i)
-  if (valid) {
-    for (const i of [...core].reverse()) {
-      const rest = core.filter(j => j !== i)
-      if (!rows.some(r => (inconsistent || !r.result) && rest.every(j => r.truth[j]))) core = rest
-    }
-  }
+  const supports = models.filter(row => row.result)
+  const subsets = premiseIndex(rows, p.length)
+  const relation = subsets[full].relation
+  const valid = counters.length === 0, inconsistent = models.length === 0
+  const cores = !valid ? [] : minimalSets(full, m =>
+    inconsistent ? subsets[m].models === 0 : subsets[m].counters === 0)
+  const repairs = inconsistent ? minimalSets(full, m => subsets[full ^ m].models > 0) : []
+  const core = cores[0] ?? []
   const pattern = inconsistent ? 'conflict' : diagnosis(p, c, !valid)
-  return { p, c, names, rows, models, counters, valid, inconsistent, core, pattern }
+  return {
+    p, c, names, rows, models, counters, supports, valid, inconsistent, core,
+    cores, repairs, subsets, full, relation, pattern
+  }
 }
 export type Analysis = ReturnType<typeof analyze>
 export type Row = Analysis['rows'][number]
@@ -199,4 +256,123 @@ export function check(arg: Argument) {
 }
 export function sequent(a: Analysis) {
   return a.p.map(x => format(x)).join(',  ') + '  ∴  ' + format(a.c)
+}
+
+export function flips(i: number, j: number) {
+  let bits = i ^ j, distance = 0
+  while (bits) { bits &= bits - 1; distance++ }
+  return distance
+}
+
+// World indices encode False as 1, so Hamming distance is exactly the number
+// of proposition switches required. Break ties by the original table order.
+export function nearest(row: Row, candidates: Row[]): Row | undefined {
+  let best: Row | undefined, distance = Infinity
+  for (const alternative of candidates) {
+    const d = flips(row.i, alternative.i)
+    if (d < distance || (d === distance && best && alternative.i < best.i)) {
+      best = alternative
+      distance = d
+    }
+  }
+  return best
+}
+
+export function contrast(a: Analysis, row: Row) {
+  const other = nearest(row, !row.holds ? a.models : row.result ? a.counters : a.supports)
+  const changed = other ? a.names.filter(name => row.world[name] !== other.world[name]) : []
+  return { other, changed }
+}
+
+export function worldIndex(names: string[], world: World) {
+  return names.reduce((index, name) => index * 2 + Number(world[name] === false), 0)
+}
+
+// The two Gray-code axes partition the variables. Consecutive cells along
+// either axis differ in exactly one bit, including at the wrap-around edge.
+export function grayGrid(n: number) {
+  const xBits = Math.ceil(n / 2), yBits = n - xBits
+  const gray = (i: number) => i ^ (i >>> 1)
+  const cells = Array.from({ length: 1 << yBits }, (_, y) =>
+    Array.from({ length: 1 << xBits }, (_, x) => (gray(y) << xBits) | gray(x)))
+  return { cells, xBits, yBits }
+}
+
+// Return values of all subexpressions in evaluation order, once per distinct
+// subexpression. This is a trace in one world, separate from global validity.
+export function trace(expr: Expr, world: World) {
+  const seen = new Set<string>()
+  const steps: { formula: string, value: boolean, inputs: boolean[], operator: string }[] = []
+  function visit(x: Expr): boolean {
+    const inputs = x.kind === 'binary' ? [visit(x.left), visit(x.right)] :
+      x.kind === 'neg' ? [visit(x.child)] : []
+    const formula = format(x), value = evaluate(x, world)
+    if (!seen.has(formula)) {
+      seen.add(formula)
+      steps.push({ formula, value, inputs, operator: x.kind === 'binary' ? x.op : x.kind === 'neg' ? '¬' : '' })
+    }
+    return value
+  }
+  visit(expr)
+  return steps
+}
+
+// Abduction in a deliberately bounded language. Candidate hypotheses are
+// conjunctions of at most three literals over atoms absent from the conclusion.
+// A pattern must survive in a positive model and cover no countermodel.
+// Ignore supersets of an already sufficient pattern.
+export function hypotheses(a: Analysis) {
+  const choices: { formula: string, kept: number, width: number }[] = []
+  if (a.relation !== 'open' || a.p.length >= MAX_PREMISES) return choices
+  const blocked = new Set(variables([a.c]))
+  const bits = a.names.map((_, i) => 1 << (a.names.length - i - 1))
+  const allowed = bits.filter((_, i) => !blocked.has(a.names[i]))
+  const minimal = new Map<number, Set<number>>()
+  function test(mask: number, width: number) {
+    const survivors = new Map<number, number>()
+    for (const r of a.supports) {
+      const key = r.i & mask
+      survivors.set(key, (survivors.get(key) ?? 0) + 1)
+    }
+    for (const r of a.counters) survivors.delete(r.i & mask)
+    minimal.set(mask, new Set(survivors.keys()))
+    for (const [key, kept] of survivors) {
+      if (allowed.some(bit => (mask & bit) && minimal.get(mask ^ bit)?.has(key & ~bit))) continue
+      const formula = a.names.flatMap((name, i) =>
+        bits[i] & mask ? [(bits[i] & key ? '¬' : '') + name] : []).join(' ∧ ')
+      if (formula.length <= MAX_LENGTH) choices.push({ formula, kept, width })
+    }
+  }
+  function walk(start: number, remaining: number, mask: number, width: number) {
+    if (!remaining) { test(mask, width); return }
+    for (let i = start; i <= allowed.length - remaining; i++) {
+      walk(i + 1, remaining - 1, mask | allowed[i], width)
+    }
+  }
+  for (let width = 1; width <= Math.min(3, allowed.length); width++) walk(0, width, 0, width)
+  return choices.sort((x, y) => x.width - y.width || y.kept - x.kept)
+}
+
+// The second premise can itself be an implication. Identify the conditional
+// used by the diagnosis even when the premises are in reverse order.
+export function fallacyRule(a: Analysis) {
+  if (a.pattern !== 'affirm' && a.pattern !== 'deny') return
+  for (const [i, x] of a.p.entries()) {
+    if (x.kind !== 'binary' || x.op !== '→') continue
+    if (a.pattern === 'deny' || (format(x.left) === format(a.c) &&
+      format(x.right) === format(a.p[1 - i]))) return x
+  }
+}
+
+export function withConverse(a: Analysis) {
+  const x = fallacyRule(a)
+  if (!x || a.relation !== 'open') return
+  const formula = format({ ...x, left: x.right, right: x.left })
+  if (formula.length > MAX_LENGTH) return
+  // A nested converse can need more parentheses than the original.
+  try {
+    const converse = parse(formula)
+    if (a.counters.every(r => !evaluate(converse, r.world)) &&
+      a.supports.some(r => evaluate(converse, r.world))) return formula
+  } catch (err) { if (!(err instanceof LogicError)) throw err }
 }

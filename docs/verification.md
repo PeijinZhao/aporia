@@ -1,43 +1,63 @@
-# Verification report · APORIA v0.1.0
+# Verification report · APORIA v0.2.0
 
-The test suite checks three distinct questions. Does the app react correctly to input? Does the language draft produce the expected formulas on known examples? Does the solver correctly evaluate those formulas?
+The tests separate three questions. Does the UI follow the selected argument and assignment? Do known language patterns produce the intended formulas? Does the mathematical engine correctly evaluate the formulas it receives?
 
 ## Results
 
-| Check | Result | Interpretation |
+| Check | Result | Scope |
 |---|---:|---|
-| Node tests | 26 passed | 13 logic, language and CLI tests plus 13 component tests |
-| Reference tests | 3 passed | Assignment evaluation, satisfiability, minimal supports |
-| Translation fixtures | 24 matched | 16 sentence cases, 2 symbolic inputs and 6 expected rejections |
-| Generated arguments | 512 checked | 197 invalid, 98 valid with consistent premises, 217 with inconsistent premises |
-| Generated truth assignments | 5,618 checked | No disagreement with the reference evaluator |
+| Node tests | 50 passed | 14 parser, language and CLI tests, 10 exploration tests, 26 component tests |
+| Python reference tests | 6 passed | Truth functions, satisfiability, proof support, premise selections, nearest worlds and hypotheses |
+| Translation fixtures | 48 matched | 31 prose cases, 4 symbolic inputs and 13 expected rejections |
+| Generated arguments | 2,048 | 762 invalid, 384 valid with consistent premises, 902 with inconsistent premises |
+| Truth assignments | 22,296 | Every returned row checked against independently constructed SymPy expressions |
+| Premise selections | 43,684 | All subsets, including the empty selection |
+| Signed hypotheses | 3,584 | Direct enumeration over eligible atoms and both truth values |
 
-The translation fixtures are a small authored regression set. They were used during development. They cannot establish an accuracy rate for arbitrary prose. The randomized tests exercise formal logic only.
+The fixture and generation counts describe work inside the tests. They do not count as additional tests. The [translation fixtures](../tests/translation.json) were used during development. They cannot establish a general accuracy rate on unseen arguments. The randomized tests evaluate formal logic only.
 
 ## Reproduce
 
-The local run used Node.js 25.5.0, TypeScript 6.0.3, React 17.0.2, jsdom 25.0.1, Python 3.13, pytest 8.4.2 and SymPy 1.14.0. Build tools were available locally. Use the setup commands in the [README](../README.md) for a separate development environment.
+The local run used Node.js 25.5.0, TypeScript 6.0.3, React 17.0.2, jsdom 25.0.1, Python 3.13, pytest 8.4.2 and SymPy 1.14.0. The dependencies were available locally. See the [README](../README.md) for installation steps.
 
 ```sh
 npm test
 python3 -m pytest -qs tests/test_reference.py
 node scripts/aporia.cjs --json 'P -> Q, Q |- P'
+node scripts/aporia.cjs --json 'P, !P, Q, !Q |- R'
 ```
 
-The last command returns a single counterexample with P false and Q true. Adding `Q -> P` gives a valid inference whose sufficient premise numbers are 2 and 3. To examine a vacuous case, try `A, B, !A |- R`. Premises 1 and 3 are incompatible. No assignment makes all three true.
+The first CLI case has a single counterexample with P false and Q true. Adding Q → P makes premises 2 and 3 sufficient. The second case has two disjoint conflicts, {1, 2} and {3, 4}. Each of the four minimal repairs removes a member of each conflict.
 
 ## Reference method
 
-[The Python generator](../tests/test_reference.py) uses seed 300041. Each case has 1–6 premises and one conclusion. A term generator of depth at most three samples four proposition symbols, truth constants, negation, conjunction, disjunction, implication and equivalence. It constructs the input text and SymPy expression together, without using the application's parser for the reference expression.
+[The Python generator](../tests/test_reference.py) uses seed 300041. Each case has 1–6 premises and one conclusion. A generator of depth at most three samples four proposition symbols, truth constants, negation, conjunction, disjunction, implication and equivalence. It constructs the input text and SymPy expression together so that the reference does not depend on APORIA's parser.
 
-1. The reference enumerates assignments independently and verifies that the returned table covers each assignment exactly once. It checks every premise value, the conclusion and the witness flag.
-2. A SymPy satisfiability check on the conjunction of the premises determines consistency. Conjoining the negated conclusion determines whether a counterexample exists.
-3. For a returned sufficient set or conflicting subset, the reference checks the claimed property and removes each remaining member in turn. Each removal must destroy the property. This establishes inclusion-minimality. A different set may have fewer members.
+1. Enumerate every assignment and check that the returned table covers each one exactly once. Compare all premise values, the conclusion and the counterexample flag.
+2. Ask SymPy whether the premises are jointly satisfiable and whether they can hold together with the negation of the conclusion.
+3. Check the first reported proof support or conflict with SymPy. Removing any member must destroy the property.
+4. Enumerate each subset of premise indices and filter the verified rows directly. Compare model counts, counterexample counts, all four outcomes, all minimal supports or conflicts, and all minimal consistency repairs.
+5. For each selected assignment, count differing truth values directly. Verify that the engine chooses the closest eligible world and resolves ties by table order.
+6. Exhaustively check conjunctions of up to three signed literals over variables absent from the conclusion. Compare the complete collection of minimal eligible hypotheses and their surviving model counts.
 
-Constants and small formulas intentionally yield many inconsistent sets. The split above is a property of this generator. It says nothing about the prevalence of invalid reasoning in human writing.
+The generator deliberately includes constants and small formulas. Its proportion of inconsistent arguments says nothing about their prevalence in ordinary writing.
 
-## UI coverage and release checks
+## Truth table size
 
-The isolated [component tests](../tests/components.test.cjs) mount the actual compiled React bundle. They cover truth switches, counterexample search, filtering and selecting rows, formula edits and validation, the converse experiment, text review, bookmark storage and failure, switching languages, pointer events, zoom, preserving the map across views and Markdown export.
+For `A | B, C | D, E | F, G | H, I | J, A -> J |- D & I`, ten proposition letters generate 1,024 assignments. A table row contains 19 data cells. The [component test](../tests/components.test.cjs) also verifies that a filtered CSV export preserves every world.
 
-The fixture simulates layout dimensions, the dialog API and browser storage. It cannot establish visual correctness. The run did not exercise a real browser, a clean online dependency installation, a Docker runtime or hosted GitHub Actions. Before a public release, check the downloaded HTML at mobile and desktop widths, keyboard focus, graph dragging, local-file storage behavior and the downloaded report in the target browsers.
+| Metric | v0.1 | v0.2 |
+|---|---:|---:|
+| Assignments evaluated | 1,024 | 1,024 |
+| Table rows mounted at once | 1,024 | 48 |
+| Data cells mounted at once | 19,456 | 912 |
+
+Pagination reduces the mounted data cell count by 95.3% in this case. This measurement describes DOM size. It does not measure browser rendering speed or total memory use.
+
+## Interface coverage and limitations
+
+The DOM tests mount the compiled React bundle. They exercise assignment changes, graph dragging and keyboard movement, filtering and pagination, undo and redo, the assumption editor, stored cases, invalid imports, bilingual switching, exports, Gray-code navigation, and all four outcomes of the ship experiment.
+
+The test fixture simulates layout dimensions, dialogs and storage. Visual layout and real browser permissions still require manual checks. This run used locally available development dependencies. A clean online install, a real browser, Docker and hosted GitHub Actions were outside the run.
+
+A browser smoke test should include narrow and wide screens, keyboard focus, pointer dragging, persistence after reopening the file, JSON round trips, and full-table exports.

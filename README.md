@@ -1,44 +1,67 @@
 ![APORIA. A debugger for human reasoning.](docs/aporia.png)
 
-[中文说明](README.zh-CN.md) · [Verification report](docs/verification.md) · [Logic engine](src/logic.ts)
+**[Download the offline playground](https://github.com/PeijinZhao/aporia/raw/refs/heads/main/index.html)** · [中文说明](README.zh-CN.md) · [Algorithms](docs/methods.md) · [Verification report](docs/verification.md)
 
-**Could your premises all be true while your conclusion is false?** APORIA lets you find that world, change it, and inspect the exact inference that failed.
+**Could every premise be true while the conclusion is false?** APORIA searches for that world. Change a truth value, inspect how a formula evaluates, or remove an assumption to find out which part of your reasoning carries the conclusion.
 
-Download the repository, unzip it, and open [index.html](index.html) in a modern browser. The file includes the interface, dependencies, examples, and solver. It runs offline without an account or API key.
+Open the downloaded [index.html](index.html) in a modern browser. All 13 bilingual examples, the interface and the logic engine fit in one file. No account, server, model download or API key is required.
 
-## Try breaking an argument
+## One ship, four answers
+
+Choose **Examples → The ship of Theseus → Premise lab**. A ship stayed in service while its planks were gradually replaced. None of the original planks remain. Is it still the same ship?
+
+Leave observations **1** and **2** enabled. Switch the two philosophical assumptions on and off.
+
+| 3 · Continuous use is sufficient | 4 · An original plank is necessary | What follows from the selected premises? |
+|:---:|:---:|---|
+| On | On | The assumptions conflict given these observations. No world satisfies all four premises. |
+| On | Off | It must be the same ship. |
+| Off | On | It cannot be the same ship. |
+| Off | Off | Both answers fit the observations. |
+
+The facts stayed fixed. Which criterion of identity would you defend? The checker can show the price of each commitment. Choosing a criterion is a philosophical judgment.
+
+## Find a counterexample in 30 seconds
 
 > If Socrates is intelligent, he questions authority. Socrates questions authority. Therefore, Socrates is intelligent.
 
-Let **P** mean “Socrates is intelligent” and **Q** mean “Socrates questions authority.”
+Let **P** mean “Socrates is intelligent” and **Q** mean “Socrates questions authority.” The argument is `P → Q, Q ∴ P`.
 
-| P | Q | Premise 1 · P → Q | Premise 2 · Q | Conclusion · P | What happens |
+| P | Q | Premise 1 · P → Q | Premise 2 · Q | Conclusion · P | Result |
 |:--:|:--:|:--:|:--:|:--:|---|
-| T | T | T | T | T | The conclusion happens to hold. |
+| T | T | T | T | T | The conclusion holds here. |
 | T | F | F | F | T | A premise fails. |
 | **F** | **T** | **T** | **T** | **F** | **Counterexample** |
 | F | F | T | F | F | A premise fails. |
 
-1. Set **P** to True. Both premises and the conclusion now hold. The argument remains invalid because the third row still exists.
-2. Select **Find counterexample**. The map returns to the third row. Socrates might simply question authority out of habit.
-3. Choose **Try assuming Q → P**. Inspect the extra premise before applying it. The result is now valid, but would you defend the claim that everyone who questions authority is intelligent? APORIA tests only the named instance.
-4. Select **Inspect proof**. The second premise and the new assumption suffice. The original conditional plays no role in this proof.
+1. In **Socrates and authority**, set **P** to True. The conclusion holds here. Row 3 still makes the inference invalid.
+2. Select **Find counterexample** to return to row 3. Socrates might question authority simply out of habit.
+3. Choose **Try the converse** and review `Q → P`. Applying this assumption makes the inference valid. Is the extra premise defensible?
+4. Select **Inspect proof**. Premises 2 and 3 suffice. The first conditional plays no role in this proof.
 
 This is the fallacy of affirming the consequent. A valid alternative using the original rule is `P → Q, P ∴ Q`.
 
-## What the playground does
+## Explore an argument
 
-- Click a node to edit its formula and wording. Drag it to reposition it. Zoom, pan, reset, or expand the map.
-- Switch to **Truth table** and select a row to inspect its truth values. Filter for worlds satisfying all premises.
-- For a valid inference, inspect one inclusion-minimal set of sufficient premises. If the premises are inconsistent, inspect a conflicting subset instead.
-- Choose from seven bilingual examples, explicitly bookmark a case in browser storage or export a Markdown report with the complete table.
-- Choose **New argument → From text** to propose formulas from simple English or Chinese sentences. Every draft passes through a review step.
+| Tool | Try this |
+|---|---|
+| **Argument map** · 1 | Click a node to edit it. Drag it or focus it and use the arrow keys. Hover over a proposition in the truth controls to highlight its occurrences. |
+| **Worlds** · 2 | Open **Two switches in sync**. The nearest world reversing the conclusion requires two flips. Adjacent tiles differ by one truth value. |
+| **Truth table** · 3 | Filter by outcome and select a row. CSV exports all assignments even when filtering or paging. |
+| **Trace values** | Follow a formula from atoms to its final truth value in the selected world. |
+| **Premise lab** · L | Try **Two paths to identity**. Each pair of premises proves the conclusion independently. Try **Two incompatible accounts** to inspect conflicts and minimal repairs. |
+| **Hypotheses** | Try **The missing observation**. Inspect a proposed extra premise that excludes all counterexamples and keeps at least one model. |
+| **Save JSON / Open JSON** | Move an editable case between browsers. **Export analysis** creates a Markdown report with the full truth table. |
 
-### Input
+Press **?** for controls. Undo and redo retain up to 32 argument snapshots, including the selected world. Changing truth values alone does not consume undo slots. Bookmarks and the language preference use browser storage. Browser settings and the local file location can affect persistence.
 
-Paste `P -> Q, Q |- P` or `P → Q, Q ∴ P` into **From text**, or enter one formula at a time. Supported operators in decreasing precedence follow.
+## Write an argument
 
-| Operator | Keyboard forms | Meaning |
+Use **New argument → From text** for `P -> Q, Q |- P`, `P → Q, Q ∴ P` or short English and Chinese arguments. Review each draft before applying it. You can also edit each formula directly.
+
+Try the minimal pair “I read **if** I write” and “I read **only if** I write.” With P for reading and Q for writing, the first gives `Q → P` and the second gives `P → Q`. Repeat the same wording for each proposition. See the [48 regression fixtures](tests/translation.json) for negation, unless, explicit compound conditions, symbolic inputs and expected rejections.
+
+| Operator in decreasing precedence | Keyboard forms | Meaning |
 |---|---|---|
 | ¬ | `!` `~` `NOT` | Negation |
 | ∧ | `&` `&&` `^` `AND` | Conjunction |
@@ -46,30 +69,30 @@ Paste `P -> Q, Q |- P` or `P → Q, Q ∴ P` into **From text**, or enter one fo
 | → | `->` `=>` `IMPLIES` | Material implication |
 | ↔ | `<->` `<=>` `IFF` | Equivalence |
 
-Implication associates to the right. Parenthesize chains of equivalences. Identifiers are case-insensitive Latin letters followed by letters, digits or underscores. Constants are `TRUE`, `FALSE`, `⊤`, and `⊥`.
+Implication associates to the right. Parenthesize chains of equivalences. Identifiers are case-insensitive Latin letters followed by letters, digits or underscores. Constants are `TRUE`, `FALSE`, `⊤` and `⊥`.
 
-For short prose, use one statement per sentence. Repeat the exact wording of a proposition. A supported example is “If it rains, then the garden is wet. It rains. Therefore, the garden is wet.” Other inputs appear in [the example corpus](tests/translation.json).
+### What is verified?
 
-### Trust boundary
+The [language module](src/language.ts) proposes a formalization using explicit patterns. Paraphrases, pronouns and negation scope can change the meaning. The limited “someone … they …” pattern requires a matching named instance. Only that instance is checked. Open-ended text analysis and predicate logic are outside this release.
 
-The [language module](src/language.ts) uses a small set of explicit patterns. It can misread negation, paraphrases, pronouns or scope. A restricted “someone … they …” template can use a named instance supplied by the other sentences. This is an interpretation that must be reviewed. The checker does not reason over quantifiers.
+The [formal engine](src/logic.ts) reads only the formulas, constructs syntax trees and enumerates every assignment. A counterexample satisfies all premises and the negated conclusion. Inconsistent premises receive a separate warning. Pattern names are hints applied after evaluation. Factual truth and the reasonableness of assumptions remain open to human scrutiny.
 
-The [formal engine](src/logic.ts) takes only formulas. It tokenizes them, builds syntax trees, and enumerates every truth assignment. A counterexample satisfies all premises and the negated conclusion. An empty set of premise models produces a separate inconsistency warning. Pattern recognition labels a few standard forms **after** validity is known.
-
-Limits are 1–6 premises, one conclusion, 10 proposition letters or names, and 180 characters or 96 tokens per formula, whichever comes first. At most 1,024 rows are generated. Validity is relative to the formalization. Factual accuracy and the acceptability of added assumptions remain human judgments.
+Limits are 1–6 premises, one conclusion, 10 distinct propositions and 180 characters or 96 tokens per formula. Up to 1,024 rows are computed. At most 48 rows appear on a table page. The [algorithm notes](docs/methods.md) describe the premise index, minimal sets, nearest worlds and bounded hypothesis search.
 
 ## Develop and test
 
-Use Node.js 20 or later. The optional reference tests use Python 3.13, pytest and SymPy.
+Use Node.js 20 or later. The offline page is already built. For source changes, run the following commands in the repository root.
 
 ```sh
 npm install --ignore-scripts
 npm test
 node scripts/aporia.cjs 'P -> Q, Q |- P'
-node scripts/aporia.cjs --json 'P -> Q, Q, Q -> P |- P'
+node scripts/aporia.cjs --json 'P, !Q, P -> R, R -> Q |- R'
 ```
 
-`npm test` rebuilds the standalone page, runs the logic tests and mounts the bundled React application in an isolated DOM fixture. Use `npm run build` to rebuild after a change. Keep the generated `index.html` synchronized with the source.
+`npm test` rebuilds the page, tests the engine and mounts the compiled React application in an isolated DOM fixture. Use `npm run build` for a build alone. Keep the generated page synchronized with the source.
+
+The independent reference suite uses Python 3.13, pytest and SymPy. Run it after building the TypeScript modules.
 
 ```sh
 python3 -m venv .venv
@@ -77,34 +100,32 @@ python3 -m venv .venv
 .venv/bin/python -m pytest -qs tests/test_reference.py
 ```
 
-The reference suite constructs each test as both a formula string and an independent SymPy expression. It checks every table cell, counterexample existence, consistency and minimal proof support. See [results and limits](docs/verification.md).
+Use `npm run release` to rebuild, run the Node tests and generate the standalone HTML and source ZIP in `dist/`. Packaging uses Python 3's standard library. The SymPy checks run separately.
 
 | Component | Location |
 |---|---|
-| TypeScript parser, evaluator, countermodels | [src/logic.ts](src/logic.ts) |
-| Controlled-language drafts and examples | [src/language.ts](src/language.ts) |
-| React workspace and formula editor | [src/app.tsx](src/app.tsx), [src/editor.tsx](src/editor.tsx) |
-| Interactive SVG edges and truth table | [src/map.tsx](src/map.tsx) |
-| Diagnosis and hypothetical premises | [src/analysis.tsx](src/analysis.tsx) |
-| Offline build and command line | [scripts](scripts) |
+| TypeScript parser, evaluator and model search | [src/logic.ts](src/logic.ts) |
+| Controlled language and examples | [src/language.ts](src/language.ts) |
+| React workspace and editor | [src/app.tsx](src/app.tsx), [src/editor.tsx](src/editor.tsx) |
+| Worlds, premise lab and evaluation traces | [src/explore.tsx](src/explore.tsx) |
+| Interactive graph and paginated table | [src/map.tsx](src/map.tsx) |
+| Explanations and evidence | [src/analysis.tsx](src/analysis.tsx) |
+| Local data and file formats | [src/storage.ts](src/storage.ts) |
+| Build, command line and packaging | [scripts](scripts) |
 | Automated checks | [CI workflow](.github/workflows/ci.yml) |
 
 ## Run as a static site
 
-Serve the built `index.html` by itself. The optional container serves the same file.
+Serve the built HTML by itself or run the optional container.
 
 ```sh
 docker build -t aporia .
 docker run --rm -p 127.0.0.1:8080:80 aporia
 ```
 
-Bookmarks use the current browser's local storage. Browser settings and the local file location can affect persistence. Export a report for a portable copy. The application contains no analytics or remote model calls.
-
 ## Research direction
 
-A useful next experiment would keep the verifier fixed and compare several translators on held-out minimal pairs involving negation, conditionals and quantifier scope. Score atom alignment, formula equivalence and final validity separately. Two incorrect translations can easily yield the same verdict.
-
-The current release covers propositional logic. Open-ended NLP, predicate logic, dialectical generation and cross-document belief tracking are outside v0.1.
+Can translators preserve logical structure across minimal pairs involving negation and conditional direction? A useful experiment would keep the verifier fixed, use unseen examples and score atom alignment, formula equivalence and final validity separately. Two wrong translations can give the same verdict.
 
 ## License status
 

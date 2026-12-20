@@ -38,7 +38,7 @@ const js = [
     load('./app');
   }());`
 ].join('\n;\n')
-const html = read('src/template.html').replace('/*css*/', () => read('src/styles.css'))
+const html = read('src/template.html').replace('/*css*/', () => [read('src/styles.css'), read('src/explore.css')].join('\n'))
   .replace('/*app*/', () => js.replace(/<\/script/gi, '<\\/script'))
 fs.writeFileSync('index.html', html)
 console.log('Compiled index.html (' + Math.round(Buffer.byteLength(html) / 1024) + ' KiB)')
