@@ -1,3 +1,4 @@
+import { type Alignment, type Choices, bind, planBindings, polarity, thirdPerson } from './alignment'
 import { check, format, parse, MAX_LENGTH, type Argument, type Expr } from './logic'
 
 type Pair = [string, string]
@@ -134,7 +135,7 @@ function instance(lines: string[], last: string) {
     const name = p.match(/^([A-Z][a-zA-Z-]*) is (.+)$/)
     if (en && name && name[2].toLowerCase() === en[1].toLowerCase()) {
       const verb = en[2].toLowerCase()
-      const singular = /[^aeiou]y$/.test(verb) ? verb.slice(0, -1) + 'ies' : verb + (/(ss|sh|ch|x|z|o)$/.test(verb) ? 'es' : 's')
+      const singular = thirdPerson(verb)
       if (q.toLowerCase() === (name[1] + ' ' + singular + en[3]).toLowerCase()) {
         lines[0] = 'If ' + p + ', then ' + q
         return true
@@ -152,7 +153,7 @@ function instance(lines: string[], last: string) {
 }
 
 // A deliberately small, reviewable grammar. It proposes bindings, never a verdict.
-export function draft(source: string, zh: boolean): { arg: Argument, grounded: boolean } {
+export function draft(source: string, zh: boolean): { arg: Argument, grounded: boolean, alignment?: Alignment } {
   const warn = (en: string, cn: string): never => { throw new Error(zh ? cn : en) }
   if (source.length > 2200) warn('Use at most 2,200 characters.', '一次最多输入 2200 个字符。')
   // Pretty printing adds spaces. A valid compact formula must remain editable
@@ -180,18 +181,22 @@ export function draft(source: string, zh: boolean): { arg: Argument, grounded: b
     return { arg, grounded: false }
   }
   if (lines.length > 6) warn('Enter at most six premises.', '最多输入六个前提。')
+  const quantified = [...lines, last].findIndex(s => /\b(every|all|some|any|nobody)\b|所有|全部|每[一位个条块只次]/i.test(s))
+  if (quantified !== -1) {
+    const phrase = [...lines, last][quantified].slice(0, 70)
+    warn('Quantifier in “' + phrase + '”. Write the proposition as a formula or choose an example below.',
+      '“' + phrase + '”涉及量词。请手动填写公式，或从下方选择预设示例。')
+  }
   const grounded = instance(lines, last)
   const labels: Record<string, string> = {}, keys = new Map<string, string>()
+  const mentions: Alignment['mentions'] = {}
+  let line = 0
   function atom(raw: string): string {
-    let s = raw.trim().replace(/^(?:that\s+|则)/i, '')
-    const neg = /^(?:not\s+|it is (?:false|not true) that\s+|并非|不是说|¬)/i
-    let invert = neg.test(s)
-    s = s.replace(neg, '').trim()
-    if (/\b(is|are|was|were) not\b/i.test(s)) {
-      invert = !invert
-      s = s.replace(/\b(is|are|was|were) not\b/i, '$1')
-    }
-    if (!s || /\b(if|then|or|and|unless|every|some|all|any|nobody|no|never|not|someone|only)\b|如果|或者|并且|所有|某人|则|除非|否则|只有|只要|当且仅当|[?？!！(),，]/i.test(s)) {
+    const { s, negative: invert } = polarity(raw)
+    // "I hear no sound" can be compared with "I hear a sound" for review.
+    // Other uses of a quantifier still require a manual formalization.
+    const clause = s.replace(/^(.+?\s(?:hear|hears|see|sees|receive|receives)) no ([a-z]+)$/i, '$1 $2')
+    if (!s || /\b(if|then|or|and|unless|every|some|all|any|nobody|no|never|not|someone|only)\b|如果|或者|并且|所有|某人|则|除非|否则|只有|只要|当且仅当|[?？!！(),，]/i.test(clause)) {
       warn('Use simple repeated clauses or write the formulas directly. Quantifiers and nested clauses need your interpretation.', '请使用重复的简单短句，或直接填写公式。量词和嵌套从句需要人工解释。')
     }
     const key = s.toLowerCase().replace(/\s+/g, ' ')
@@ -201,17 +206,20 @@ export function draft(source: string, zh: boolean): { arg: Argument, grounded: b
       keys.set(key, name)
       labels[name] = s.charAt(0).toUpperCase() + s.slice(1)
     }
-    return (invert ? '¬' : '') + keys.get(key)!
+    const name = keys.get(key)!
+    const refs = mentions[name] ??= []
+    refs.push({ text: raw.trim(), line, negative: invert })
+    return (invert ? '¬' : '') + name
   }
   // Bind atoms in reading order, including when "if" or "only" reverses
   // the semantic direction. Do not infer the scope of mixed conjunctions.
   function clause(text: string, compound: boolean): string {
-    const parts = text.split(/\s*(\band\b|\bor\b|或者|并且)\s*/i)
+    const parts = text.split(/\s*(\band\b|\bor\b|或者|或(?!许|然|者)|并且)\s*/i)
     if (parts.length === 1) return atom(text)
-    if (!compound || parts.length !== 3 || /^(?:it is (?:false|not true) that|不是说)/i.test(text)) {
+    if (!compound || parts.length !== 3 || /^(?:it is (?:false|not true) that|不是说|并非如此|并非)/i.test(text)) {
       return warn('Use one connective per clause and mark its scope with “then”, or enter the formula.', '请在每个分句中只使用一个连接词，并用“那么”标明范围，或填写公式。')
     }
-    return atom(parts[0]) + (/or|或者/i.test(parts[1]) ? ' ∨ ' : ' ∧ ') + atom(parts[2])
+    return atom(parts[0]) + (/or|或/i.test(parts[1]) ? ' ∨ ' : ' ∧ ') + atom(parts[2])
   }
   function statement(text: string) {
     const rule = text.match(/^if\s+(.+?)(?:,\s*(?:then\s+)?|\s+then\s+)(.+)$/i)
@@ -236,9 +244,47 @@ export function draft(source: string, zh: boolean): { arg: Argument, grounded: b
       const [a, b] = [atom(postfix[1]), atom(postfix[2])]
       formula = '¬' + b + ' → ' + a
     } else formula = clause(text, true)
+    line++
     return { formula, text }
   }
   const arg = { title: '', premises: lines.map(statement), conclusion: statement(last), labels }
   check(arg)
-  return { arg, grounded }
+  return { arg, grounded, alignment: planBindings(arg, mentions) }
+}
+
+// Recover the binding controls after editing a saved case without adding a
+// second, potentially stale source of truth to bookmarks or portable JSON.
+// A replay must reproduce every stored formula and every remaining label.
+export function reopenBindings(arg: Argument, zh: boolean) {
+  const fields = [...arg.premises, arg.conclusion]
+  if (fields.some(s => !s.text || s.assumption)) return null
+  const text = fields.map((s, i) => (i === arg.premises.length ? 'Therefore, ' : '') + s.text).join('\n')
+  try {
+    const plan = draft(text, zh).alignment
+    if (!plan || Object.keys(plan.original.labels).length < 2) return null
+    const raw = [...plan.original.premises, plan.original.conclusion]
+    if (raw.length !== fields.length) return null
+    const choices: Choices = {}
+    function match(a: Expr, b: Expr, invert = false): boolean {
+      if (a.kind === 'neg') return match(a.child, b, !invert)
+      if (b.kind === 'neg') return match(a, b.child, !invert)
+      if (a.kind === 'binary' && b.kind === 'binary')
+        return !invert && a.op === b.op && match(a.left, b.left) && match(a.right, b.right)
+      if (a.kind !== 'atom' || b.kind !== 'atom') return false
+      const value = (invert ? '¬' : '') + b.name
+      if (choices[a.name] && choices[a.name] !== value) return false
+      choices[a.name] = value
+      return true
+    }
+    if (!raw.every((s, i) => match(parse(s.formula), parse(fields[i].formula)))) return null
+    const replay = bind(plan, choices).arg
+    const all = [...replay.premises, replay.conclusion]
+    if (!all.every((s, i) => s.formula === fields[i].formula && s.text === fields[i].text)) return null
+    if (Object.keys(replay.labels).length !== Object.keys(arg.labels).length ||
+      Object.keys(replay.labels).some(k => replay.labels[k] !== arg.labels[k])) return null
+    return { plan, choices }
+  } catch {
+    // Freeform descriptions need not follow the grammar. Formulas still work.
+    return null
+  }
 }

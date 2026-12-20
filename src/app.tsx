@@ -2,11 +2,11 @@ import * as React from 'react'
 import { render } from 'react-dom'
 import { check, sequent, nearest, worldIndex, type Argument } from './logic'
 import { examples, example, blank } from './language'
-import { Logo, Icon, Figure, MathText } from './visuals'
+import { Logo, Icon, MathText } from './visuals'
 import { ArgumentMap, TruthTable } from './map'
 import { AnalysisPanel, Evidence, Status, patternName } from './analysis'
 import { Editor } from './editor'
-import { Calculation, PremiseLab, Worlds } from './explore'
+import { Calculation, PremiseLab, WorldSummary, Worlds } from './explore'
 import { readCases, writeCases, report, download, csv, serializeCase, parseCase, MAX_CASE_BYTES, type RecordEntry } from './storage'
 
 type View = 'map' | 'worlds' | 'table'
@@ -43,6 +43,8 @@ function Guide({ zh }: { zh: boolean }) {
       {['¬', '∧', '∨', '→', '↔'].map((op, i) => <div key={op}><b>{op}</b><span>{(zh ? ['否定', '合取', '包含性析取', '实质蕴涵', '双条件'] : ['Negation', 'Conjunction', 'Inclusive or', 'Implication', 'Equivalence'])[i]}</span><code>{['!   ~   NOT', '&   AND', '|   OR', '->   IMPLIES', '<->   IFF'][i]}</code></div>)}
     </div>
     <p>{t('Precedence is highest at the top. Implication groups to the right. Use parentheses to group equivalences. Identifiers are case-insensitive Latin letters followed by letters, digits or underscores. TRUE and FALSE are constants.', '上表从高到低排列优先级。蕴涵向右结合。双条件连用时请加括号。命题名以英文字母开头，可含字母、数字和下划线，不区分大小写。TRUE 和 FALSE 是常量。')}</p>
+    <h3>{t('Check a translation', '核对文本转换')}</h3>
+    <p>{t('Choose New argument → From text → Try a wording change. Check the highlighted pair before using the formulas. Link statements only if they must share a truth value, or choose a negation if they must always have opposite values. The review also lets you link other statements manually.', '选择「新建论证 → 从文本转换 → 试试一字之差」，核对相似句子。始终同真同假才选同一命题，始终一真一假才选否定。其余情况保留独立命题。也可手动对应其他句子。')}</p>
     <h3>{t('Explore the argument', '探索论证')}</h3>
     <p>{t('Worlds arranges assignments in Gray code order. Neighbors differ by one value. The outlined alternative uses the fewest flips to reverse the conclusion while keeping the premises true. If a premise fails, the alternative instead satisfies all premises.', '可能世界按格雷码排列，相邻格仅差一个真值。虚线框表示保持前提全真、翻转结论需要改动最少的赋值。如果当前有前提为假，虚线框会定位最近的前提全真赋值。')}</p>
     <p>{t('Premise lab tests any subset. A minimal set loses its property when you remove any one member. Suggested hypotheses are conditional experiments. Check their factual basis yourself.', '前提实验室可以测试任意组合。最小组中的每个成员都不可删除。建议添加的假设仅用于推演，需另行核实。')}</p>
@@ -206,7 +208,7 @@ function App() {
   return <>
     <header className="topbar">
       <div className="wrap top-inner">
-        <div className="brand"><Logo /><span>APORIA</span><small>v0.2</small></div>
+        <div className="brand"><Logo /><span>APORIA</span><small>v0.3</small></div>
         <nav>
           <button className="active" aria-current="page" onClick={() => { setView('map'); close() }}><Icon name="network" size={17} />{t('Playground', '逻辑实验室')}</button>
           <button onClick={() => open('examples')}><Icon name="book" size={17} />{t('Examples', '示例')}</button>
@@ -222,13 +224,13 @@ function App() {
     </header>
     <main className="wrap">
       <section className="hero">
-        <Figure />
         <div className="heading">
           <h1>{zh ? '逻辑' : 'Logic '}<em>{zh ? '实验室' : 'Playground'}</em></h1>
           <button className="case-name" onClick={() => open('examples')} title={arg.title}>
             <Icon name="book" size={16} /><span>{arg.title}</span><Icon name="down" size={14} />
           </button>
         </div>
+        <WorldSummary {...{ a, row, zh }} open={() => setView('worlds')} />
       </section>
       <button className="small-verdict" onClick={inspect}>
         <Status {...{ a, zh }} /><span>{patternName(a, zh)}</span><Icon name="arrow" size={15} />

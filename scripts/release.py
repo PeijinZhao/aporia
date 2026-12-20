@@ -9,14 +9,16 @@ ROOT = Path(__file__).resolve().parents[1]
 # Explicit paths also work in an unpacked copy without any Git metadata.
 # Never ship local cases, editor settings, caches or development dependencies.
 FILES = """
-.dockerignore .github/workflows/ci.yml .gitignore Dockerfile
+.dockerignore .gitattributes .github/workflows/ci.yml .gitignore Dockerfile
 README.md README.zh-CN.md THIRD-PARTY.txt
-docs/aporia.png docs/methods.md docs/verification.md
+docs/aporia.png docs/aporia.tex docs/methods.md docs/verification.md
 index.html package.json requirements-test.txt tsconfig.json
 scripts/aporia.cjs scripts/build.cjs scripts/release.py
-src/analysis.tsx src/app.tsx src/editor.tsx src/explore.css src/explore.tsx
+src/alignment.ts src/analysis.tsx src/app.tsx src/bindings.css src/bindings.tsx
+src/editor.tsx src/explore.css src/explore.tsx
 src/language.ts src/logic.ts src/map.tsx src/react-dom.d.ts
 src/storage.ts src/styles.css src/template.html src/visuals.tsx
+tests/alignment.test.cjs tests/bilingual.json
 tests/components.test.cjs tests/explore.test.cjs tests/logic.test.cjs
 tests/test_reference.py tests/translation.json
 """.split()

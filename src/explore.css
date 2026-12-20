@@ -268,3 +268,32 @@ kbd{font:12px var(--mono);color:#c5b2fc;background:#211e30;padding:5px 8px;borde
 }
 .premise-choice .assumption-label{display:inline-block;margin-left:10px;padding:2px 6px;color:#dbcbff;background:#ad8cff1c;border:1px solid #ad8cff31;border-radius:4px;font-size:11px;vertical-align:2px}
 .premise-choice .effect{max-width:170px}
+
+/* The highlighted truth-table row from the frontispiece, now interactive. */
+.world-summary{margin-left:auto;gap:24px;min-width:0;max-width:56%;justify-content:flex-end}
+.world-index{display:grid;justify-items:end;gap:5px;font:12px var(--mono);color:var(--quiet)}
+.world-index>span:last-child{display:flex;align-items:center;gap:6px;font:italic 17px var(--serif);color:var(--soft)}
+.world-index>span.false{color:var(--red)}
+.world-strip{display:flex;font:17px/1.15 var(--serif);min-width:0}
+.world-strip>span{display:grid;grid-template-rows:1fr 1fr;grid-template-columns:minmax(0,1fr);min-width:0}
+.world-strip .math{font-size:21px;padding:4px clamp(8px,1.1vw,20px);white-space:nowrap;align-content:center;border-bottom:1px solid #5b5763;overflow:hidden;text-overflow:ellipsis}
+.world-strip .math sub{font-size:11px}
+.world-strip>span:last-child{border-left:1px solid #5b5763}
+.world-strip>span>span:last-child{align-content:center;padding-top:4px}
+.world-summary:hover .world-index>span,.world-summary:hover .math{color:#d7c5ff}
+@media(max-width:1050px){
+  .world-summary{gap:12px;max-width:50%}
+  .world-index>span:last-child{font-size:14px}
+  .world-strip .math{font-size:17px;padding-inline:7px}
+}
+@media(max-width:850px){
+  .world-index{display:none}
+  .world-summary{max-width:42%}
+}
+@media(max-width:600px){
+  .world-strip{display:none}
+  .world-index{display:grid;font-size:11px}
+  .world-index>span:last-child{display:block;font-size:13px;max-width:29vw;overflow:hidden;text-overflow:ellipsis}
+  .world-index svg{display:none}
+  .world-summary{max-width:33%;min-height:44px}
+}

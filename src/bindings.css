@@ -1,0 +1,43 @@
+/* Language review. Keep full source sentences visible on narrow screens. */
+.draft-samples,.preset-fallback,.binding-head,.binding-options,.binding-key{display:flex;align-items:center;gap:9px}
+.draft-samples{gap:6px 22px;flex-wrap:wrap}
+.review-bindings{margin:0 0 15px}
+.preset-fallback select,.binding-head select{
+  color:var(--white);border:1px solid #403e50;background:#14141c;border-radius:6px;
+  font:inherit;font-size:13px;min-width:0;padding:7px 9px;min-height:35px
+}
+.preset-fallback select{flex:1}
+.bindings h3[tabindex]{font:25px/1.2 var(--serif);outline:none}
+.bindings details{margin:18px 0;font-size:13px}
+.bindings summary{cursor:pointer;color:#c7afff}
+.binding{padding:15px 16px;margin:16px 0;border:1px solid #6d5940;border-radius:10px;background:#1e1c22}
+.binding.answered{border-color:#3d394f;background:#1a1924}
+.binding-head{justify-content:space-between;margin-bottom:12px;color:var(--amber);font-size:13px}
+.binding-head strong{font-weight:500}
+.binding.answered .binding-head{color:var(--soft)}
+.binding-head select{max-width:42%;flex-shrink:0}
+.binding-label{display:grid;grid-template-columns:29px 1fr;gap:5px;padding:6px 0;overflow-wrap:anywhere;font-size:15px}
+.binding-label i{font:italic 20px var(--serif);color:#cab6ff}
+.binding-label small,.binding-line small{display:block;line-height:1.65;color:var(--quiet);font-size:12px}
+.binding-suggestion{display:block;color:var(--soft);margin:6px 0}
+.binding-options{margin-top:12px;flex-wrap:wrap;gap:6px}
+.binding-options button{padding:6px 9px;min-height:36px;flex:1 1 auto;border-radius:6px;background:#15141c;color:#c5c1d2;border:1px solid #403e50;font-size:13px}
+.binding-options button:hover{border-color:var(--purple)}
+.binding-options button[aria-pressed=true]{background:#332946;color:#dccdff;border-color:#a288ea}
+.binding-proof{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+.binding-line{margin-top:12px;display:flex;justify-content:space-between;gap:6px 14px;align-items:center;flex-wrap:wrap}
+.binding-line>span:first-child{flex:1 1 210px;color:#d3d1e2;font-size:14px;overflow-wrap:anywhere}
+.binding-line .math{font-size:18px;color:#c9b8fc;overflow-wrap:anywhere}
+.binding-line mark{color:#eee7ff;background:#ad8af526;border-bottom:1px solid #b29bdf80}
+.binding-key:empty{display:none}
+.binding-key{color:#b2acc0;flex-wrap:wrap;gap:7px 16px;margin-top:18px;font:13px var(--mono)}
+.binding-foot .preview{color:#ddcef8}
+@media(max-width:530px){
+  .binding{padding:12px}
+  .binding-head,.preset-fallback{align-items:stretch;flex-direction:column}
+  .binding-head select,.preset-fallback select{max-width:100%;width:100%;font-size:16px;flex:auto}
+  .binding-options button{font-size:12px;padding:6px;min-height:40px}
+  .binding-foot{flex-wrap:wrap}
+  .binding-foot .preview{flex-basis:100%}
+  .bindings h3[tabindex]{font-size:21px}
+}

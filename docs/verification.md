@@ -1,4 +1,4 @@
-# Verification report · APORIA v0.2.0
+# Verification report · APORIA v0.3.0
 
 The tests separate three questions. Does the UI follow the selected argument and assignment? Do known language patterns produce the intended formulas? Does the mathematical engine correctly evaluate the formulas it receives?
 
@@ -6,7 +6,7 @@ The tests separate three questions. Does the UI follow the selected argument and
 
 | Check | Result | Scope |
 |---|---:|---|
-| Node tests | 50 passed | 14 parser, language and CLI tests, 10 exploration tests, 26 component tests |
+| Node tests | 65 passed | 14 parser, language and CLI tests, 10 exploration tests, 8 alignment tests, 33 component tests |
 | Python reference tests | 6 passed | Truth functions, satisfiability, proof support, premise selections, nearest worlds and hypotheses |
 | Translation fixtures | 48 matched | 31 prose cases, 4 symbolic inputs and 13 expected rejections |
 | Generated arguments | 2,048 | 762 invalid, 384 valid with consistent premises, 902 with inconsistent premises |
@@ -15,6 +15,20 @@ The tests separate three questions. Does the UI follow the selected argument and
 | Signed hypotheses | 3,584 | Direct enumeration over eligible atoms and both truth values |
 
 The fixture and generation counts describe work inside the tests. They do not count as additional tests. The [translation fixtures](../tests/translation.json) were used during development. They cannot establish a general accuracy rate on unseen arguments. The randomized tests evaluate formal logic only.
+
+## Statement link review
+
+The [26 bilingual fixtures](../tests/bilingual.json) preserve the displayed wording of 13 arguments from v0.2, with a conclusion marker added. In the original audit, 11 retained their formula structure, 3 changed structure without changing the four-way verdict, 7 changed the verdict and 5 were rejected.
+
+| v0.3 input | Direct match | Match with annotated decisions | Explicitly declined |
+| --- | ---: | ---: | ---: |
+| Chinese | 5 | 7 | 1 |
+| English | 9 | 3 | 1 |
+| Total | 14 | 10 | 2 |
+
+The [alignment suite](../tests/alignment.test.cjs) normalizes atom names by first occurrence and compares the ordered formula trees. It checks which clauses require a decision and supplies the answers in the fixture. The [component suite](../tests/components.test.cjs) independently enters the same 26 texts in the compiled editor. It checks that unresolved choices prevent acceptance, then selects the annotated answers and checks the displayed inference.
+
+The ten reviewed matches depend on those supplied answers. Both versions of the ship example include quantification and trigger an explicit refusal. Readers can open the preset formulas separately. These examples guided development and cannot measure general translation accuracy or the quality of decisions by real readers.
 
 ## Reproduce
 
@@ -46,7 +60,7 @@ The generator deliberately includes constants and small formulas. Its proportion
 
 For `A | B, C | D, E | F, G | H, I | J, A -> J |- D & I`, ten proposition letters generate 1,024 assignments. A table row contains 19 data cells. The [component test](../tests/components.test.cjs) also verifies that a filtered CSV export preserves every world.
 
-| Metric | v0.1 | v0.2 |
+| Metric | v0.1 | v0.3 |
 |---|---:|---:|
 | Assignments evaluated | 1,024 | 1,024 |
 | Table rows mounted at once | 1,024 | 48 |

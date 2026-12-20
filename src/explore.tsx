@@ -240,3 +240,27 @@ export function PremiseLab({ a, arg, row, zh, apply, close, propose }: Shared & 
     </div>
   </>
 }
+
+// The masthead is a live excerpt of the truth table. Use numbered columns
+// for long expressions so the full statement remains available on the map.
+export function WorldSummary({ a, row, zh, open }: Pick<Shared, 'a' | 'row' | 'zh'> & { open: () => void }) {
+  const columns = [...a.p, a.c].map(x => format(x))
+  const simple = columns.join('').length <= 18 && columns.length <= 4
+  const values = [...row.truth, row.result]
+  const jump = zh ? '查看可能世界' : 'Explore worlds'
+  const status = description(row, zh)
+  return <button className="world-summary" title={jump} onClick={open}
+    aria-label={jump + ' · #' + (row.i + 1) + ' · ' + status}>
+    <span className="world-index">
+      <span>#{row.i + 1} / {a.rows.length}</span>
+      <span className={row.counter ? 'false' : ''}>{status} <Icon name="arrow" size={14} /></span>
+    </span>
+    <span className="world-strip" aria-hidden="true">
+      {columns.map((formula, i) => <span key={i} title={formula}>
+        {simple ? <MathText value={formula} /> :
+          <span className="math">{i < a.p.length ? <i>A<sub>{i + 1}</sub></i> : 'φ'}</span>}
+        <span className={String(values[i])}>{values[i] ? 'T' : 'F'}</span>
+      </span>)}
+    </span>
+  </button>
+}

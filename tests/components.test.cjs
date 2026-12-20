@@ -444,3 +444,158 @@ test('the ship keeps the same facts while two assumptions expose all four relati
   press('Open as variant')
   assert.equal(text('.diagnosis h3'), 'Conclusion ruled out')
 })
+
+function selectValue(ui, selector, value) {
+  const target = ui.el(selector)
+  target.value = value
+  target.dispatchEvent(new ui.win.Event('change', { bubbles: true }))
+}
+
+test('the live masthead follows the selected world and opens it in the grid', t => {
+  const { text, click, el, d } = mount(t)
+  const bits = () => [...d.querySelectorAll('.world-strip>span>span:last-child')].map(el => el.textContent)
+  assert.deepEqual(bits(), ['T', 'T', 'F'])
+  assert.match(text('.world-index'), /#3 .*Counterexample/)
+  click('[aria-label="P True"]')
+  assert.deepEqual(bits(), ['T', 'T', 'T'])
+  click('.world-summary')
+  assert.equal(el('.world-grid [aria-pressed=true]').getAttribute('aria-label').startsWith('#1 '), true)
+})
+
+test('Chinese wording review blocks accidental acceptance, previews all choices and reopens from JSON', async t => {
+  const ui = mount(t, 340), { press, click, text, el, d, win } = ui
+  const read = interceptFiles(win)
+  press('中文'); press('新建论证'); press('从文本转换'); press('试试一字之差'); press('核对公式')
+  const path = '[data-binding=R] '
+  assert.match(text(path + '.binding-head'), /助词/)
+  assert.match(text('.preview'), /待核对 1/)
+  assert.equal(el('.binding-foot .primary').disabled, true)
+  el('form').dispatchEvent(new win.Event('submit', { bubbles: true, cancelable: true }))
+  assert.ok(d.querySelector('.bindings'))
+  click(path + '[data-choice=R]')
+  assert.equal(text('.preview'), '结论可真可假')
+  click(path + '[data-choice="¬Q"]')
+  assert.equal(text('.preview'), '结论必然为假')
+  click(path + '[data-choice=Q]')
+  assert.equal(text('.preview'), '结论必然成立')
+  press('采用公式')
+  assert.equal(el('#formula2').value, 'Q')
+  assert.equal(d.querySelectorAll('.definitions label').length, 2)
+  press('核对命题对应关系'); click(path + '[data-choice=R]'); press('返回')
+  assert.equal(el('#formula2').value, 'Q')
+  press('分析论证')
+  assert.equal(text('.diagnosis h3'), '肯定前件')
+  assert.equal(text('.goal .claim'), '地面会湿')
+  press('保存 JSON')
+  const file = await read()
+  click('[title="撤销"]')
+  assert.equal(text('.status'), '无效')
+  await importText(ui, file)
+  assert.equal(text('.status'), '有效')
+  click('.goal'); press('核对命题对应关系')
+  assert.equal(el(path + '[data-choice=Q]').getAttribute('aria-pressed'), 'true')
+  click(path + '[data-choice=R]')
+  press('采用公式'); press('应用修改')
+  assert.equal(text('.status'), '无效')
+  assert.equal(d.querySelectorAll('.assign').length, 3)
+})
+
+test('the English voice example lets readers reject, accept and manually edit a link', t => {
+  const ui = mount(t), { press, click, el, d, text, type } = ui
+  press('New argument'); press('From text'); press('Try a wording change'); press('Review formulas')
+  assert.match(text('.binding-head'), /actor/)
+  assert.match(text('.binding-line'), /Ada opens/)
+  press('Back')
+  assert.match(el('textarea').value, /gate is opened/)
+  press('Review formulas')
+  click('[data-binding=R] [data-choice=R]')
+  press('Use formulas')
+  assert.equal(text('.preview'), 'Invalid argument')
+  press('Review statement links')
+  click('[data-binding=R] [data-choice=P]')
+  press('Use formulas')
+  assert.equal(text('.preview'), 'Valid argument')
+  type('#formula1', 'R')
+  assert.equal(d.querySelector('.review-bindings'), null)
+  press('Analyze argument')
+  assert.equal(text('.status'), 'Invalid')
+})
+
+test('choosing another referent invalidates the old decision', t => {
+  const ui = mount(t), { press, click, text, el, type } = ui
+  press('New argument'); press('From text')
+  type('textarea', 'Iris reads books. Mae reads books. Therefore she reads books.')
+  press('Review formulas')
+  const path = '[data-binding=R] '
+  click(path + '[data-choice=P]')
+  assert.equal(text('.preview'), 'Conclusion follows')
+  selectValue(ui, path + 'select', 'Q')
+  assert.equal(el('.binding-foot .primary').disabled, true)
+  click(path + '[data-choice=Q]')
+  press('Use formulas')
+  assert.equal(el('#formula2').value, 'Q')
+  press('Analyze argument')
+  assert.equal(text('.notation .math'), 'P,  Q  ∴  Q')
+})
+
+test('manual alignment is available even if there were no suggested matches', t => {
+  const ui = mount(t), { press, type, click, text } = ui
+  press('New argument'); press('From text')
+  type('textarea', 'The ground is wet. Therefore the pavement is damp.')
+  press('Review formulas'); press('Review statement links')
+  click('[data-binding=Q] [data-choice=P]')
+  press('Use formulas'); press('Analyze argument')
+  assert.equal(text('.status'), 'Valid')
+  assert.equal(text('.notation .math'), 'P  ∴  P')
+})
+
+test('a rejected quantifier leaves the source intact and offers explicit example selection', t => {
+  const ui = mount(t), { press, type, el, text } = ui
+  press('New argument'); press('From text')
+  const s = 'Every plank has been replaced. Therefore it is a different ship.'
+  type('textarea', s); press('Review formulas')
+  assert.match(text('.error'), /Quantifier/)
+  assert.equal(el('textarea').value, s)
+  selectValue(ui, '.preset-fallback select', '12')
+  press('Use example')
+  assert.equal(el('.arg-name').value, 'The ship of Theseus')
+  assert.equal(el('#formula3').value, 'R → Q')
+  press('Cancel')
+  assert.equal(text('.case-name'), 'Socrates and authority')
+})
+
+test('every bilingual case goes through the compiled editor and its review gate', t => {
+  const ui = mount(t), { press, type, el, d, text, click } = ui
+  const rows = require('./bilingual.json')
+  let zh = false
+  function normalized(formula) {
+    const ids = new Map()
+    return formula.replace(/\s/g, '').replace(/[P-Y]/g, k => {
+      if (!ids.has(k)) ids.set(k, String(ids.size))
+      return ids.get(k)
+    })
+  }
+  for (const row of rows) {
+    if ((row.lang === 'zh') !== zh) { press(zh ? 'EN' : '中文'); zh = !zh }
+    press(zh ? '新建论证' : 'New argument')
+    press(zh ? '从文本转换' : 'From text')
+    type('textarea', row.text)
+    press(zh ? '核对公式' : 'Review formulas')
+    if (row.reject) {
+      assert.match(text('.error'), /Quantifier|量词/)
+      press(zh ? '取消' : 'Cancel')
+      continue
+    }
+    if (row.choices) {
+      assert.ok(d.querySelectorAll('.binding-line mark').length >= 2, row.text)
+      for (const [key, choice] of Object.entries(row.choices)) {
+        assert.equal(el('.binding-foot .primary').disabled, true)
+        click('[data-binding="' + key + '"] [data-choice="' + choice + '"]')
+      }
+      assert.equal(el('.binding-foot .primary').disabled, false)
+      press(zh ? '采用公式' : 'Use formulas')
+    }
+    press(zh ? '分析论证' : 'Analyze argument')
+    assert.equal(normalized(text('.notation>.math')), normalized(row.expected), row.text)
+  }
+})

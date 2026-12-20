@@ -68,9 +68,6 @@ h1{font:400 clamp(43px,3.8vw,63px)/1.13 var(--serif);letter-spacing:-1.9px}
 h1 em{font-weight:400;color:#c6afff}
 :lang(zh) h1{font-weight:550;letter-spacing:3px}
 :lang(zh) h1 em{font-style:normal}
-.heading p{margin-top:10px;letter-spacing:.22px;font-size:15px;color:#a8a6ba}
-.figure{display:block;position:absolute;z-index:-1;width:min(68%,850px);height:106%;right:-4%;top:-3%;object-fit:fill;pointer-events:none;mask-image:linear-gradient(to right,transparent,#000 24%,#000 87%,transparent),linear-gradient(to top,transparent,#000 13%,#000 86%,transparent);mask-composite:intersect}
-.hero:before{content:"";position:absolute;inset:0 0 0 30%;z-index:-2;background:radial-gradient(ellipse at 61% 56%,#57429c20,transparent 66%)}
 .workspace{display:grid;grid-template-columns:minmax(0,1.96fr) minmax(347px,1fr);gap:22px;min-height:clamp(550px,65vh,685px)}
 .panel{background:var(--panel);border:1px solid #2e2e3c;border-radius:15px;display:flex;flex-direction:column;min-width:0;overflow:hidden;box-shadow:0 6px 25px #00000016}
 .panel-bar{height:61px;border-bottom:1px solid var(--line);justify-content:space-between;flex-shrink:0;gap:10px;padding:0 24px}
@@ -279,8 +276,6 @@ textarea{resize:vertical;min-height:110px;line-height:1.65}
   .top-inner{height:62px}
   .hero{height:clamp(114px,16vh,130px)}
   h1{font-size:44px}
-  .heading p{margin-top:6px;font-size:14px}
-  .figure{width:min(64%,690px)}
   .panel-bar{height:55px}
   .notation{min-height:59px}
   .workspace{min-height:0}
@@ -313,7 +308,6 @@ textarea{resize:vertical;min-height:110px;line-height:1.65}
   .wrap{width:92%}
   .workspace{grid-template-columns:1fr}
   .hero{height:137px}
-  .figure{width:57%;height:91%;top:5%}
   .actions .sep{display:none}
   .brand{gap:8px;padding-right:25px}
   .brand span{font-size:20px;letter-spacing:3px}
@@ -343,8 +337,6 @@ textarea{resize:vertical;min-height:110px;line-height:1.65}
   .workspace{gap:14px}
   .hero{height:124px}
   h1{font-size:37px;letter-spacing:-1.4px}
-  .heading p{font-size:13px;margin-top:7px}
-  .figure{width:58%;height:86%;top:7%;right:-5%}
   .insights{display:flex;gap:18px}
   .insight-bottom{display:block}
   .find{width:100%;margin-top:14px}
@@ -374,8 +366,6 @@ textarea{resize:vertical;min-height:110px;line-height:1.65}
   .hero{height:112px;overflow:hidden}
   h1{font-size:clamp(27px,7.5vw,37px);letter-spacing:-1px}
   .heading{padding-left:3px}
-  .heading p{font-size:11.5px;letter-spacing:0}
-  .figure{width:59%;height:74%;right:-8%;top:14%}
   .panel{border-radius:12px}
   .views{gap:15px}
   .views button{gap:6px;font-size:12px}
@@ -707,6 +697,79 @@ kbd{font:12px var(--mono);color:#c5b2fc;background:#211e30;padding:5px 8px;borde
 }
 .premise-choice .assumption-label{display:inline-block;margin-left:10px;padding:2px 6px;color:#dbcbff;background:#ad8cff1c;border:1px solid #ad8cff31;border-radius:4px;font-size:11px;vertical-align:2px}
 .premise-choice .effect{max-width:170px}
+
+/* The highlighted truth-table row from the frontispiece, now interactive. */
+.world-summary{margin-left:auto;gap:24px;min-width:0;max-width:56%;justify-content:flex-end}
+.world-index{display:grid;justify-items:end;gap:5px;font:12px var(--mono);color:var(--quiet)}
+.world-index>span:last-child{display:flex;align-items:center;gap:6px;font:italic 17px var(--serif);color:var(--soft)}
+.world-index>span.false{color:var(--red)}
+.world-strip{display:flex;font:17px/1.15 var(--serif);min-width:0}
+.world-strip>span{display:grid;grid-template-rows:1fr 1fr;grid-template-columns:minmax(0,1fr);min-width:0}
+.world-strip .math{font-size:21px;padding:4px clamp(8px,1.1vw,20px);white-space:nowrap;align-content:center;border-bottom:1px solid #5b5763;overflow:hidden;text-overflow:ellipsis}
+.world-strip .math sub{font-size:11px}
+.world-strip>span:last-child{border-left:1px solid #5b5763}
+.world-strip>span>span:last-child{align-content:center;padding-top:4px}
+.world-summary:hover .world-index>span,.world-summary:hover .math{color:#d7c5ff}
+@media(max-width:1050px){
+  .world-summary{gap:12px;max-width:50%}
+  .world-index>span:last-child{font-size:14px}
+  .world-strip .math{font-size:17px;padding-inline:7px}
+}
+@media(max-width:850px){
+  .world-index{display:none}
+  .world-summary{max-width:42%}
+}
+@media(max-width:600px){
+  .world-strip{display:none}
+  .world-index{display:grid;font-size:11px}
+  .world-index>span:last-child{display:block;font-size:13px;max-width:29vw;overflow:hidden;text-overflow:ellipsis}
+  .world-index svg{display:none}
+  .world-summary{max-width:33%;min-height:44px}
+}
+
+/* Language review. Keep full source sentences visible on narrow screens. */
+.draft-samples,.preset-fallback,.binding-head,.binding-options,.binding-key{display:flex;align-items:center;gap:9px}
+.draft-samples{gap:6px 22px;flex-wrap:wrap}
+.review-bindings{margin:0 0 15px}
+.preset-fallback select,.binding-head select{
+  color:var(--white);border:1px solid #403e50;background:#14141c;border-radius:6px;
+  font:inherit;font-size:13px;min-width:0;padding:7px 9px;min-height:35px
+}
+.preset-fallback select{flex:1}
+.bindings h3[tabindex]{font:25px/1.2 var(--serif);outline:none}
+.bindings details{margin:18px 0;font-size:13px}
+.bindings summary{cursor:pointer;color:#c7afff}
+.binding{padding:15px 16px;margin:16px 0;border:1px solid #6d5940;border-radius:10px;background:#1e1c22}
+.binding.answered{border-color:#3d394f;background:#1a1924}
+.binding-head{justify-content:space-between;margin-bottom:12px;color:var(--amber);font-size:13px}
+.binding-head strong{font-weight:500}
+.binding.answered .binding-head{color:var(--soft)}
+.binding-head select{max-width:42%;flex-shrink:0}
+.binding-label{display:grid;grid-template-columns:29px 1fr;gap:5px;padding:6px 0;overflow-wrap:anywhere;font-size:15px}
+.binding-label i{font:italic 20px var(--serif);color:#cab6ff}
+.binding-label small,.binding-line small{display:block;line-height:1.65;color:var(--quiet);font-size:12px}
+.binding-suggestion{display:block;color:var(--soft);margin:6px 0}
+.binding-options{margin-top:12px;flex-wrap:wrap;gap:6px}
+.binding-options button{padding:6px 9px;min-height:36px;flex:1 1 auto;border-radius:6px;background:#15141c;color:#c5c1d2;border:1px solid #403e50;font-size:13px}
+.binding-options button:hover{border-color:var(--purple)}
+.binding-options button[aria-pressed=true]{background:#332946;color:#dccdff;border-color:#a288ea}
+.binding-proof{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+.binding-line{margin-top:12px;display:flex;justify-content:space-between;gap:6px 14px;align-items:center;flex-wrap:wrap}
+.binding-line>span:first-child{flex:1 1 210px;color:#d3d1e2;font-size:14px;overflow-wrap:anywhere}
+.binding-line .math{font-size:18px;color:#c9b8fc;overflow-wrap:anywhere}
+.binding-line mark{color:#eee7ff;background:#ad8af526;border-bottom:1px solid #b29bdf80}
+.binding-key:empty{display:none}
+.binding-key{color:#b2acc0;flex-wrap:wrap;gap:7px 16px;margin-top:18px;font:13px var(--mono)}
+.binding-foot .preview{color:#ddcef8}
+@media(max-width:530px){
+  .binding{padding:12px}
+  .binding-head,.preset-fallback{align-items:stretch;flex-direction:column}
+  .binding-head select,.preset-fallback select{max-width:100%;width:100%;font-size:16px;flex:auto}
+  .binding-options button{font-size:12px;padding:6px;min-height:40px}
+  .binding-foot{flex-wrap:wrap}
+  .binding-foot .preview{flex-basis:100%}
+  .bindings h3[tabindex]{font-size:21px}
+}
 </style>
 </head>
 <body>
@@ -1018,7 +1081,204 @@ null})}),!0):!1};M.unstable_batchedUpdates=ai;M.unstable_createPortal=function(a
 ;
 (function(){
     const cache = {react:window.React,'react-dom':window.ReactDOM};
-    const files={"./analysis": function(exports,require){
+    const files={"./alignment": function(exports,require){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.thirdPerson = thirdPerson;
+exports.polarity = polarity;
+exports.planBindings = planBindings;
+exports.bind = bind;
+const logic_1 = require("./logic");
+function thirdPerson(verb) {
+    if (verb === 'have')
+        return 'has';
+    if (verb === 'be')
+        return 'is';
+    if (/[^aeiou]y$/.test(verb))
+        return verb.slice(0, -1) + 'ies';
+    return verb + (/(s|sh|ch|x|z|o)$/.test(verb) ? 'es' : 's');
+}
+// Limited English syntax. Keep declarations such as "the sign says X is
+// not Y" out of these rewrites when a quotation or a second verb is present.
+function polarity(raw) {
+    let s = raw.trim().replace(/^(?:that\s+|则)/i, '').replace(/[’]/g, "'");
+    const prefix = /^(?:not\s+|it is (?:false|not true) that\s+|并非如此\s*[：:]\s*|并非|不是说|¬)/i;
+    let negative = prefix.test(s);
+    s = s.replace(prefix, '').trim()
+        .replace(/\bwon't\b/gi, 'will not')
+        .replace(/\b(?:cannot|can't)\b/gi, 'can not')
+        .replace(/\b(is|are|was|were|do|does|did|could|would|should|must|has|have|had)n't\b/gi, '$1 not');
+    const match = s.match(/^(.+?)\s+(am|is|are|was|were|will|can|has|have|had|do|does) not\s+(.+)$/i);
+    if (match && !/["“”]|\b(?:says?|thinks?|believes?|that|not|because)\b/i.test(match[1])) {
+        const [, subject, aux, tail] = match;
+        const verb = aux.toLowerCase();
+        if (verb === 'do' || verb === 'does') {
+            if (!/^[a-z]+\b/i.test(tail))
+                return { s, negative };
+            const action = verb === 'does' ? tail.replace(/^[a-z]+/i, word => thirdPerson(word.toLowerCase())) : tail;
+            s = subject + ' ' + action;
+        }
+        else
+            s = subject + ' ' + aux + ' ' + tail;
+        negative = !negative;
+    }
+    return { s, negative };
+}
+// The following transformations generate candidates only. They never alter
+// a label, change a formula or supply a truth value.
+function chineseForms(text) {
+    const plain = text.replace(/\s/g, '').replace(/就/g, '').replace(/[了着]/g, '');
+    const forms = [{ plain, negative: false }];
+    const neg = plain.match(/没(?:有)?|不|未/);
+    if (neg) {
+        forms.push({ plain: plain.replace(neg[0], ''), negative: true });
+        if (neg[0] === '没有')
+            forms.push({ plain: plain.replace('没', ''), negative: true });
+    }
+    return forms;
+}
+function chineseReference(a, b) {
+    const pronoun = a.match(/^[他她它](?:们)?(.{2,})$/);
+    if (pronoun && !/^[他她它]/.test(b)) {
+        const tail = pronoun[1].replace(/^会(?=..)/, '');
+        if (b.endsWith(tail) && b.length > tail.length)
+            return true;
+    }
+    return /^(我|你|他|她|它)(向|往|去|到)/.test(a) && a.slice(1) === b;
+}
+function chinesePassive(passive, active) {
+    // Object 被 actor + action. Compare the complete strings after moving
+    // the object, without guessing the boundary of a Chinese personal name.
+    const [object, predicate, extra] = passive.split('被');
+    return !!object && !!predicate && predicate.length > 1 && extra === undefined &&
+        predicate + object === active;
+}
+function compareChinese(first, second) {
+    for (const a of chineseForms(first))
+        for (const b of chineseForms(second)) {
+            if (!a.plain || !b.plain)
+                continue;
+            const negative = a.negative !== b.negative;
+            if (a.plain === b.plain)
+                return { negative, reason: negative ? 'negative' : 'particle' };
+            if (chinesePassive(a.plain, b.plain) || chinesePassive(b.plain, a.plain))
+                return { negative, reason: 'voice' };
+            if (chineseReference(a.plain, b.plain) || chineseReference(b.plain, a.plain))
+                return { negative, reason: 'reference' };
+            const left = a.plain.match(/^(.+?)(?:是|很)?(干|湿|开|关|亮|暗|冷|热)的?$/);
+            const right = b.plain.match(/^(.+?)(?:是|很)?(干|湿|开|关|亮|暗|冷|热)的?$/);
+            if (left && right && left[1] === right[1]) {
+                if (left[2] === right[2])
+                    return { negative, reason: 'wording' };
+                if (['干湿', '开关', '亮暗', '冷热'].some(pair => pair.includes(left[2]) && pair.includes(right[2])))
+                    return { negative: !negative, reason: 'opposite' };
+            }
+        }
+}
+function isPassiveOf(passive, active) {
+    const m = passive.match(/^(.+) (is|are|was|were) ([a-z]+) by (.+)$/);
+    if (!m)
+        return false;
+    const [, object, aux, participle, actor] = m;
+    if (!active.startsWith(actor + ' ') || !active.endsWith(' ' + object))
+        return false;
+    const verb = active.slice(actor.length + 1, -object.length - 1);
+    if (!/^[a-z]+$/.test(verb))
+        return false;
+    const past = aux === 'was' || aux === 'were';
+    const irregular = {
+        written: ['write', 'wrote'], read: ['read', 'read'], built: ['build', 'built'],
+        seen: ['see', 'saw'], taken: ['take', 'took'], made: ['make', 'made']
+    };
+    if (Object.hasOwn(irregular, participle)) {
+        const [base, preterite] = irregular[participle];
+        return past ? verb === preterite : verb === base || verb === thirdPerson(base);
+    }
+    if (!participle.endsWith('ed'))
+        return false;
+    if (past)
+        return verb === participle;
+    const roots = [participle.slice(0, -2), participle.slice(0, -1)];
+    if (participle.endsWith('ied'))
+        roots.push(participle.slice(0, -3) + 'y');
+    return roots.some(v => verb === v || verb === thirdPerson(v));
+}
+function compareEnglish(a, b) {
+    for (const [x, y] of [[a, b], [b, a]]) {
+        const pronoun = x.match(/^(?:he|she|it|they) (.+)$/);
+        if (pronoun && y.endsWith(' ' + pronoun[1]))
+            return { negative: false, reason: 'reference' };
+        if (isPassiveOf(x, y))
+            return { negative: false, reason: 'voice' };
+        if (x.includes(' no ') && x.replace(' no ', ' ') === y.replace(/ an? /, ' '))
+            return { negative: true, reason: 'negative' };
+    }
+    const left = a.match(/^(.+) (\w+)$/), right = b.match(/^(.+) (\w+)$/);
+    if (!left || !right || left[1] !== right[1])
+        return;
+    const pair = [left[2], right[2]].sort().join(' ');
+    if (['dry wet', 'closed open', 'off on', 'asleep awake', 'false true'].includes(pair))
+        return { negative: true, reason: 'opposite' };
+    if (['closed shut', 'begins starts', 'ends finishes', 'absent missing', 'arrived came'].includes(pair))
+        return { negative: false, reason: 'wording' };
+}
+function planBindings(original, mentions) {
+    const hints = {};
+    const keys = Object.keys(original.labels);
+    const value = (name) => original.labels[name].trim().toLowerCase().replace(/\s+/g, ' ');
+    keys.forEach((name, i) => {
+        const text = value(name);
+        for (const target of keys.slice(0, i)) {
+            const other = value(target);
+            const match = /\p{Script=Han}/u.test(text + other)
+                ? compareChinese(text, other) : compareEnglish(text, other);
+            if (match)
+                (hints[name] ?? (hints[name] = [])).push({ target, ...match });
+        }
+    });
+    return { original, mentions, hints };
+}
+function opposite(x) {
+    return x.kind === 'neg' ? x.child : { kind: 'neg', child: x };
+}
+// Recompute from the untouched source on every change. References always
+// point backwards, so chains terminate and their signs compose by parity.
+function bind(plan, choices) {
+    const { original, hints } = plan;
+    const substitutions = new Map();
+    const labels = {};
+    const pending = [];
+    for (const [name, label] of Object.entries(original.labels)) {
+        const choice = choices[name];
+        if (hints[name] && !choice)
+            pending.push(name);
+        if (!choice || choice === name) {
+            labels[name] = label;
+            substitutions.set(name, { kind: 'atom', name });
+        }
+        else {
+            const ref = substitutions.get(choice.replace(/^¬/, ''));
+            if (!ref)
+                throw Error('Expected an earlier proposition');
+            substitutions.set(name, choice.startsWith('¬') ? opposite(ref) : ref);
+        }
+    }
+    function substitute(x) {
+        if (x.kind === 'atom')
+            return substitutions.get(x.name) ?? x;
+        if (x.kind === 'neg')
+            return opposite(substitute(x.child));
+        if (x.kind === 'binary')
+            return { ...x, left: substitute(x.left), right: substitute(x.right) };
+        return x;
+    }
+    const update = (s) => ({ ...s, formula: (0, logic_1.format)(substitute((0, logic_1.parse)(s.formula))) });
+    const arg = { ...original, labels, premises: original.premises.map(update), conclusion: update(original.conclusion) };
+    return { arg, pending, resolved: Object.fromEntries([...substitutions].map(([k, x]) => [k, (0, logic_1.format)(x)])) };
+}
+
+},
+"./analysis": function(exports,require){
 "use strict";
 var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
     if (k2 === undefined) k2 = k;
@@ -1291,6 +1551,8 @@ function Guide({ zh }) {
             React.createElement("span", null, (zh ? ['否定', '合取', '包含性析取', '实质蕴涵', '双条件'] : ['Negation', 'Conjunction', 'Inclusive or', 'Implication', 'Equivalence'])[i]),
             React.createElement("code", null, ['!   ~   NOT', '&   AND', '|   OR', '->   IMPLIES', '<->   IFF'][i])))),
         React.createElement("p", null, t('Precedence is highest at the top. Implication groups to the right. Use parentheses to group equivalences. Identifiers are case-insensitive Latin letters followed by letters, digits or underscores. TRUE and FALSE are constants.', '上表从高到低排列优先级。蕴涵向右结合。双条件连用时请加括号。命题名以英文字母开头，可含字母、数字和下划线，不区分大小写。TRUE 和 FALSE 是常量。')),
+        React.createElement("h3", null, t('Check a translation', '核对文本转换')),
+        React.createElement("p", null, t('Choose New argument → From text → Try a wording change. Check the highlighted pair before using the formulas. Link statements only if they must share a truth value, or choose a negation if they must always have opposite values. The review also lets you link other statements manually.', '选择「新建论证 → 从文本转换 → 试试一字之差」，核对相似句子。始终同真同假才选同一命题，始终一真一假才选否定。其余情况保留独立命题。也可手动对应其他句子。')),
         React.createElement("h3", null, t('Explore the argument', '探索论证')),
         React.createElement("p", null, t('Worlds arranges assignments in Gray code order. Neighbors differ by one value. The outlined alternative uses the fewest flips to reverse the conclusion while keeping the premises true. If a premise fails, the alternative instead satisfies all premises.', '可能世界按格雷码排列，相邻格仅差一个真值。虚线框表示保持前提全真、翻转结论需要改动最少的赋值。如果当前有前提为假，虚线框会定位最近的前提全真赋值。')),
         React.createElement("p", null, t('Premise lab tests any subset. A minimal set loses its property when you remove any one member. Suggested hypotheses are conditional experiments. Check their factual basis yourself.', '前提实验室可以测试任意组合。最小组中的每个成员都不可删除。建议添加的假设仅用于推演，需另行核实。')),
@@ -1510,7 +1772,7 @@ function App() {
                 React.createElement("div", { className: "brand" },
                     React.createElement(visuals_1.Logo, null),
                     React.createElement("span", null, "APORIA"),
-                    React.createElement("small", null, "v0.2")),
+                    React.createElement("small", null, "v0.3")),
                 React.createElement("nav", null,
                     React.createElement("button", { className: "active", "aria-current": "page", onClick: () => { setView('map'); close(); } },
                         React.createElement(visuals_1.Icon, { name: "network", size: 17 }),
@@ -1533,7 +1795,6 @@ function App() {
                         React.createElement("span", null, t('New argument', '新建论证')))))),
         React.createElement("main", { className: "wrap" },
             React.createElement("section", { className: "hero" },
-                React.createElement(visuals_1.Figure, null),
                 React.createElement("div", { className: "heading" },
                     React.createElement("h1", null,
                         zh ? '逻辑' : 'Logic ',
@@ -1541,7 +1802,8 @@ function App() {
                     React.createElement("button", { className: "case-name", onClick: () => open('examples'), title: arg.title },
                         React.createElement(visuals_1.Icon, { name: "book", size: 16 }),
                         React.createElement("span", null, arg.title),
-                        React.createElement(visuals_1.Icon, { name: "down", size: 14 })))),
+                        React.createElement(visuals_1.Icon, { name: "down", size: 14 }))),
+                React.createElement(explore_1.WorldSummary, { a, row, zh, open: () => setView('worlds') })),
             React.createElement("button", { className: "small-verdict", onClick: inspect },
                 React.createElement(analysis_1.Status, { a, zh }),
                 React.createElement("span", null, (0, analysis_1.patternName)(a, zh)),
@@ -1665,6 +1927,161 @@ function App() {
 (0, react_dom_1.render)(React.createElement(App, null), document.getElementById('root'));
 
 },
+"./bindings": function(exports,require){
+"use strict";
+var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+      desc = { enumerable: true, get: function() { return m[k]; } };
+    }
+    Object.defineProperty(o, k2, desc);
+}) : (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+}));
+var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: true, value: v });
+}) : function(o, v) {
+    o["default"] = v;
+});
+var __importStar = (this && this.__importStar) || (function () {
+    var ownKeys = function(o) {
+        ownKeys = Object.getOwnPropertyNames || function (o) {
+            var ar = [];
+            for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) ar[ar.length] = k;
+            return ar;
+        };
+        return ownKeys(o);
+    };
+    return function (mod) {
+        if (mod && mod.__esModule) return mod;
+        var result = {};
+        if (mod != null) for (var k = ownKeys(mod), i = 0; i < k.length; i++) if (k[i] !== "default") __createBinding(result, mod, k[i]);
+        __setModuleDefault(result, mod);
+        return result;
+    };
+})();
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.BindingReview = BindingReview;
+const React = __importStar(require("react"));
+const alignment_1 = require("./alignment");
+const logic_1 = require("./logic");
+const explore_1 = require("./explore");
+const visuals_1 = require("./visuals");
+const explanations = {
+    particle: ['Do the extra words change the meaning?', '多出的助词改变了原意吗？'],
+    negative: ['Does one statement negate the other?', '其中一句是否恰好否定了另一句？'],
+    reference: ['Check who or what each statement refers to.', '请核对代词或省略的主语指向谁。'],
+    voice: ['Check the actor, action and time in both sentences.', '请核对主动句与被动句的动作、时间和执行者。'],
+    wording: ['Do these words express the same claim here?', '这两种措辞在这里表达同一件事吗？'],
+    opposite: ['Opposites can leave room in between. Could both be false?', '反义词之间可能有中间状态。两句有可能同时为假吗？']
+};
+function BindingReview({ review, zh, back, accept }) {
+    const { plan } = review;
+    const { original, hints, mentions } = plan;
+    const names = Object.keys(original.labels);
+    const [choices, setChoices] = React.useState(review.choices);
+    const [targets, setTargets] = React.useState({});
+    const [focused, focus] = React.useState('');
+    const { arg, pending, resolved } = React.useMemo(() => (0, alignment_1.bind)(plan, choices), [plan, choices]);
+    const result = React.useMemo(() => pending.length ? null : (0, logic_1.check)(arg), [arg, pending]);
+    const t = (en, cn) => zh ? cn : en;
+    const title = React.useRef(null);
+    React.useLayoutEffect(() => {
+        const dialog = title.current?.closest('dialog');
+        if (dialog)
+            dialog.scrollTop = 0;
+        title.current?.focus({ preventScroll: true });
+    }, []);
+    const line = (i) => i === original.premises.length ? t('Conclusion', '结论') : t('Premise ', '前提 ') + (i + 1);
+    const extras = names.slice(1).filter(k => !hints[k]);
+    function compareWith(name) {
+        const choice = choices[name];
+        return targets[name] || (choice && choice !== name ? choice.replace(/^¬/, '') : hints[name]?.[0].target || names[0]);
+    }
+    const current = focused || pending[0] || Object.keys(hints)[0] || names[1];
+    const pair = [current, compareWith(current)];
+    function excerpt(text, index) {
+        const spans = pair.flatMap(k => mentions[k].filter(m => m.line === index))
+            .map(m => ({ start: text.indexOf(m.text), length: m.text.length }))
+            .filter(m => m.start >= 0).sort((a, b) => a.start - b.start);
+        const parts = [];
+        let cursor = 0;
+        for (const { start, length } of spans) {
+            if (start < cursor)
+                continue;
+            parts.push(text.slice(cursor, start), React.createElement("mark", { key: start }, text.slice(start, start + length)));
+            cursor = start + length;
+        }
+        return [...parts, text.slice(cursor)];
+    }
+    function item(name) {
+        const earlier = names.slice(0, names.indexOf(name));
+        const choice = choices[name] || (hints[name] ? '' : name);
+        const target = compareWith(name);
+        const hint = hints[name]?.find(h => h.target === target);
+        const displayed = (k) => React.createElement("div", { className: "binding-label" },
+            React.createElement("i", null, k),
+            React.createElement("span", null,
+                original.labels[k],
+                React.createElement("small", null, mentions[k].map(m => line(m.line) + (m.negative ? ' (¬' + k + ')' : '')).join(' · '))));
+        const option = (value, label) => React.createElement("button", { type: "button", key: value, "data-choice": value, "aria-pressed": choice === value, onClick: () => setChoices({ ...choices, [name]: value }) }, label);
+        return React.createElement("section", { key: name, "data-binding": name, className: 'binding' + (choice ? ' answered' : ''), onFocus: () => focus(name), onMouseEnter: () => focus(name) },
+            React.createElement("div", { className: "binding-head" },
+                React.createElement("strong", null, hint ? explanations[hint.reason][Number(zh)] : t('Compare statements', '比较命题')),
+                earlier.length > 1 && React.createElement("select", { "aria-label": t('Compare ' + name + ' with', '选择和 ' + name + ' 对照的命题'), value: target, onChange: e => {
+                        setTargets({ ...targets, [name]: e.target.value });
+                        setChoices({ ...choices, [name]: '' });
+                    } }, earlier.map(k => React.createElement("option", { key: k, value: k }, k + ' · ' + original.labels[k])))),
+            displayed(target),
+            displayed(name),
+            hint && React.createElement("small", { className: "binding-suggestion" },
+                t('Possible reading', '可能的解释'),
+                "\u3000",
+                name,
+                " = ",
+                hint.negative ? '¬' : '',
+                target),
+            React.createElement("div", { role: "group", "aria-label": t('Meaning of ', '命题含义 ') + name, className: "binding-options" },
+                option(target, t('Same as ', '等同于 ') + target),
+                option('¬' + target, t('Negation of ', '等同于 ¬') + target),
+                option(name, t('Keep ', '保留独立命题 ') + name)));
+    }
+    return React.createElement("form", { onSubmit: e => { e.preventDefault(); if (!pending.length)
+            accept(arg, choices); } },
+        React.createElement("div", { className: "modal-body bindings" },
+            React.createElement("h3", { ref: title, tabIndex: -1 }, t('Which statements belong together?', '哪些句子表达同一个命题？')),
+            React.createElement("p", null, t('Compare each pair. A negation must be true exactly when the other statement is false. Keep different claims separate.', '核对每一组句子。只有两句始终一真一假时，才选否定（¬）。无法确定时，保留独立命题。')),
+            names.filter(name => hints[name]).map(item),
+            !!extras.length && React.createElement("details", { open: !Object.keys(hints).length },
+                React.createElement("summary", null,
+                    t('Compare other statements', '手动对照其他命题'),
+                    " (",
+                    extras.length,
+                    ")"),
+                extras.map(item)),
+            React.createElement("div", { className: "binding-proof" },
+                React.createElement("h3", null, t('Formula preview', '公式预览')),
+                [...arg.premises, arg.conclusion].map((s, i) => React.createElement("div", { className: "binding-line", key: i },
+                    React.createElement("span", null,
+                        React.createElement("small", null, line(i)),
+                        excerpt(s.text, i)),
+                    React.createElement(visuals_1.MathText, { value: s.formula }))),
+                React.createElement("div", { className: "binding-key" }, names.filter(k => resolved[k] !== k).map(k => React.createElement("span", { key: k },
+                    k,
+                    " = ",
+                    resolved[k]))))),
+        React.createElement("div", { className: "modal-foot binding-foot" },
+            React.createElement("span", { className: "preview", role: "status" }, result ? (0, explore_1.relationLabel)(result.relation, zh) :
+                t(pending.length + ' to review', '待核对 ' + pending.length + ' 项')),
+            React.createElement("button", { type: "button", className: "secondary", onClick: back }, t('Back', '返回')),
+            React.createElement("button", { type: "submit", className: "primary", disabled: !!pending.length },
+                t('Use formulas', '采用公式'),
+                React.createElement(visuals_1.Icon, { name: "arrow", size: 16 }))));
+}
+
+},
 "./editor": function(exports,require){
 "use strict";
 var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
@@ -1705,6 +2122,7 @@ exports.Editor = Editor;
 const React = __importStar(require("react"));
 const logic_1 = require("./logic");
 const language_1 = require("./language");
+const bindings_1 = require("./bindings");
 const visuals_1 = require("./visuals");
 function Editor({ start, focus, zh, apply, cancel, fresh }) {
     const [arg, set] = React.useState(start);
@@ -1713,6 +2131,9 @@ function Editor({ start, focus, zh, apply, cancel, fresh }) {
     const [text, setText] = React.useState('');
     const [err, error] = React.useState('');
     const [proposal, propose] = React.useState(null);
+    const [review, setReview] = React.useState(() => (0, language_1.reopenBindings)(start, zh));
+    const [reviewing, showReview] = React.useState(false);
+    const [preset, setPreset] = React.useState('');
     const [submitted, submit] = React.useState(false);
     const fields = React.useRef([]);
     const n = arg.premises.length, all = [...arg.premises, arg.conclusion];
@@ -1746,16 +2167,21 @@ function Editor({ start, focus, zh, apply, cancel, fresh }) {
     const status = result?.inconsistent ? t('Inconsistent premises', '前提矛盾')
         : result?.valid ? t('Valid argument', '论证有效') : t('Invalid argument', '论证无效');
     React.useEffect(() => {
-        if (!writing)
-            fields.current[focus]?.focus();
-    }, [writing, focus]);
+        if (!writing && !reviewing)
+            fields.current[Math.min(focus, n)]?.focus();
+    }, [writing, focus, reviewing]);
+    function manual(next) {
+        setReview(null);
+        propose(null);
+        set(next);
+    }
     function patch(i, update) {
         const s = { ...all[i], ...update };
         if (update.formula !== undefined && update.formula !== all[i].formula) {
             // Never silently reuse the description of an earlier expression.
             s.text = '';
         }
-        set(i === n ? { ...arg, conclusion: s } : { ...arg, premises: arg.premises.map((item, j) => i === j ? s : item) });
+        manual(i === n ? { ...arg, conclusion: s } : { ...arg, premises: arg.premises.map((item, j) => i === j ? s : item) });
     }
     function insert(op) {
         const i = Math.min(selected, n), input = fields.current[i];
@@ -1768,15 +2194,24 @@ function Editor({ start, focus, zh, apply, cancel, fresh }) {
         patch(i, { formula: old.slice(0, start) + word + old.slice(end) });
         requestAnimationFrame(() => { input.focus(); input.setSelectionRange(start + word.length, start + word.length); });
     }
+    function loadDraft(next) {
+        set({ ...next, title: arg.title || next.title });
+        write(false);
+        select(0);
+        submit(false);
+        error('');
+        showReview(false);
+    }
     function convert() {
         try {
             const proposal = (0, language_1.draft)(text, zh);
-            set({ ...proposal.arg, title: arg.title || proposal.arg.title });
+            const plan = proposal.alignment;
+            setReview(plan && Object.keys(plan.original.labels).length > 1 ? { plan, choices: {} } : null);
             propose(proposal.grounded ? 'grounded' : 'draft');
-            write(false);
-            select(0);
-            submit(false);
-            error('');
+            if (plan && Object.keys(plan.hints).length)
+                showReview(true);
+            else
+                loadDraft(proposal.arg);
         }
         catch (e) {
             error(friendly(e));
@@ -1798,6 +2233,11 @@ function Editor({ start, focus, zh, apply, cancel, fresh }) {
             premises: arg.premises.map(tidy), conclusion: tidy(arg.conclusion)
         });
     }
+    if (reviewing && review)
+        return React.createElement(bindings_1.BindingReview, { review, zh, back: () => { showReview(false); if (writing) {
+                setReview(null);
+                propose(null);
+            } }, accept: (next, choices) => { setReview({ ...review, choices }); loadDraft(next); } });
     return React.createElement("form", { onSubmit: e => { e.preventDefault(); writing ? convert() : save(); } },
         React.createElement("div", { className: "modal-body editor" },
             React.createElement("div", { className: "switcher" },
@@ -1810,13 +2250,31 @@ function Editor({ start, focus, zh, apply, cancel, fresh }) {
             writing ? React.createElement("div", { className: "text-entry" },
                 React.createElement("p", null, t('Write one statement per sentence. Use “If …, then …” and start the conclusion with “Therefore,”. Repeat the same wording for each proposition. You can also paste P → Q, Q ∴ P.', '每句话写一个陈述。用“如果……，那么……”表达条件句，以“因此”开头写结论。相同的命题要用相同的措辞。也可粘贴 P → Q, Q ∴ P。')),
                 React.createElement("textarea", { autoFocus: true, lang: zh ? 'zh' : 'en', rows: 6, maxLength: 2200, "aria-label": t('Argument in words', '自然语言论证'), value: text, onChange: e => { setText(e.target.value); error(''); }, placeholder: language_1.sampleText[Number(zh)] }),
-                React.createElement("button", { className: "link", type: "button", onClick: () => { setText(language_1.sampleText[Number(zh)]); error(''); } }, t('Use the Socrates example', '填入苏格拉底示例')),
-                err && React.createElement("p", { className: "error", role: "alert" }, err),
+                React.createElement("div", { className: "draft-samples" },
+                    React.createElement("button", { className: "link", type: "button", onClick: () => {
+                            setText(t('If Ada opens the gate, the bell rings. The gate is opened by Ada. Therefore, the bell rings.', '如果下雨，那么地面就会湿。下雨。因此地面会湿。'));
+                            error('');
+                        } }, t('Try a wording change', '试试一字之差')),
+                    React.createElement("button", { className: "link", type: "button", onClick: () => { setText(language_1.sampleText[Number(zh)]); error(''); } }, t('Use the Socrates example', '填入苏格拉底示例'))),
+                err && React.createElement(React.Fragment, null,
+                    React.createElement("p", { className: "error", role: "alert" }, err),
+                    React.createElement("div", { className: "preset-fallback" },
+                        React.createElement("select", { "aria-label": t('Example formulas', '预设公式'), value: preset, onChange: e => setPreset(e.target.value) },
+                            React.createElement("option", { value: "" }, t('Choose example formulas…', '选择一组预设公式…')),
+                            language_1.examples.map((item, i) => React.createElement("option", { key: i, value: i }, item.name[Number(zh)]))),
+                        React.createElement("button", { type: "button", className: "secondary", disabled: !preset, onClick: () => {
+                                setReview(null);
+                                propose(null);
+                                loadDraft((0, language_1.example)(Number(preset), zh));
+                            } }, t('Use example', '使用示例')))),
                 React.createElement("details", { className: "syntax-help" },
                     React.createElement("summary", null, t('If, only if, unless', '如果、只有和除非')),
                     React.createElement("p", null, t('A if B means B → A. A only if B means A → B. A unless B means ¬B → A. Use “then” for a compound condition.', '“只有 A，才 B”表示 B → A。“只要 A，就 B”表示 A → B。“除非 A，否则 B”表示 ¬A → B。复合条件请用“那么”标明范围。'))),
                 React.createElement("p", { className: "note" }, t('This local rule-based draft replaces the formula fields for review. Check all names, negations and repeated clauses before applying.', '本地规则会生成草稿并替换当前公式字段。应用前请核对指代、否定词和重复出现的命题。'))) : React.createElement(React.Fragment, null,
                 proposal && React.createElement("p", { className: "note" }, proposal === 'grounded' ? t('The name in the argument replaces “someone”. This checks only that instance. Review the formulas below.', '这里把“某人”具体化为文中点名的人。本次只验证这个个例，请核对以下公式。') : t('Review every binding and formula. Wording differences can create separate propositions.', '请核对每个命题和公式。措辞不同的句子可能被识别为不同的命题。')),
+                review && React.createElement("button", { className: "link review-bindings", type: "button", onClick: () => showReview(true) },
+                    React.createElement(visuals_1.Icon, { name: "sliders", size: 16 }),
+                    t('Review statement links', '核对命题对应关系')),
                 React.createElement("input", { className: "arg-name", "aria-label": t('Argument name', '论证名称'), placeholder: t('Argument name (optional)', '论证名称（可选）'), maxLength: 88, value: arg.title, onChange: e => set({ ...arg, title: e.target.value }) }),
                 React.createElement("div", { className: "operator-bar" },
                     ['¬', '∧', '∨', '→', '↔', '(', ')'].map((op, i) => React.createElement("button", { key: op, type: "button", title: ['NOT', 'AND', 'OR', '->', '<->', '(', ')'][i], onMouseDown: e => e.preventDefault(), onClick: () => insert(op) }, op)),
@@ -1826,7 +2284,7 @@ function Editor({ start, focus, zh, apply, cancel, fresh }) {
                     const name = i === n ? t('Conclusion', '结论') : t('Premise ', '前提 ') + (i + 1);
                     return React.createElement("div", { className: "statement", key: i === n ? 'c' : i },
                         i === n && n < logic_1.MAX_PREMISES && React.createElement("button", { type: "button", className: "link add", onClick: () => {
-                                set({ ...arg, premises: [...arg.premises, { formula: '', text: '' }] });
+                                manual({ ...arg, premises: [...arg.premises, { formula: '', text: '' }] });
                                 requestAnimationFrame(() => fields.current[n]?.focus());
                             } },
                             React.createElement(visuals_1.Icon, { name: "plus", size: 15 }),
@@ -1838,7 +2296,7 @@ function Editor({ start, focus, zh, apply, cancel, fresh }) {
                                     React.createElement("input", { type: "checkbox", checked: !!s.assumption, onChange: e => patch(i, { assumption: e.target.checked }) }),
                                     t('Assumption', '隐含假设')),
                                 n > 1 && React.createElement("button", { type: "button", className: "icon-btn", title: t('Remove premise ', '移除前提 ') + (i + 1), onClick: () => {
-                                        set({ ...arg, premises: arg.premises.filter((_, j) => j !== i) });
+                                        manual({ ...arg, premises: arg.premises.filter((_, j) => j !== i) });
                                         select(Math.min(selected, n - 1));
                                     } },
                                     React.createElement(visuals_1.Icon, { name: "trash", size: 15 })))),
@@ -1854,7 +2312,7 @@ function Editor({ start, focus, zh, apply, cancel, fresh }) {
                         React.createElement("small", null, t('Optional', '选填'))),
                     names.map(name => React.createElement("label", { key: name },
                         React.createElement("i", null, name),
-                        React.createElement("input", { value: arg.labels[name] || '', placeholder: t('What does ' + name + ' mean?', name + ' 代表什么？'), maxLength: 140, onChange: e => set({ ...arg, labels: { ...arg.labels, [name]: e.target.value } }) })))),
+                        React.createElement("input", { value: arg.labels[name] || '', placeholder: t('What does ' + name + ' mean?', name + ' 代表什么？'), maxLength: 140, onChange: e => manual({ ...arg, labels: { ...arg.labels, [name]: e.target.value } }) })))),
                 !fresh && React.createElement("p", { className: "micro" }, t('Editing a formula clears its old description. Check the wording after changing proposition meanings.', '修改公式会清除原描述。更改命题含义后，请核对各句描述。')),
                 mainError && React.createElement("p", { className: "error", role: "alert" }, mainError))),
         React.createElement("div", { className: "modal-foot" },
@@ -1908,6 +2366,7 @@ exports.Calculation = Calculation;
 exports.Worlds = Worlds;
 exports.Assumptions = Assumptions;
 exports.PremiseLab = PremiseLab;
+exports.WorldSummary = WorldSummary;
 const React = __importStar(require("react"));
 const logic_1 = require("./logic");
 const language_1 = require("./language");
@@ -2136,6 +2595,32 @@ function PremiseLab({ a, arg, row, zh, apply, close, propose }) {
                 t('Open as variant', '打开为变体'),
                 React.createElement(visuals_1.Icon, { name: "arrow", size: 16 }))));
 }
+// The masthead is a live excerpt of the truth table. Use numbered columns
+// for long expressions so the full statement remains available on the map.
+function WorldSummary({ a, row, zh, open }) {
+    const columns = [...a.p, a.c].map(x => (0, logic_1.format)(x));
+    const simple = columns.join('').length <= 18 && columns.length <= 4;
+    const values = [...row.truth, row.result];
+    const jump = zh ? '查看可能世界' : 'Explore worlds';
+    const status = description(row, zh);
+    return React.createElement("button", { className: "world-summary", title: jump, onClick: open, "aria-label": jump + ' · #' + (row.i + 1) + ' · ' + status },
+        React.createElement("span", { className: "world-index" },
+            React.createElement("span", null,
+                "#",
+                row.i + 1,
+                " / ",
+                a.rows.length),
+            React.createElement("span", { className: row.counter ? 'false' : '' },
+                status,
+                " ",
+                React.createElement(visuals_1.Icon, { name: "arrow", size: 14 }))),
+        React.createElement("span", { className: "world-strip", "aria-hidden": "true" }, columns.map((formula, i) => React.createElement("span", { key: i, title: formula },
+            simple ? React.createElement(visuals_1.MathText, { value: formula }) :
+                React.createElement("span", { className: "math" }, i < a.p.length ? React.createElement("i", null,
+                    "A",
+                    React.createElement("sub", null, i + 1)) : 'φ'),
+            React.createElement("span", { className: String(values[i]) }, values[i] ? 'T' : 'F')))));
+}
 
 },
 "./language": function(exports,require){
@@ -2146,6 +2631,8 @@ exports.example = example;
 exports.blank = blank;
 exports.describe = describe;
 exports.draft = draft;
+exports.reopenBindings = reopenBindings;
+const alignment_1 = require("./alignment");
 const logic_1 = require("./logic");
 const basics = [
     {
@@ -2278,7 +2765,7 @@ function instance(lines, last) {
         const name = p.match(/^([A-Z][a-zA-Z-]*) is (.+)$/);
         if (en && name && name[2].toLowerCase() === en[1].toLowerCase()) {
             const verb = en[2].toLowerCase();
-            const singular = /[^aeiou]y$/.test(verb) ? verb.slice(0, -1) + 'ies' : verb + (/(ss|sh|ch|x|z|o)$/.test(verb) ? 'es' : 's');
+            const singular = (0, alignment_1.thirdPerson)(verb);
             if (q.toLowerCase() === (name[1] + ' ' + singular + en[3]).toLowerCase()) {
                 lines[0] = 'If ' + p + ', then ' + q;
                 return true;
@@ -2325,18 +2812,21 @@ function draft(source, zh) {
     }
     if (lines.length > 6)
         warn('Enter at most six premises.', '最多输入六个前提。');
+    const quantified = [...lines, last].findIndex(s => /\b(every|all|some|any|nobody)\b|所有|全部|每[一位个条块只次]/i.test(s));
+    if (quantified !== -1) {
+        const phrase = [...lines, last][quantified].slice(0, 70);
+        warn('Quantifier in “' + phrase + '”. Write the proposition as a formula or choose an example below.', '“' + phrase + '”涉及量词。请手动填写公式，或从下方选择预设示例。');
+    }
     const grounded = instance(lines, last);
     const labels = {}, keys = new Map();
+    const mentions = {};
+    let line = 0;
     function atom(raw) {
-        let s = raw.trim().replace(/^(?:that\s+|则)/i, '');
-        const neg = /^(?:not\s+|it is (?:false|not true) that\s+|并非|不是说|¬)/i;
-        let invert = neg.test(s);
-        s = s.replace(neg, '').trim();
-        if (/\b(is|are|was|were) not\b/i.test(s)) {
-            invert = !invert;
-            s = s.replace(/\b(is|are|was|were) not\b/i, '$1');
-        }
-        if (!s || /\b(if|then|or|and|unless|every|some|all|any|nobody|no|never|not|someone|only)\b|如果|或者|并且|所有|某人|则|除非|否则|只有|只要|当且仅当|[?？!！(),，]/i.test(s)) {
+        const { s, negative: invert } = (0, alignment_1.polarity)(raw);
+        // "I hear no sound" can be compared with "I hear a sound" for review.
+        // Other uses of a quantifier still require a manual formalization.
+        const clause = s.replace(/^(.+?\s(?:hear|hears|see|sees|receive|receives)) no ([a-z]+)$/i, '$1 $2');
+        if (!s || /\b(if|then|or|and|unless|every|some|all|any|nobody|no|never|not|someone|only)\b|如果|或者|并且|所有|某人|则|除非|否则|只有|只要|当且仅当|[?？!！(),，]/i.test(clause)) {
             warn('Use simple repeated clauses or write the formulas directly. Quantifiers and nested clauses need your interpretation.', '请使用重复的简单短句，或直接填写公式。量词和嵌套从句需要人工解释。');
         }
         const key = s.toLowerCase().replace(/\s+/g, ' ');
@@ -2347,18 +2837,21 @@ function draft(source, zh) {
             keys.set(key, name);
             labels[name] = s.charAt(0).toUpperCase() + s.slice(1);
         }
-        return (invert ? '¬' : '') + keys.get(key);
+        const name = keys.get(key);
+        const refs = mentions[name] ?? (mentions[name] = []);
+        refs.push({ text: raw.trim(), line, negative: invert });
+        return (invert ? '¬' : '') + name;
     }
     // Bind atoms in reading order, including when "if" or "only" reverses
     // the semantic direction. Do not infer the scope of mixed conjunctions.
     function clause(text, compound) {
-        const parts = text.split(/\s*(\band\b|\bor\b|或者|并且)\s*/i);
+        const parts = text.split(/\s*(\band\b|\bor\b|或者|或(?!许|然|者)|并且)\s*/i);
         if (parts.length === 1)
             return atom(text);
-        if (!compound || parts.length !== 3 || /^(?:it is (?:false|not true) that|不是说)/i.test(text)) {
+        if (!compound || parts.length !== 3 || /^(?:it is (?:false|not true) that|不是说|并非如此|并非)/i.test(text)) {
             return warn('Use one connective per clause and mark its scope with “then”, or enter the formula.', '请在每个分句中只使用一个连接词，并用“那么”标明范围，或填写公式。');
         }
-        return atom(parts[0]) + (/or|或者/i.test(parts[1]) ? ' ∨ ' : ' ∧ ') + atom(parts[2]);
+        return atom(parts[0]) + (/or|或/i.test(parts[1]) ? ' ∨ ' : ' ∧ ') + atom(parts[2]);
     }
     function statement(text) {
         const rule = text.match(/^if\s+(.+?)(?:,\s*(?:then\s+)?|\s+then\s+)(.+)$/i)
@@ -2390,11 +2883,59 @@ function draft(source, zh) {
         }
         else
             formula = clause(text, true);
+        line++;
         return { formula, text };
     }
     const arg = { title: '', premises: lines.map(statement), conclusion: statement(last), labels };
     (0, logic_1.check)(arg);
-    return { arg, grounded };
+    return { arg, grounded, alignment: (0, alignment_1.planBindings)(arg, mentions) };
+}
+// Recover the binding controls after editing a saved case without adding a
+// second, potentially stale source of truth to bookmarks or portable JSON.
+// A replay must reproduce every stored formula and every remaining label.
+function reopenBindings(arg, zh) {
+    const fields = [...arg.premises, arg.conclusion];
+    if (fields.some(s => !s.text || s.assumption))
+        return null;
+    const text = fields.map((s, i) => (i === arg.premises.length ? 'Therefore, ' : '') + s.text).join('\n');
+    try {
+        const plan = draft(text, zh).alignment;
+        if (!plan || Object.keys(plan.original.labels).length < 2)
+            return null;
+        const raw = [...plan.original.premises, plan.original.conclusion];
+        if (raw.length !== fields.length)
+            return null;
+        const choices = {};
+        function match(a, b, invert = false) {
+            if (a.kind === 'neg')
+                return match(a.child, b, !invert);
+            if (b.kind === 'neg')
+                return match(a, b.child, !invert);
+            if (a.kind === 'binary' && b.kind === 'binary')
+                return !invert && a.op === b.op && match(a.left, b.left) && match(a.right, b.right);
+            if (a.kind !== 'atom' || b.kind !== 'atom')
+                return false;
+            const value = (invert ? '¬' : '') + b.name;
+            if (choices[a.name] && choices[a.name] !== value)
+                return false;
+            choices[a.name] = value;
+            return true;
+        }
+        if (!raw.every((s, i) => match((0, logic_1.parse)(s.formula), (0, logic_1.parse)(fields[i].formula))))
+            return null;
+        const replay = (0, alignment_1.bind)(plan, choices).arg;
+        const all = [...replay.premises, replay.conclusion];
+        if (!all.every((s, i) => s.formula === fields[i].formula && s.text === fields[i].text))
+            return null;
+        if (Object.keys(replay.labels).length !== Object.keys(arg.labels).length ||
+            Object.keys(replay.labels).some(k => replay.labels[k] !== arg.labels[k]))
+            return null;
+        return { plan, choices };
+    }
+    catch {
+        // Freeform descriptions need not follow the grammar. Formulas still work.
+        return null;
+    }
 }
 
 },
@@ -3266,7 +3807,6 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.Figure = void 0;
 exports.Icon = Icon;
 exports.Logo = Logo;
 exports.MathText = MathText;
@@ -3324,83 +3864,6 @@ function Logo() {
 function MathText({ value, highlight }) {
     return React.createElement("span", { className: "math" }, value.split(/([A-Z][A-Z_0-9]*)/g).map((s, i) => i % 2 ? React.createElement("i", { key: i, className: s === highlight ? 'occurrence' : undefined }, s) : s));
 }
-function drawFigure(canvas) {
-    const ctx = canvas.getContext('2d');
-    if (!ctx)
-        return;
-    const g = ctx;
-    g.setTransform(3, 0, 0, 3, 0, 0);
-    const tau = 2 * Math.PI, { cos, sin } = Math;
-    const unit = ([x, y, z]) => { const r = Math.hypot(x, y, z); return [x / r, y / r, z / r]; };
-    const cross = ([x, y, z], [a, b, c]) => [y * c - z * b, z * a - x * c, x * b - y * a];
-    function point(t, phi) {
-        const pos = [161 * sin(t), 41 * sin(2 * t) - 13 * sin(t), 68 * cos(t)];
-        const tangent = unit([161 * cos(t), 82 * cos(2 * t) - 13 * cos(t), -68 * sin(t)]);
-        const n = unit(cross(tangent, [0, 0, 1])), b = cross(tangent, n);
-        const r = 22 + 6 * sin(t + .45) + 2.8 * sin(3 * t);
-        return pos.map((a, i) => a + r * (n[i] * cos(phi) + b[i] * sin(phi)));
-    }
-    // Thin orbital construction lines in the same coordinate space as the mesh.
-    g.translate(442, 100);
-    function orbit(rx, ry, rot, dash, a) {
-        g.beginPath();
-        g.setLineDash(dash);
-        g.ellipse(0, 0, rx, ry, rot, 0, tau);
-        g.strokeStyle = 'rgba(178,153,255,' + a + ')';
-        g.lineWidth = .8;
-        g.stroke();
-    }
-    orbit(310, 63, -.16, [3, 5], .32);
-    orbit(268, 50, .13, [], .23);
-    orbit(234, 90, -.26, [2, 7], .23);
-    g.setLineDash([]);
-    let seed = 571;
-    function rand() { seed = (16807 * seed) % 2147483647; return seed / 2147483647; }
-    function dot(x, y, r, a) {
-        g.fillStyle = 'rgba(207,183,255,' + a + ')';
-        g.beginPath();
-        g.arc(x, y, r, 0, tau);
-        g.fill();
-    }
-    for (let i = 0; i < 210; i++)
-        dot(rand() * 800 - 420, rand() * 194 - 97, .3 + rand() * .85, rand() * .58 + .08);
-    for (const [x, y] of [[-302, -4], [-224, 59], [-121, -67], [106, 68], [264, -55], [231, 40]]) {
-        const glow = g.createRadialGradient(x, y, 0, x, y, 12);
-        glow.addColorStop(0, '#bba7ffbb');
-        glow.addColorStop(1, '#ab83ff00');
-        g.fillStyle = glow;
-        g.fillRect(x - 12, y - 12, 24, 24);
-        dot(x, y, 2.3, 1);
-    }
-    const faces = [];
-    const length = 142, sides = 32;
-    const ring = Array.from({ length }, (_, i) => Array.from({ length: sides }, (_, j) => point(i * tau / length, j * tau / sides)));
-    for (let i = 0; i < length; i++)
-        for (let j = 0; j < sides; j++) {
-            const r = ring[i], s = ring[(i + 1) % length], k = (j + 1) % sides;
-            const corners = [r[j], s[j], s[k], r[k]];
-            const depth = corners.reduce((a, p) => a + p[2], 0) / 4;
-            faces.push({ corners, depth, light: .5 + .32 * sin(tau * (j + .5) / sides) + .19 * depth / 92 });
-        }
-    faces.sort((a, b) => a.depth - b.depth);
-    for (const { corners, light, depth } of faces) {
-        const l = Math.min(1, Math.max(0, light)), z = (depth + 95) / 190;
-        g.beginPath();
-        corners.forEach(([x, y], j) => j ? g.lineTo(x, y) : g.moveTo(x, y));
-        g.closePath();
-        g.fillStyle = 'rgb(' + (17 + 25 * l) + ',' + (15 + 18 * l) + ',' + (31 + 44 * l) + ')';
-        g.fill();
-        g.lineWidth = .56;
-        g.strokeStyle = 'rgba(' + (128 + 70 * l) + ',' + (100 + 64 * l) + ',255,' + (.21 + .40 * l + .28 * z) + ')';
-        g.stroke();
-    }
-}
-exports.Figure = React.memo(function Figure() {
-    const ref = React.useRef(null);
-    React.useEffect(() => { if (ref.current)
-        drawFigure(ref.current); }, []);
-    return React.createElement("canvas", { className: "figure", width: 2400, height: 600, "aria-hidden": "true", ref: ref });
-});
 
 }};
     function load(key) {

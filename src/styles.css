@@ -59,9 +59,6 @@ h1{font:400 clamp(43px,3.8vw,63px)/1.13 var(--serif);letter-spacing:-1.9px}
 h1 em{font-weight:400;color:#c6afff}
 :lang(zh) h1{font-weight:550;letter-spacing:3px}
 :lang(zh) h1 em{font-style:normal}
-.heading p{margin-top:10px;letter-spacing:.22px;font-size:15px;color:#a8a6ba}
-.figure{display:block;position:absolute;z-index:-1;width:min(68%,850px);height:106%;right:-4%;top:-3%;object-fit:fill;pointer-events:none;mask-image:linear-gradient(to right,transparent,#000 24%,#000 87%,transparent),linear-gradient(to top,transparent,#000 13%,#000 86%,transparent);mask-composite:intersect}
-.hero:before{content:"";position:absolute;inset:0 0 0 30%;z-index:-2;background:radial-gradient(ellipse at 61% 56%,#57429c20,transparent 66%)}
 .workspace{display:grid;grid-template-columns:minmax(0,1.96fr) minmax(347px,1fr);gap:22px;min-height:clamp(550px,65vh,685px)}
 .panel{background:var(--panel);border:1px solid #2e2e3c;border-radius:15px;display:flex;flex-direction:column;min-width:0;overflow:hidden;box-shadow:0 6px 25px #00000016}
 .panel-bar{height:61px;border-bottom:1px solid var(--line);justify-content:space-between;flex-shrink:0;gap:10px;padding:0 24px}
@@ -270,8 +267,6 @@ textarea{resize:vertical;min-height:110px;line-height:1.65}
   .top-inner{height:62px}
   .hero{height:clamp(114px,16vh,130px)}
   h1{font-size:44px}
-  .heading p{margin-top:6px;font-size:14px}
-  .figure{width:min(64%,690px)}
   .panel-bar{height:55px}
   .notation{min-height:59px}
   .workspace{min-height:0}
@@ -304,7 +299,6 @@ textarea{resize:vertical;min-height:110px;line-height:1.65}
   .wrap{width:92%}
   .workspace{grid-template-columns:1fr}
   .hero{height:137px}
-  .figure{width:57%;height:91%;top:5%}
   .actions .sep{display:none}
   .brand{gap:8px;padding-right:25px}
   .brand span{font-size:20px;letter-spacing:3px}
@@ -334,8 +328,6 @@ textarea{resize:vertical;min-height:110px;line-height:1.65}
   .workspace{gap:14px}
   .hero{height:124px}
   h1{font-size:37px;letter-spacing:-1.4px}
-  .heading p{font-size:13px;margin-top:7px}
-  .figure{width:58%;height:86%;top:7%;right:-5%}
   .insights{display:flex;gap:18px}
   .insight-bottom{display:block}
   .find{width:100%;margin-top:14px}
@@ -365,8 +357,6 @@ textarea{resize:vertical;min-height:110px;line-height:1.65}
   .hero{height:112px;overflow:hidden}
   h1{font-size:clamp(27px,7.5vw,37px);letter-spacing:-1px}
   .heading{padding-left:3px}
-  .heading p{font-size:11.5px;letter-spacing:0}
-  .figure{width:59%;height:74%;right:-8%;top:14%}
   .panel{border-radius:12px}
   .views{gap:15px}
   .views button{gap:6px;font-size:12px}

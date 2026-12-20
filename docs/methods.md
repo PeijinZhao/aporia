@@ -50,3 +50,29 @@ For affirming the consequent or denying the antecedent, the converse of the matc
 The JSON format `aporia.case/1` stores a title, premises, conclusion, labels and the selected assignment. Files are limited to 96 KiB. The importer validates the schema, parses every formula, checks that the assignment covers exactly the variables of the argument, and recomputes the verdict. External bookmark identities are discarded.
 
 CSV contains formulas and numeric truth values for the full table, independent of pagination. A Markdown report records the selected world, counterexamples where available, minimal sets, and all assignments. No network service participates in the checks.
+
+## How statement links work
+
+The [text parser](../src/language.ts) assigns a letter to each distinct clause in reading order, even when a conditional reverses that order. It records the original wording, sentence position and polarity. Explicit negatives in the supported grammar, such as “it isn't raining” or “并非如此：灯亮着”, can reuse an affirmative label with a negation sign.
+
+The [candidate rules](../src/alignment.ts) compare each new label with earlier ones. They test a limited set of particles, negative expressions, pronouns, active and passive constructions and word pairs. Shorter comparison strings never replace the saved sentences. A word pair like “dry” and “wet” can suggest a question without establishing a logical complement.
+
+For any flagged label, [the editor](../src/bindings.tsx) waits for a choice before displaying the inference status. The reader can keep a label independent or identify it with an earlier proposition or its negation. Other labels can be compared manually. References always point backwards. This prevents cycles and lets the editor resolve signed references in a single pass. For instance, if Q means ¬P and R means ¬Q, R reduces to P.
+
+Changing an answer replays substitutions on the original syntax trees. A fresh model check runs on the resulting formulas. The automatic checks cover controlled patterns only. Pronoun resolution, synonyms, temporal scope and references to the same event all require human judgment. Quantified sentences such as “Every original plank has been replaced” require a manual interpretation.
+
+The portable case format stays at `aporia.case/1`. It saves the resulting formulas, descriptions, labels and assignment. When reopening an argument, the editor can reconstruct the comparison controls if the stored sentences still parse and replay to exactly the stored formulas, wording and labels. Manual edits and new assumptions may prevent this reconstruction. The saved formulas remain editable in that case.
+
+## Typesetting the cover
+
+The [frontispiece](aporia.tex) shows the first example. The columns are the two premises followed by the conclusion. In row three, P is false and Q is true. Both premises are true, so that row refutes the inference.
+
+The PNG is included in the repository. To regenerate it from the repository root with TeX Live and Ghostscript, run the following commands.
+
+```sh
+mkdir -p .cache
+pdflatex -no-shell-escape -halt-on-error -output-directory=.cache docs/aporia.tex
+gs -q -dSAFER -dBATCH -dNOPAUSE -sDEVICE=png16m -dTextAlphaBits=4 -dGraphicsAlphaBits=4 -r180 -sOutputFile=docs/aporia.png .cache/aporia.pdf
+```
+
+The offline application computes its own header row from the current assignment. It needs no TeX installation.

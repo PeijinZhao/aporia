@@ -1,10 +1,27 @@
-![APORIA. A debugger for human reasoning.](docs/aporia.png)
+![APORIA. A debugger for human reasoning. With P false and Q true, both P → Q and Q hold while P fails.](docs/aporia.png)
 
 **[Download the offline playground](https://github.com/PeijinZhao/aporia/raw/refs/heads/main/index.html)** · [中文说明](README.zh-CN.md) · [Algorithms](docs/methods.md) · [Verification report](docs/verification.md)
 
-**Could every premise be true while the conclusion is false?** APORIA searches for that world. Change a truth value, inspect how a formula evaluates, or remove an assumption to find out which part of your reasoning carries the conclusion.
+**Could every premise be true while the conclusion is false?** The highlighted row above gives one example. APORIA checks every assignment for a propositional argument. Change a truth value, inspect a formula or switch off an assumption to see what follows.
 
 Open the downloaded [index.html](index.html) in a modern browser. All 13 bilingual examples, the interface and the logic engine fit in one file. No account, server, model download or API key is required.
+
+## Does a change in wording change the argument?
+
+Choose **New argument → From text → Try a wording change → Review formulas** in v0.3.
+
+> If Ada opens the gate, the bell rings. The gate is opened by Ada. Therefore, the bell rings.
+
+APORIA asks whether “Ada opens the gate” (P) and “The gate is opened by Ada” (R) refer to the same event. Try both readings before you commit to one.
+
+| Choice | Formalization | What happens |
+| --- | --- | --- |
+| Keep R | `P → Q, R ∴ Q` | P and Q can both be false while R is true. |
+| Same as P | `P → Q, P ∴ Q` | The conclusion follows by modus ponens. |
+
+Select **Use formulas** to inspect the result. **Review statement links** lets you revise a decision. For an actual negation, choose **Negation of**. If two statements could both be false, they cannot be each other's negation.
+
+The local rules flag some changes in voice, pronouns, negation and wording. You decide which statements share a meaning. The [bilingual checks](docs/verification.md#statement-link-review) record which examples need that decision. Open the [LaTeX source](docs/aporia.tex) to see how the cover was typeset.
 
 ## One ship, four answers
 
@@ -106,6 +123,7 @@ Use `npm run release` to rebuild, run the Node tests and generate the standalone
 |---|---|
 | TypeScript parser, evaluator and model search | [src/logic.ts](src/logic.ts) |
 | Controlled language and examples | [src/language.ts](src/language.ts) |
+| Statement matching and review | [src/alignment.ts](src/alignment.ts), [src/bindings.tsx](src/bindings.tsx) |
 | React workspace and editor | [src/app.tsx](src/app.tsx), [src/editor.tsx](src/editor.tsx) |
 | Worlds, premise lab and evaluation traces | [src/explore.tsx](src/explore.tsx) |
 | Interactive graph and paginated table | [src/map.tsx](src/map.tsx) |

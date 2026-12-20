@@ -1,0 +1,37 @@
+% Build from the repository root. See docs/methods.md for the raster settings.
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{newpxmath}
+\usepackage{ebgaramond}
+\usepackage{microtype}
+\definecolor{paper}{HTML}{FAF7EF}
+\definecolor{ink}{HTML}{222420}
+\definecolor{red}{HTML}{A63825}
+\definecolor{wash}{HTML}{F3E1D6}
+\newcommand{\sizeat}[1]{\fontsize{#1}{#1}\selectfont}
+\begin{document}
+\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={inner sep=0pt,outer sep=0pt,text=ink}]
+  \fill[paper] (0,0) rectangle (864,246);
+  % Frontispiece
+  \node[anchor=base west,font=\sizeat{78}] at (48,119) {\textls[77]{APORIA}};
+  \node[anchor=base west,font=\sizeat{24}\itshape] at (52,160) {A debugger for human reasoning.};
+  % Affirming the consequent
+  \node[font=\sizeat{28}] at (675,47) {$P\to Q,\;Q\;\mathrel{\textcolor{red}{\nvDash}}\;P$};
+  \draw[ink,line width=.85bp] (549,76) -- (801,76);
+  \foreach \x/\formula in {597/{P\to Q},678/Q,760/P}{
+    \node[font=\sizeat{18}] at (\x,92) {$\formula$};
+  }
+  \draw[ink,line width=.4bp] (549,107) -- (801,107);
+  \fill[wash] (549,158) rectangle (801,182);
+  \foreach \y/\p/\q/\imp/\c in {122/T/T/T/ink,146/T/F/F/ink,170/F/T/T/red,194/F/F/T/ink}{
+    \foreach \x/\v in {597/\imp,678/\q,760/\p}
+      \node[font=\sizeat{17},text=\c] at (\x,\y) {\v};
+  }
+  \draw[ink!58!paper,line width=.4bp] (718,76) -- (718,209);
+  \draw[ink,line width=.85bp] (549,209) -- (801,209);
+  \node[anchor=east,font=\sizeat{16}\itshape,text=red] at (507,170) {Counterexample};
+  \draw[red,->,line width=.8bp] (515,170) -- (543,170);
+\end{tikzpicture}
+\end{document}
